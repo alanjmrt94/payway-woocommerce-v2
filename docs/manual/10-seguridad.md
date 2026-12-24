@@ -41,7 +41,7 @@ Si algo de esa lista aplica a tu tienda, tratalo fuera de este plugin (hosting, 
 3. Debug **off**.
 4. Cybersource alineado al comercio.
 5. PHP 8.2+ · WP y WooCommerce **últimas estables** · HPOS on.
-6. Instalar solo el ZIP `payway-payment-community-<versión>.zip`.
+6. Instalar solo el ZIP `community-gateway-payway-<versión>.zip`.
 7. Revisar que `wc-logs` no sea público (`uploads/wc-logs` no debe servirse por HTTP).
 8. 2FA en cuentas admin; no reutilizar passwords del lab (`admin`/`admin`).
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Payway Payment Community — gateway de pago para WooCommerce (fork independiente).
+ * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 
@@ -53,14 +53,14 @@ class WC_Payway_Setup_Status {
 				&& wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_SANDBOX_PUBLIC_KEY )
 				&& wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_SANDBOX_PRIVATE_KEY )
 			);
-			$creds_label = __( 'Sandbox credentials', 'payway-payment-community' );
+			$creds_label = __( 'Sandbox credentials', 'community-gateway-payway' );
 		} else {
 			$has_creds = (bool) (
 				wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_PRODUCTION_SITE_ID )
 				&& wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_PRODUCTION_PUBLIC_KEY )
 				&& wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_PRODUCTION_PRIVATE_KEY )
 			);
-			$creds_label = __( 'Production credentials', 'payway-payment-community' );
+			$creds_label = __( 'Production credentials', 'community-gateway-payway' );
 		}
 
 		$title       = (string) wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_GATEWAY_TITLE );
@@ -95,338 +95,338 @@ class WC_Payway_Setup_Status {
 		$debit_without_one   = self::debit_cards_missing_one_installment();
 		$debit_one_ok        = empty( $debit_without_one );
 
-		$default_title = __( 'Checkout Payway', 'payway-payment-community' );
-		$default_desc  = __( 'Pay with Payway using your card right from the store.', 'payway-payment-community' );
+		$default_title = __( 'Checkout Payway', 'community-gateway-payway' );
+		$default_desc  = __( 'Pay with Payway using your card right from the store.', 'community-gateway-payway' );
 
 		return array(
 			array(
 				'id'           => 'woocommerce',
 				'ok'           => $wc_active,
-				'label'        => __( 'WooCommerce active', 'payway-payment-community' ),
+				'label'        => __( 'WooCommerce active', 'community-gateway-payway' ),
 				'message'      => $wc_active
-					? __( 'WooCommerce is installed and active.', 'payway-payment-community' )
-					: __( 'WooCommerce is required. Install and activate it.', 'payway-payment-community' ),
+					? __( 'WooCommerce is installed and active.', 'community-gateway-payway' )
+					: __( 'WooCommerce is required. Install and activate it.', 'community-gateway-payway' ),
 				'action_url'   => $plugins_url,
-				'action_label' => __( 'View plugins', 'payway-payment-community' ),
+				'action_label' => __( 'View plugins', 'community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
 			),
 			array(
 				'id'           => 'gateway_enabled',
 				'ok'           => $enabled,
-				'label'        => __( 'Payment method enabled', 'payway-payment-community' ),
+				'label'        => __( 'Payment method enabled', 'community-gateway-payway' ),
 				'message'      => $enabled
-					? __( 'Payway is enabled under WooCommerce → Payments.', 'payway-payment-community' )
-					: __( 'Status → Enabled is missing. The manual requires it for the method to appear.', 'payway-payment-community' ),
+					? __( 'Payway is enabled under WooCommerce → Payments.', 'community-gateway-payway' )
+					: __( 'Status → Enabled is missing. The manual requires it for the method to appear.', 'community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Configure in WooCommerce', 'payway-payment-community' ),
+				'action_label' => __( 'Configure in WooCommerce', 'community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: Enabled = yes (use “Apply recommended settings”).', 'payway-payment-community' ),
+				'proposed'     => __( 'Suggested: Enabled = yes (use “Apply recommended settings”).', 'community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'credentials',
 				'ok'           => $has_creds,
 				'label'        => $creds_label,
 				'message'      => $has_creds
-					? __( 'Site Id, Public Key and Private Key for the active environment are set.', 'payway-payment-community' )
-					: __( 'Site Id / Public / Private for the active environment are missing. This plugin does not invent keys.', 'payway-payment-community' ),
+					? __( 'Site Id, Public Key and Private Key for the active environment are set.', 'community-gateway-payway' )
+					: __( 'Site Id / Public / Private for the active environment are missing. This plugin does not invent keys.', 'community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Enter keys', 'payway-payment-community' ),
+				'action_label' => __( 'Enter keys', 'community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Request them from your account manager / portal. For CI tests you can use ci/.env.apikeys.', 'payway-payment-community' ),
+				'proposed'     => __( 'Request them from your account manager / portal. For CI tests you can use ci/.env.apikeys.', 'community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'currency',
 				'ok'           => $currency_supported,
-				'label'        => __( 'Store currency', 'payway-payment-community' ),
+				'label'        => __( 'Store currency', 'community-gateway-payway' ),
 				'message'      => $currency_supported
 					? sprintf(
 						/* translators: %s: currency code */
-						__( 'Current currency: %s.', 'payway-payment-community' ),
+						__( 'Current currency: %s.', 'community-gateway-payway' ),
 						$currency
 					)
 					: sprintf(
 						/* translators: %s: currency code */
-						__( 'Currency %s is not supported. Use ARS or USD.', 'payway-payment-community' ),
+						__( 'Currency %s is not supported. Use ARS or USD.', 'community-gateway-payway' ),
 						$currency ? $currency : '—'
 					),
 				'action_url'   => $currency_url,
-				'action_label' => __( 'General settings', 'payway-payment-community' ),
+				'action_label' => __( 'General settings', 'community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: ARS (or USD if you sell in dollars).', 'payway-payment-community' ),
+				'proposed'     => __( 'Suggested: ARS (or USD if you sell in dollars).', 'community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'decimals',
 				'ok'           => $decimals_ok,
-				'label'        => __( 'Currency decimals = 2', 'payway-payment-community' ),
+				'label'        => __( 'Currency decimals = 2', 'community-gateway-payway' ),
 				'message'      => $decimals_ok
-					? __( 'Number of decimals = 2 (required by the manual).', 'payway-payment-community' )
+					? __( 'Number of decimals = 2 (required by the manual).', 'community-gateway-payway' )
 					: sprintf(
 						/* translators: %d: decimals */
-						__( 'Current decimals: %d. The manual requires exactly 2.', 'payway-payment-community' ),
+						__( 'Current decimals: %d. The manual requires exactly 2.', 'community-gateway-payway' ),
 						$decimals
 					),
 				'action_url'   => $currency_url,
-				'action_label' => __( 'Currency options', 'payway-payment-community' ),
+				'action_label' => __( 'Currency options', 'community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: woocommerce_price_num_decimals = 2.', 'payway-payment-community' ),
+				'proposed'     => __( 'Suggested: woocommerce_price_num_decimals = 2.', 'community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'banks',
 				'ok'           => $banks_count > 0,
-				'label'        => __( 'Banks', 'payway-payment-community' ),
+				'label'        => __( 'Banks', 'community-gateway-payway' ),
 				'message'      => $banks_count > 0
 					? sprintf(
 						/* translators: %d: count */
-						__( 'There are %d configured bank(s).', 'payway-payment-community' ),
+						__( 'There are %d configured bank(s).', 'community-gateway-payway' ),
 						$banks_count
 					)
-					: __( 'At least one bank is required (e.g. “Todos”).', 'payway-payment-community' ),
+					: __( 'At least one bank is required (e.g. “Todos”).', 'community-gateway-payway' ),
 				'action_url'   => $banks_count > 0 ? $banks_url : $setup_url,
 				'action_label' => $banks_count > 0
-					? __( 'View banks', 'payway-payment-community' )
-					: __( 'Go to Setup', 'payway-payment-community' ),
+					? __( 'View banks', 'community-gateway-payway' )
+					: __( 'Go to Setup', 'community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: bank “Todos”.', 'payway-payment-community' ),
+				'proposed'     => __( 'Suggested: bank “Todos”.', 'community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'cards',
 				'ok'           => $cards_count > 0,
-				'label'        => __( 'Cards', 'payway-payment-community' ),
+				'label'        => __( 'Cards', 'community-gateway-payway' ),
 				'message'      => $cards_count > 0
 					? sprintf(
 						/* translators: %d: count */
-						__( 'There are %d configured card(s).', 'payway-payment-community' ),
+						__( 'There are %d configured card(s).', 'community-gateway-payway' ),
 						$cards_count
 					)
-					: __( 'At least one card with a valid id_sps is required.', 'payway-payment-community' ),
+					: __( 'At least one card with a valid id_sps is required.', 'community-gateway-payway' ),
 				'action_url'   => $cards_count > 0 ? $cards_url : $setup_url,
 				'action_label' => $cards_count > 0
-					? __( 'View cards', 'payway-payment-community' )
-					: __( 'Go to Setup', 'payway-payment-community' ),
+					? __( 'View cards', 'community-gateway-payway' )
+					: __( 'Go to Setup', 'community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: Decidir catalog (Visa 1, etc.) from Setup.', 'payway-payment-community' ),
+				'proposed'     => __( 'Suggested: Decidir catalog (Visa 1, etc.) from Setup.', 'community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'promo_plans',
 				'ok'           => $promo_with_plans,
-				'label'        => __( 'Promotion with installment plans', 'payway-payment-community' ),
+				'label'        => __( 'Promotion with installment plans', 'community-gateway-payway' ),
 				'message'      => $promo_with_plans
-					? __( 'There is at least one promotion with fee_plans loaded.', 'payway-payment-community' )
-					: __( 'Promotions must include plans (period / coefficient / value to send). Debit = 1 installment.', 'payway-payment-community' ),
+					? __( 'There is at least one promotion with fee_plans loaded.', 'community-gateway-payway' )
+					: __( 'Promotions must include plans (period / coefficient / value to send). Debit = 1 installment.', 'community-gateway-payway' ),
 				'action_url'   => $promo_with_plans ? $promos_url : $setup_url,
 				'action_label' => $promo_with_plans
-					? __( 'View promotions', 'payway-payment-community' )
-					: __( 'Create defaults', 'payway-payment-community' ),
+					? __( 'View promotions', 'community-gateway-payway' )
+					: __( 'Create defaults', 'community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: credit 1/3/6/9/12/18; debit/prepaid 1 installment; no expiry. Optional MiPyME: 3→13 / 6→16 when enabled in Mi Payway and eligible MCC.', 'payway-payment-community' ),
+				'proposed'     => __( 'Suggested: credit 1/3/6/9/12/18; debit/prepaid 1 installment; no expiry. Optional MiPyME: 3→13 / 6→16 when enabled in Mi Payway and eligible MCC.', 'community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'debit_one_installment',
 				'ok'           => $debit_one_ok,
-				'label'        => __( 'Debit / prepaid has 1 installment', 'payway-payment-community' ),
+				'label'        => __( 'Debit / prepaid has 1 installment', 'community-gateway-payway' ),
 				'message'      => $debit_one_ok
-					? __( 'Debit and prepaid cards that have promotions include a 1-installment plan.', 'payway-payment-community' )
+					? __( 'Debit and prepaid cards that have promotions include a 1-installment plan.', 'community-gateway-payway' )
 					: sprintf(
 						/* translators: %s: card labels */
-						__( 'These debit/prepaid cards lack a 1-installment plan: %s', 'payway-payment-community' ),
+						__( 'These debit/prepaid cards lack a 1-installment plan: %s', 'community-gateway-payway' ),
 						implode( ', ', $debit_without_one )
 					),
 				'action_url'   => $setup_url,
-				'action_label' => __( 'Go to Setup', 'payway-payment-community' ),
+				'action_label' => __( 'Go to Setup', 'community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
 			),
 			array(
 				'id'           => 'promotions',
 				'ok'           => $has_applicable,
-				'label'        => __( 'Promotion applicable today', 'payway-payment-community' ),
+				'label'        => __( 'Promotion applicable today', 'community-gateway-payway' ),
 				'message'      => $has_applicable
-					? __( 'There is at least one active promotion applicable for checkout.', 'payway-payment-community' )
-					: __( 'Without an applicable promotion (active, days, no expiry or valid dates) the method does not appear.', 'payway-payment-community' ),
+					? __( 'There is at least one active promotion applicable for checkout.', 'community-gateway-payway' )
+					: __( 'Without an applicable promotion (active, days, no expiry or valid dates) the method does not appear.', 'community-gateway-payway' ),
 				'action_url'   => $has_applicable ? $promos_url : $setup_url,
 				'action_label' => $has_applicable
-					? __( 'View promotions', 'payway-payment-community' )
-					: __( 'Create defaults', 'payway-payment-community' ),
+					? __( 'View promotions', 'community-gateway-payway' )
+					: __( 'Create defaults', 'community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: “No expiry” + every day of the week.', 'payway-payment-community' ),
+				'proposed'     => __( 'Suggested: “No expiry” + every day of the week.', 'community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'cards_without_promo',
 				'ok'           => $cards_promo_ok,
-				'label'        => __( 'Cards covered by an applicable promotion', 'payway-payment-community' ),
+				'label'        => __( 'Cards covered by an applicable promotion', 'community-gateway-payway' ),
 				'message'      => $cards_promo_ok
 					? (
 						$cards_count > 0
-							? __( 'Every configured card has an active promotion with installment plans applicable today.', 'payway-payment-community' )
-							: __( 'No cards configured yet.', 'payway-payment-community' )
+							? __( 'Every configured card has an active promotion with installment plans applicable today.', 'community-gateway-payway' )
+							: __( 'No cards configured yet.', 'community-gateway-payway' )
 					)
 					: sprintf(
 						/* translators: %s: comma-separated card names */
-						__( 'These cards will not appear at checkout because they have no applicable promotion (or no fee plans): %s', 'payway-payment-community' ),
+						__( 'These cards will not appear at checkout because they have no applicable promotion (or no fee plans): %s', 'community-gateway-payway' ),
 						implode( ', ', $cards_without_promo )
 					),
 				'action_url'   => $setup_url,
-				'action_label' => __( 'Create promotions', 'payway-payment-community' ),
+				'action_label' => __( 'Create promotions', 'community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
-				'proposed'     => __( 'Use Setup → Create promotions for selected cards, or add a promotion under Payway → Promotions.', 'payway-payment-community' ),
+				'proposed'     => __( 'Use Setup → Create promotions for selected cards, or add a promotion under Payway → Promotions.', 'community-gateway-payway' ),
 				'symptom'      => $cards_promo_ok
 					? ''
-					: __( 'Some cards never show in the bank/card dropdown even though they exist under Payway → Cards.', 'payway-payment-community' ),
+					: __( 'Some cards never show in the bank/card dropdown even though they exist under Payway → Cards.', 'community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'checkout_surface',
 				'ok'           => $checkout_ok,
-				'label'        => __( 'Checkout surface (classic or Blocks)', 'payway-payment-community' ),
+				'label'        => __( 'Checkout surface (classic or Blocks)', 'community-gateway-payway' ),
 				'message'      => self::checkout_surface_message( $blocks_checkout, $blocks_supported ),
 				'action_url'   => $pages_url,
-				'action_label' => __( 'WooCommerce pages', 'payway-payment-community' ),
+				'action_label' => __( 'WooCommerce pages', 'community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
 				'proposed'     => $checkout_ok
-					? __( 'Classic shortcode and Blocks checkout are both supported when the Blocks payment API is present.', 'payway-payment-community' )
-					: __( 'This WooCommerce version has no Blocks payment API. Use the shortcode [woocommerce_checkout], or upgrade WooCommerce.', 'payway-payment-community' ),
+					? __( 'Classic shortcode and Blocks checkout are both supported when the Blocks payment API is present.', 'community-gateway-payway' )
+					: __( 'This WooCommerce version has no Blocks payment API. Use the shortcode [woocommerce_checkout], or upgrade WooCommerce.', 'community-gateway-payway' ),
 				'symptom'      => $checkout_ok
 					? ''
-					: __( 'There are no payment methods available. This may be an error on our side…', 'payway-payment-community' ),
+					: __( 'There are no payment methods available. This may be an error on our side…', 'community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'schema',
 				'ok'           => $schema_ok,
-				'label'        => __( 'Core schema (tables + no_expiry)', 'payway-payment-community' ),
+				'label'        => __( 'Core schema (tables + no_expiry)', 'community-gateway-payway' ),
 				'message'      => $schema_ok
-					? __( 'Banks/cards/promos tables and no_expiry column are OK (self-heal enabled).', 'payway-payment-community' )
-					: __( 'Incomplete schema. Auto-heal runs on each request; reload Setup.', 'payway-payment-community' ),
+					? __( 'Banks/cards/promos tables and no_expiry column are OK (self-heal enabled).', 'community-gateway-payway' )
+					: __( 'Incomplete schema. Auto-heal runs on each request; reload Setup.', 'community-gateway-payway' ),
 				'action_url'   => $setup_url,
-				'action_label' => __( 'Retry', 'payway-payment-community' ),
+				'action_label' => __( 'Retry', 'community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
 			),
 			array(
 				'id'           => 'title',
 				'ok'           => '' !== trim( $title ),
-				'label'        => __( 'Checkout title', 'payway-payment-community' ),
+				'label'        => __( 'Checkout title', 'community-gateway-payway' ),
 				'message'      => '' !== trim( $title )
 					? sprintf(
 						/* translators: %s: title */
-						__( 'Title: %s', 'payway-payment-community' ),
+						__( 'Title: %s', 'community-gateway-payway' ),
 						$title
 					)
-					: __( 'Checkout title is missing.', 'payway-payment-community' ),
+					: __( 'Checkout title is missing.', 'community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Edit title', 'payway-payment-community' ),
+				'action_label' => __( 'Edit title', 'community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
 				'proposed'     => sprintf(
 					/* translators: %s: default title */
-					__( 'Suggested: “%s”.', 'payway-payment-community' ),
+					__( 'Suggested: “%s”.', 'community-gateway-payway' ),
 					$default_title
 				),
 			),
 			array(
 				'id'           => 'description',
 				'ok'           => '' !== trim( $description ),
-				'label'        => __( 'Checkout description', 'payway-payment-community' ),
+				'label'        => __( 'Checkout description', 'community-gateway-payway' ),
 				'message'      => '' !== trim( $description )
-					? __( 'Description is set.', 'payway-payment-community' )
-					: __( 'No description (recommended).', 'payway-payment-community' ),
+					? __( 'Description is set.', 'community-gateway-payway' )
+					: __( 'No description (recommended).', 'community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Edit description', 'payway-payment-community' ),
+				'action_label' => __( 'Edit description', 'community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
 				'proposed'     => sprintf(
 					/* translators: %s: default description */
-					__( 'Suggested: “%s”.', 'payway-payment-community' ),
+					__( 'Suggested: “%s”.', 'community-gateway-payway' ),
 					$default_desc
 				),
 			),
 			array(
 				'id'           => 'sandbox_mode',
 				'ok'           => true,
-				'label'        => __( 'Sandbox mode', 'payway-payment-community' ),
+				'label'        => __( 'Sandbox mode', 'community-gateway-payway' ),
 				'message'      => $sandbox
-					? __( 'Sandbox is on (test environment).', 'payway-payment-community' )
-					: __( 'Sandbox is off: production keys are used.', 'payway-payment-community' ),
+					? __( 'Sandbox is on (test environment).', 'community-gateway-payway' )
+					: __( 'Sandbox is off: production keys are used.', 'community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Change environment', 'payway-payment-community' ),
+				'action_label' => __( 'Change environment', 'community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
-				'proposed'     => __( 'Suggested for testing: Sandbox = yes. For live production: disable Sandbox and load production keys.', 'payway-payment-community' ),
+				'proposed'     => __( 'Suggested for testing: Sandbox = yes. For live production: disable Sandbox and load production keys.', 'community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'cybersource',
 				'ok'           => $cs_enabled,
-				'label'        => __( 'Cybersource', 'payway-payment-community' ),
+				'label'        => __( 'Cybersource', 'community-gateway-payway' ),
 				'message'      => $cs_enabled
-					? __( 'Cybersource enabled (manual / merchant onboarding default).', 'payway-payment-community' )
-					: __( 'Cybersource disabled. The manual enables it by default; turn it off only if the merchant does not use it.', 'payway-payment-community' ),
+					? __( 'Cybersource enabled (manual / merchant onboarding default).', 'community-gateway-payway' )
+					: __( 'Cybersource disabled. The manual enables it by default; turn it off only if the merchant does not use it.', 'community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Configure CS', 'payway-payment-community' ),
+				'action_label' => __( 'Configure CS', 'community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
-				'proposed'     => __( 'Suggested: Cybersource = yes.', 'payway-payment-community' ),
+				'proposed'     => __( 'Suggested: Cybersource = yes.', 'community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'cs_billing_address',
 				'ok'           => ! $cs_enabled || $billing_ui_ok,
-				'label'        => __( 'Cybersource: billing address on checkout', 'payway-payment-community' ),
+				'label'        => __( 'Cybersource: billing address on checkout', 'community-gateway-payway' ),
 				'message'      => ! $cs_enabled
-					? __( 'Skipped (Cybersource is off).', 'payway-payment-community' )
+					? __( 'Skipped (Cybersource is off).', 'community-gateway-payway' )
 					: (
 						$billing_ui_ok
-							? __( 'Billing address step/fields are present on checkout.', 'payway-payment-community' )
-							: __( 'Cybersource requires a visible billing address step on checkout.', 'payway-payment-community' )
+							? __( 'Billing address step/fields are present on checkout.', 'community-gateway-payway' )
+							: __( 'Cybersource requires a visible billing address step on checkout.', 'community-gateway-payway' )
 					),
 				'action_url'   => $pages_url,
-				'action_label' => __( 'WooCommerce pages', 'payway-payment-community' ),
+				'action_label' => __( 'WooCommerce pages', 'community-gateway-payway' ),
 				'blocking'     => $cs_enabled,
 				'group'        => $cs_enabled ? 'blocking' : 'recommended',
-				'proposed'     => __( 'Blocks: keep the Billing address block. Classic: do not remove billing checkout fields.', 'payway-payment-community' ),
+				'proposed'     => __( 'Blocks: keep the Billing address block. Classic: do not remove billing checkout fields.', 'community-gateway-payway' ),
 				'symptom'      => $cs_enabled && ! $billing_ui_ok
-					? __( 'Payment may fail fraud-prevention address validation.', 'payway-payment-community' )
+					? __( 'Payment may fail fraud-prevention address validation.', 'community-gateway-payway' )
 					: '',
 			),
 			array(
 				'id'           => 'cs_shipping_address',
 				'ok'           => ! $cs_enabled || $shipping_ui_ok,
-				'label'        => __( 'Cybersource: shipping address on checkout', 'payway-payment-community' ),
+				'label'        => __( 'Cybersource: shipping address on checkout', 'community-gateway-payway' ),
 				'message'      => ! $cs_enabled
-					? __( 'Skipped (Cybersource is off).', 'payway-payment-community' )
+					? __( 'Skipped (Cybersource is off).', 'community-gateway-payway' )
 					: (
 						$shipping_ui_ok
-							? __( 'Shipping address step/fields are present on checkout.', 'payway-payment-community' )
-							: __( 'Cybersource requires a visible shipping address step on checkout.', 'payway-payment-community' )
+							? __( 'Shipping address step/fields are present on checkout.', 'community-gateway-payway' )
+							: __( 'Cybersource requires a visible shipping address step on checkout.', 'community-gateway-payway' )
 					),
 				'action_url'   => $pages_url,
-				'action_label' => __( 'WooCommerce pages', 'payway-payment-community' ),
+				'action_label' => __( 'WooCommerce pages', 'community-gateway-payway' ),
 				'blocking'     => $cs_enabled,
 				'group'        => $cs_enabled ? 'blocking' : 'recommended',
-				'proposed'     => __( 'Blocks: keep the Shipping address block. Classic: avoid “Force shipping to customer billing address” / hiding shipping fields when Cybersource is on.', 'payway-payment-community' ),
+				'proposed'     => __( 'Blocks: keep the Shipping address block. Classic: avoid “Force shipping to customer billing address” / hiding shipping fields when Cybersource is on.', 'community-gateway-payway' ),
 				'symptom'      => $cs_enabled && ! $shipping_ui_ok
-					? __( 'Payment may fail fraud-prevention address validation.', 'payway-payment-community' )
+					? __( 'Payment may fail fraud-prevention address validation.', 'community-gateway-payway' )
 					: '',
 			),
 			array(
 				'id'           => 'debug',
 				'ok'           => true,
-				'label'        => __( 'Debug Mode', 'payway-payment-community' ),
+				'label'        => __( 'Debug Mode', 'community-gateway-payway' ),
 				'message'      => $debug_on
-					? __( 'Debug is on (logs under WooCommerce → Status → Logs). Turn it off in production: payment tokens can be written to the log.', 'payway-payment-community' )
-					: __( 'Debug is off (recommended in production). Enable it only for short troubleshooting.', 'payway-payment-community' ),
+					? __( 'Debug is on (logs under WooCommerce → Status → Logs). Turn it off in production: payment tokens can be written to the log.', 'community-gateway-payway' )
+					: __( 'Debug is off (recommended in production). Enable it only for short troubleshooting.', 'community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Configure debug', 'payway-payment-community' ),
+				'action_label' => __( 'Configure debug', 'community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
-				'proposed'     => __( 'Suggested: Debug = no. Enable only while diagnosing.', 'payway-payment-community' ),
+				'proposed'     => __( 'Suggested: Debug = no. Enable only while diagnosing.', 'community-gateway-payway' ),
 			),
 		);
 	}
@@ -459,8 +459,8 @@ class WC_Payway_Setup_Status {
 			WC_Payway_Config_Interface::FIELD_SANDBOX_MODE         => 'yes',
 			WC_Payway_Config_Interface::FIELD_CYBERSOURCE_ENABLED  => 'yes',
 			WC_Payway_Config_Interface::FIELD_DEBUG_ENABLED        => 'no',
-			WC_Payway_Config_Interface::FIELD_GATEWAY_TITLE        => __( 'Checkout Payway', 'payway-payment-community' ),
-			WC_Payway_Config_Interface::FIELD_GATEWAY_DESCRIPTION  => __( 'Pay with Payway using your card right from the store.', 'payway-payment-community' ),
+			WC_Payway_Config_Interface::FIELD_GATEWAY_TITLE        => __( 'Checkout Payway', 'community-gateway-payway' ),
+			WC_Payway_Config_Interface::FIELD_GATEWAY_DESCRIPTION  => __( 'Pay with Payway using your card right from the store.', 'community-gateway-payway' ),
 		);
 
 		$title_key     = WC_Payway_Config_Interface::FIELD_GATEWAY_TITLE;
@@ -620,15 +620,15 @@ class WC_Payway_Setup_Status {
 	 */
 	private static function checkout_surface_message( $blocks_checkout, $blocks_supported ) {
 		if ( $blocks_checkout && $blocks_supported ) {
-			return __( 'Checkout uses WooCommerce Blocks and Payway Blocks integration is available.', 'payway-payment-community' );
+			return __( 'Checkout uses WooCommerce Blocks and Payway Blocks integration is available.', 'community-gateway-payway' );
 		}
 		if ( $blocks_checkout && ! $blocks_supported ) {
-			return __( 'Checkout uses WooCommerce Blocks, but this WooCommerce build has no payment-method Blocks API. Shoppers may see “There are no payment methods available…”.', 'payway-payment-community' );
+			return __( 'Checkout uses WooCommerce Blocks, but this WooCommerce build has no payment-method Blocks API. Shoppers may see “There are no payment methods available…”.', 'community-gateway-payway' );
 		}
 		if ( ! $blocks_checkout && $blocks_supported ) {
-			return __( 'Classic checkout detected. Blocks integration is also available if you switch the page to the Checkout block.', 'payway-payment-community' );
+			return __( 'Classic checkout detected. Blocks integration is also available if you switch the page to the Checkout block.', 'community-gateway-payway' );
 		}
-		return __( 'Classic checkout detected (shortcode or equivalent).', 'payway-payment-community' );
+		return __( 'Classic checkout detected (shortcode or equivalent).', 'community-gateway-payway' );
 	}
 
 	/**

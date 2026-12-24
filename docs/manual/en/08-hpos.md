@@ -8,7 +8,7 @@ Typical enablement: **WooCommerce → Settings → Advanced → Features** → H
 
 ## Plugin compatibility
 
-Payway Payment Community **declares** compatibility with `custom_order_tables`. `_payway_*` metadata is read/written via the order CRUD API (`WC_Order::get_meta` / `update_meta_data`), not only `get_post_meta`.
+Community Payment Gateway for Payway **declares** compatibility with `custom_order_tables`. `_payway_*` metadata is read/written via the order CRUD API (`WC_Order::get_meta` / `update_meta_data`), not only `get_post_meta`.
 
 ## What to verify after a payment
 

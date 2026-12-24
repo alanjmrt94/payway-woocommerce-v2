@@ -1,10 +1,10 @@
-# Payway Payment Community
+# Community Payment Gateway for Payway
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/github/readme-banner-oscuro.png">
     <source media="(prefers-color-scheme: light)" srcset="assets/github/readme-banner-claro.png">
-    <img alt="Payway Payment Community — fork comunitario, no oficial" src="assets/github/readme-banner-claro.png" width="100%">
+    <img alt="Community Payment Gateway for Payway — fork comunitario, no oficial" src="assets/github/readme-banner-claro.png" width="100%">
   </picture>
 </p>
 
@@ -55,7 +55,7 @@ Partió del plugin original [payway-ar/plugin-woocommerce](https://github.com/pa
 ### i18n y packaging
 
 - Strings en inglés; locales `es*` cargan `es_AR`.
-- ZIP de release con carpeta raíz correcta (`payway-payment-community`) → `ci/dist/`.
+- ZIP de release con carpeta raíz correcta (`community-gateway-payway`) → `ci/dist/`.
 - Licencia **GPL-2.0-or-later** completa + docs de matriz / manual.
 
 Detalle versión a versión: [`CHANGELOG.md`](CHANGELOG.md).
@@ -71,10 +71,10 @@ Fuente Markdown: [`docs/manual/`](docs/manual/) (ES) · [`docs/manual/en/`](docs
 
 ## Instalación rápida
 
-1. Descargá el ZIP de [Releases](https://github.com/alanjmrt94/payway-woocommerce-v2/releases) (carpeta `payway-payment-community` en la raíz).
+1. Descargá el ZIP de [Releases](https://github.com/alanjmrt94/payway-woocommerce-v2/releases) (carpeta `community-gateway-payway` en la raíz).
 2. **Plugins → Añadir nuevo → Subir plugin**, o copiá la carpeta a `wp-content/plugins/`.
-3. Activá **Payway Payment Community**.
-4. **WooCommerce → Ajustes → Pagos → Payway Payment Community**: Enabled + claves.
+3. Activá **Community Payment Gateway for Payway**.
+4. **WooCommerce → Ajustes → Pagos → Community Payment Gateway for Payway**: Enabled + claves.
 5. **Payway → Instalación**: checklist y defaults (banco Todos, tarjetas, promociones).
 
 Más detalle: [`wc-gateway-payway/README.md`](wc-gateway-payway/README.md) · docs: [`docs/README.md`](docs/README.md) · manual: [`docs/manual/`](docs/manual/).

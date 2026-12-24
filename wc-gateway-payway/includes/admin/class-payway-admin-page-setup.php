@@ -1,6 +1,6 @@
 <?php
 /**
- * Payway Payment Community — gateway de pago para WooCommerce (fork independiente).
+ * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 
@@ -34,14 +34,22 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 	 */
 	public function render() {
 		if ( ! current_user_can( WC_Payway_Admin_Sanitize::required_capability() ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'payway-payment-community' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'community-gateway-payway' ) );
 		}
 
+		$asset_ver = function_exists( 'wc_payway_asset_version' ) ? wc_payway_asset_version() : '0.0.0';
 		wp_enqueue_style(
 			'wc-payway-admin',
 			plugins_url( 'assets/css/style-admin.css', WC_PAYWAY_PLUGIN_FILE ),
 			array(),
-			function_exists( 'wc_payway_asset_version' ) ? wc_payway_asset_version() : '0.0.0'
+			$asset_ver
+		);
+		wp_enqueue_script(
+			'payway-admin-setup',
+			plugins_url( 'assets/js/admin-setup.js', WC_PAYWAY_PLUGIN_FILE ),
+			array( 'jquery' ),
+			$asset_ver,
+			true
 		);
 
 		$notices = array();
@@ -82,7 +90,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 				'type'    => 'success',
 				'message' => sprintf(
 					/* translators: 1: changed count 2: list */
-					__( 'Recommended settings applied (%1$d changes): %2$s. API keys were not modified.', 'payway-payment-community' ),
+					__( 'Recommended settings applied (%1$d changes): %2$s. API keys were not modified.', 'community-gateway-payway' ),
 					count( $result['changed'] ),
 					$result['changed'] ? implode( ', ', $result['changed'] ) : '—'
 				),
@@ -95,11 +103,11 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 			$notices[] = $id
 				? array(
 					'type'    => 'success',
-					'message' => __( 'Bank “Todos” is available.', 'payway-payment-community' ),
+					'message' => __( 'Bank “Todos” is available.', 'community-gateway-payway' ),
 				)
 				: array(
 					'type'    => 'error',
-					'message' => __( 'Could not create bank Todos.', 'payway-payment-community' ),
+					'message' => __( 'Could not create bank Todos.', 'community-gateway-payway' ),
 				);
 			return $notices;
 		}
@@ -108,7 +116,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 			if ( empty( $selected ) ) {
 				$notices[] = array(
 					'type'    => 'error',
-					'message' => __( 'Select at least one card.', 'payway-payment-community' ),
+					'message' => __( 'Select at least one card.', 'community-gateway-payway' ),
 				);
 				return $notices;
 			}
@@ -118,7 +126,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 				'type'    => empty( $result['errors'] ) ? 'success' : 'warning',
 				'message' => sprintf(
 					/* translators: 1: created count 2: skipped count */
-					__( 'Cards: %1$d created, %2$d already existed.', 'payway-payment-community' ),
+					__( 'Cards: %1$d created, %2$d already existed.', 'community-gateway-payway' ),
 					count( $result['created'] ),
 					count( $result['skipped'] )
 				),
@@ -136,7 +144,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 			if ( empty( $selected ) ) {
 				$notices[] = array(
 					'type'    => 'error',
-					'message' => __( 'Select at least one card for promotions.', 'payway-payment-community' ),
+					'message' => __( 'Select at least one card for promotions.', 'community-gateway-payway' ),
 				);
 				return $notices;
 			}
@@ -149,7 +157,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 			if ( empty( $periods ) ) {
 				$notices[] = array(
 					'type'    => 'error',
-					'message' => __( 'Select at least one installment period.', 'payway-payment-community' ),
+					'message' => __( 'Select at least one installment period.', 'community-gateway-payway' ),
 				);
 				return $notices;
 			}
@@ -162,7 +170,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 				'type'    => 'success',
 				'message' => sprintf(
 					/* translators: 1: cards created 2: promos created 3: promos skipped 4: periods list */
-					__( 'Defaults: %1$d new cards, %2$d promotions created, %3$d promotions already existed (periods: %4$s).', 'payway-payment-community' ),
+					__( 'Defaults: %1$d new cards, %2$d promotions created, %3$d promotions already existed (periods: %4$s).', 'community-gateway-payway' ),
 					count( $cards_result['created'] ),
 					count( $promo_result['created'] ),
 					count( $promo_result['skipped'] ),

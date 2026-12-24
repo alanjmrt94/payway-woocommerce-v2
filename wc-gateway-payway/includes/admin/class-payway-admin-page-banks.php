@@ -1,6 +1,6 @@
 <?php
 /**
- * Payway Payment Community — gateway de pago para WooCommerce (fork independiente).
+ * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -52,8 +52,8 @@ class WC_Payway_Admin_Navigation_Page_Banks extends WP_List_Table {
 	 */
 	public function __construct() {
 		parent::__construct( [
-			'singular' => __( 'Bank', 'payway-payment-community' ),
-			'plural' => __( 'Banks', 'payway-payment-community' ),
+			'singular' => __( 'Bank', 'community-gateway-payway' ),
+			'plural' => __( 'Banks', 'community-gateway-payway' ),
 			'ajax' => false,
 			'screen' => 'payway_admin_page_banks'
 		] );
@@ -126,7 +126,7 @@ class WC_Payway_Admin_Navigation_Page_Banks extends WP_List_Table {
 	}
 
 	public function no_items() {
-		return __( 'No Banks available', 'payway-payment-community' );
+		return __( 'No Banks available', 'community-gateway-payway' );
 	}
 
 	/**
@@ -137,8 +137,8 @@ class WC_Payway_Admin_Navigation_Page_Banks extends WP_List_Table {
 	public function get_columns() {
 		$columns = [
 			// 'cb' => '<input type="checkbox" />',
-			'name' => __( 'Name', 'payway-payment-community' ),
-			// 'logo' => __( 'Logo', 'payway-payment-community' ),
+			'name' => __( 'Name', 'community-gateway-payway' ),
+			// 'logo' => __( 'Logo', 'community-gateway-payway' ),
 		];
 
 		return $columns;
@@ -164,13 +164,13 @@ class WC_Payway_Admin_Navigation_Page_Banks extends WP_List_Table {
 
 		$actions = [
 			'edit' => sprintf(
-				'<a href="?page=%s&action=%s&bank_id=%s">' . __( 'Edit', 'payway-payment-community' ) . '</a>',
+				'<a href="?page=%s&action=%s&bank_id=%s">' . __( 'Edit', 'community-gateway-payway' ) . '</a>',
 				esc_attr( $_REQUEST['page'] ),
 				'editbank',
 				absint( $item->id )
 			),
 			'delete' => sprintf(
-				'<a href="?page=%s&action=%s&bank_id=%s&_wpnonce=%s">' . __('Delete', 'payway-payment-community')  . '</a>',
+				'<a href="?page=%s&action=%s&bank_id=%s&_wpnonce=%s">' . __('Delete', 'community-gateway-payway')  . '</a>',
 				esc_attr( $_REQUEST['page'] ),
 				'deletebank',
 				absint( $item->id ),

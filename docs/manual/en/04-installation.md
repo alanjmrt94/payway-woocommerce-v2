@@ -2,25 +2,25 @@
 
 ![Upload plugin from wp-admin](assets/01-plugins-upload.png)
 
-![Payway Payment Community active in Plugins](assets/02-plugin-activated.png)
+![Community Payment Gateway for Payway active in Plugins](assets/02-plugin-activated.png)
 
 ## Download the ZIP
 
 1. Get the ZIP from [GitHub Releases](https://github.com/alanjmrt94/payway-woocommerce-v2/releases) (version **2.0.2** or newer).
-2. After unzip, the root folder must be **`payway-payment-community`** (one level; not a nested zip or a `payway-woocommerce-v2` folder).
+2. After unzip, the root folder must be **`community-gateway-payway`** (one level; not a nested zip or a `payway-woocommerce-v2` folder).
 
 ## Via WordPress admin
 
 1. Open wp-admin.
 2. **Plugins → Add New → Upload Plugin**.
 3. Select the `.zip` and **Install Now**.
-4. **Activate** **Payway Payment Community**.
+4. **Activate** **Community Payment Gateway for Payway**.
 
 ## Manual copy
 
 1. Unzip the archive.
 2. Copy `wc-gateway-payway` into `wp-content/plugins/`.
-3. In **Plugins → Installed Plugins**, activate **Payway Payment Community**.
+3. In **Plugins → Installed Plugins**, activate **Community Payment Gateway for Payway**.
 
 ## After activation
 
@@ -34,7 +34,7 @@ The **Payway** sidebar menu (Spanish locale) follows this order:
 
 1. **Payway → Setup → Apply recommended config**  
    Sets Enabled, Sandbox, Cybersource, Debug, title/description, and **decimals = 2**.
-2. **WooCommerce → Settings → Payments → Payway Payment Community**  
+2. **WooCommerce → Settings → Payments → Community Payment Gateway for Payway**  
    Enter Site Id / Public Key / Private Key for the active environment. See [05 — Configuration](05-configuration.md).
 3. In **Setup**: seed the catalog (bank “All”, cards and default promotions) or create them manually. See [06 — Banks, cards & promotions](06-banks-cards-promotions.md).
 4. Store currency: **ARS** or **USD**.
@@ -56,7 +56,7 @@ After activation, admin may redirect you to **Payway → Setup** for the checkli
 
 ## WooCommerce as a dependency
 
-The plugin declares `Requires Plugins: woocommerce`. Install and activate WooCommerce before (or with) Payway Payment Community.
+The plugin declares `Requires Plugins: woocommerce`. Install and activate WooCommerce before (or with) Community Payment Gateway for Payway.
 
 ## Test environment
 

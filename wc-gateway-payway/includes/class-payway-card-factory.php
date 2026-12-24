@@ -1,6 +1,6 @@
 <?php
 /**
- * Payway Payment Community — gateway de pago para WooCommerce (fork independiente).
+ * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -53,10 +53,10 @@ class WC_Payway_Card_Factory {
 	public static function validate_card_data( $data ) {
 		$errors = new WP_Error();
 		if ( empty( $data['card_name'] ) ) {
-			$errors->add( 'card_name', __( 'Card Name is a required field', 'payway-payment-community' ) );
+			$errors->add( 'card_name', __( 'Card Name is a required field', 'community-gateway-payway' ) );
 		}
 		if ( ! isset( $data['id_sps'] ) || '' === (string) $data['id_sps'] ) {
-			$errors->add( 'id_sps', __( 'ID SPS is a required field', 'payway-payment-community' ) );
+			$errors->add( 'id_sps', __( 'ID SPS is a required field', 'community-gateway-payway' ) );
 		}
 		return $errors->has_errors() ? $errors : true;
 	}

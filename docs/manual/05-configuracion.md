@@ -9,7 +9,7 @@ Configurar bancos y promociones en el menú **Payway** no alcanza: el método de
 ## Paso a paso
 
 1. Andá a **WooCommerce → Ajustes → Pagos**.
-2. Buscá **Payway Payment Community** (`payway_gateway`) y entrá a **Gestionar** / su pantalla de settings.
+2. Buscá **Community Payment Gateway for Payway** (`payway_gateway`) y entrá a **Gestionar** / su pantalla de settings.
 3. Marcá **Enabled** (activado).
 4. Completá **Título** y **Descripción** (texto visible en el checkout). El default Community es título **Checkout Payway**.
 5. Elegí el ambiente:

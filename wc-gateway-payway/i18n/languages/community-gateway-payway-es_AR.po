@@ -15,7 +15,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.1\n"
-"X-Domain: payway-payment-community\n"
+"X-Domain: community-gateway-payway\n"
 
 #. Plugin Name of the plugin
 msgid "Payway Payment Gateway for WooCommerce"
@@ -1089,8 +1089,8 @@ msgstr "Hay al menos una promoción activa y aplicable para el checkout."
 msgid "There is at least one promotion with fee_plans loaded."
 msgstr "Hay al menos una promoción con fee_plans cargados."
 
-msgid "This project is an independent development (Payway Payment Community). It is not an official Payway product and is not developed, maintained, endorsed, or certified by Payway."
-msgstr "Este proyecto es un desarrollo independiente (Payway Payment Community). No es un producto oficial de Payway, no está desarrollado, mantenido, respaldado ni certificado por Payway."
+msgid "This project is an independent development (Community Payment Gateway for Payway). It is not an official Payway product and is not developed, maintained, endorsed, or certified by Payway."
+msgstr "Este proyecto es un desarrollo independiente (Community Payment Gateway for Payway). No es un producto oficial de Payway, no está desarrollado, mantenido, respaldado ni certificado por Payway."
 
 msgid "Title: %s"
 msgstr "Título: %s"

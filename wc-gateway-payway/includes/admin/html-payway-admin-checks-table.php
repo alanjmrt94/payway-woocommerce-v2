@@ -2,7 +2,7 @@
 /**
  * Shared checklist table for Instalación / Status.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @var array $rows
  */
 
@@ -11,11 +11,11 @@ defined( 'ABSPATH' ) || exit;
 <table class="widefat striped payway-admin-status" style="max-width:1100px;margin-bottom:1.5em">
 	<thead>
 		<tr>
-			<th><?php esc_html_e( 'Status', 'payway-payment-community' ); ?></th>
-			<th><?php esc_html_e( 'Requirement', 'payway-payment-community' ); ?></th>
-			<th><?php esc_html_e( 'Detail', 'payway-payment-community' ); ?></th>
-			<th><?php esc_html_e( 'Suggestion', 'payway-payment-community' ); ?></th>
-			<th><?php esc_html_e( 'Action', 'payway-payment-community' ); ?></th>
+			<th><?php esc_html_e( 'Status', 'community-gateway-payway' ); ?></th>
+			<th><?php esc_html_e( 'Requirement', 'community-gateway-payway' ); ?></th>
+			<th><?php esc_html_e( 'Detail', 'community-gateway-payway' ); ?></th>
+			<th><?php esc_html_e( 'Suggestion', 'community-gateway-payway' ); ?></th>
+			<th><?php esc_html_e( 'Action', 'community-gateway-payway' ); ?></th>
 		</tr>
 	</thead>
 	<tbody>
@@ -25,15 +25,15 @@ defined( 'ABSPATH' ) || exit;
 			$is_blocking = ! empty( $check['blocking'] );
 			if ( $is_ok ) {
 				$mark_class = 'yes payway-ok';
-				$mark_label = __( 'OK', 'payway-payment-community' );
+				$mark_label = __( 'OK', 'community-gateway-payway' );
 				$mark_icon  = 'yes';
 			} elseif ( $is_blocking ) {
 				$mark_class = 'error payway-error';
-				$mark_label = __( 'Error', 'payway-payment-community' );
+				$mark_label = __( 'Error', 'community-gateway-payway' );
 				$mark_icon  = 'warning';
 			} else {
 				$mark_class = 'warning payway-warning';
-				$mark_label = __( 'Warning', 'payway-payment-community' );
+				$mark_label = __( 'Warning', 'community-gateway-payway' );
 				$mark_icon  = 'warning';
 			}
 			?>
@@ -51,7 +51,7 @@ defined( 'ABSPATH' ) || exit;
 						<br><em><?php
 						printf(
 							/* translators: %s: shopper-facing WooCommerce message */
-							esc_html__( 'Shopper symptom: %s', 'payway-payment-community' ),
+							esc_html__( 'Shopper symptom: %s', 'community-gateway-payway' ),
 							esc_html( $check['symptom'] )
 						);
 						?></em>

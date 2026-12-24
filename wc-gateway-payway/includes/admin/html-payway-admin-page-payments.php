@@ -2,7 +2,7 @@
 /**
  * Template: Recent payments list.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 
@@ -17,31 +17,31 @@ defined( 'ABSPATH' ) || exit;
 $base_url = admin_url( 'admin.php?page=payway_admin_payments' );
 ?>
 <div class="wrap payway-admin-payments">
-	<h1 class="wp-heading-inline"><?php esc_html_e( 'Recent Payments', 'payway-payment-community' ); ?></h1>
+	<h1 class="wp-heading-inline"><?php esc_html_e( 'Recent Payments', 'community-gateway-payway' ); ?></h1>
 
 	<form method="get" action="" class="payway-payments-filters" style="margin:1.5em 0;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
 		<input type="hidden" name="page" value="payway_admin_payments" />
 		<p>
-			<label for="payway_env"><strong><?php esc_html_e( 'Environment', 'payway-payment-community' ); ?></strong></label><br />
+			<label for="payway_env"><strong><?php esc_html_e( 'Environment', 'community-gateway-payway' ); ?></strong></label><br />
 			<select name="payway_env" id="payway_env">
 				<option value="<?php echo esc_attr( WC_Payway_Payment_List::ENV_SANDBOX ); ?>" <?php selected( $environment, WC_Payway_Payment_List::ENV_SANDBOX ); ?>>
-					<?php esc_html_e( 'Sandbox', 'payway-payment-community' ); ?>
+					<?php esc_html_e( 'Sandbox', 'community-gateway-payway' ); ?>
 				</option>
 				<option value="<?php echo esc_attr( WC_Payway_Payment_List::ENV_PRODUCTION ); ?>" <?php selected( $environment, WC_Payway_Payment_List::ENV_PRODUCTION ); ?>>
-					<?php esc_html_e( 'Production', 'payway-payment-community' ); ?>
+					<?php esc_html_e( 'Production', 'community-gateway-payway' ); ?>
 				</option>
 			</select>
 		</p>
 		<p>
-			<label for="payway_page"><strong><?php esc_html_e( 'Page', 'payway-payment-community' ); ?></strong></label><br />
+			<label for="payway_page"><strong><?php esc_html_e( 'Page', 'community-gateway-payway' ); ?></strong></label><br />
 			<input type="number" min="0" step="1" name="payway_page" id="payway_page" value="<?php echo esc_attr( (string) $page ); ?>" class="small-text" />
 		</p>
 		<p>
-			<label for="payway_size"><strong><?php esc_html_e( 'Page size', 'payway-payment-community' ); ?></strong></label><br />
+			<label for="payway_size"><strong><?php esc_html_e( 'Page size', 'community-gateway-payway' ); ?></strong></label><br />
 			<input type="number" min="1" max="<?php echo esc_attr( (string) WC_Payway_Payment_List::MAX_PAGE_SIZE ); ?>" step="1" name="payway_size" id="payway_size" value="<?php echo esc_attr( (string) $size ); ?>" class="small-text" />
 		</p>
 		<p>
-			<?php submit_button( __( 'Apply', 'payway-payment-community' ), 'secondary', '', false ); ?>
+			<?php submit_button( __( 'Apply', 'community-gateway-payway' ), 'secondary', '', false ); ?>
 		</p>
 	</form>
 
@@ -52,7 +52,7 @@ $base_url = admin_url( 'admin.php?page=payway_admin_payments' );
 				echo wp_kses_post(
 					sprintf(
 						/* translators: %s: WooCommerce Payments settings URL */
-						__( 'No API keys configured for this environment. Add them under <a href="%s">WooCommerce → Payments → Payway</a>.', 'payway-payment-community' ),
+						__( 'No API keys configured for this environment. Add them under <a href="%s">WooCommerce → Payments → Payway</a>.', 'community-gateway-payway' ),
 						esc_url( $payments_url )
 					)
 				);
@@ -65,20 +65,20 @@ $base_url = admin_url( 'admin.php?page=payway_admin_payments' );
 		</div>
 	<?php elseif ( empty( $list_result['results'] ) ) : ?>
 		<div class="notice notice-info inline">
-			<p><?php esc_html_e( 'No payments returned for the selected filters.', 'payway-payment-community' ); ?></p>
+			<p><?php esc_html_e( 'No payments returned for the selected filters.', 'community-gateway-payway' ); ?></p>
 		</div>
 	<?php else : ?>
 		<table class="widefat striped payway-payments-table" style="max-width:1400px">
 			<thead>
 				<tr>
-					<th><?php esc_html_e( 'ID', 'payway-payment-community' ); ?></th>
-					<th><?php esc_html_e( 'Site transaction ID', 'payway-payment-community' ); ?></th>
-					<th><?php esc_html_e( 'Status', 'payway-payment-community' ); ?></th>
-					<th><?php esc_html_e( 'Amount', 'payway-payment-community' ); ?></th>
-					<th><?php esc_html_e( 'Currency', 'payway-payment-community' ); ?></th>
-					<th><?php esc_html_e( 'Date', 'payway-payment-community' ); ?></th>
-					<th><?php esc_html_e( 'Installments', 'payway-payment-community' ); ?></th>
-					<th><?php esc_html_e( 'WooCommerce order', 'payway-payment-community' ); ?></th>
+					<th><?php esc_html_e( 'ID', 'community-gateway-payway' ); ?></th>
+					<th><?php esc_html_e( 'Site transaction ID', 'community-gateway-payway' ); ?></th>
+					<th><?php esc_html_e( 'Status', 'community-gateway-payway' ); ?></th>
+					<th><?php esc_html_e( 'Amount', 'community-gateway-payway' ); ?></th>
+					<th><?php esc_html_e( 'Currency', 'community-gateway-payway' ); ?></th>
+					<th><?php esc_html_e( 'Date', 'community-gateway-payway' ); ?></th>
+					<th><?php esc_html_e( 'Installments', 'community-gateway-payway' ); ?></th>
+					<th><?php esc_html_e( 'WooCommerce order', 'community-gateway-payway' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -110,7 +110,7 @@ $base_url = admin_url( 'admin.php?page=payway_admin_payments' );
 									<?php
 									printf(
 										/* translators: %d: WooCommerce order ID */
-										esc_html__( 'Order #%d', 'payway-payment-community' ),
+										esc_html__( 'Order #%d', 'community-gateway-payway' ),
 										(int) $order_id
 									);
 									?>
@@ -136,10 +136,10 @@ $base_url = admin_url( 'admin.php?page=payway_admin_payments' );
 		?>
 		<p class="tablenav" style="margin-top:1em">
 			<?php if ( $page > 0 ) : ?>
-				<a class="button" href="<?php echo esc_url( add_query_arg( 'payway_page', $prev, $nav_base ) ); ?>"><?php esc_html_e( '← Previous page', 'payway-payment-community' ); ?></a>
+				<a class="button" href="<?php echo esc_url( add_query_arg( 'payway_page', $prev, $nav_base ) ); ?>"><?php esc_html_e( '← Previous page', 'community-gateway-payway' ); ?></a>
 			<?php endif; ?>
 			<?php if ( ! empty( $list_result['has_more'] ) ) : ?>
-				<a class="button" href="<?php echo esc_url( add_query_arg( 'payway_page', $next, $nav_base ) ); ?>"><?php esc_html_e( 'Next page →', 'payway-payment-community' ); ?></a>
+				<a class="button" href="<?php echo esc_url( add_query_arg( 'payway_page', $next, $nav_base ) ); ?>"><?php esc_html_e( 'Next page →', 'community-gateway-payway' ); ?></a>
 			<?php endif; ?>
 		</p>
 	<?php endif; ?>

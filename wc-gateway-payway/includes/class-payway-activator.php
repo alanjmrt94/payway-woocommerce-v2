@@ -1,6 +1,6 @@
 <?php
 /**
- * Payway Payment Community — gateway de pago para WooCommerce (fork independiente).
+ * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -86,7 +86,7 @@ class WC_Payway_Activator implements WC_Payway_Activator_Interface {
 	public static function display_deactivation_notice() {
 		echo '<div class="notice notice-error"><p>';
 		echo wp_kses_post(
-			__( 'Payway Payment Gateway requires the <a href="http://wordpress.org/extend/plugins/woocommerce/">WooCommerce</a> plugin to run.', 'payway-payment-community' )
+			__( 'Payway Payment Gateway requires the <a href="http://wordpress.org/extend/plugins/woocommerce/">WooCommerce</a> plugin to run.', 'community-gateway-payway' )
 		);
 		echo '</p></div>';
 	}

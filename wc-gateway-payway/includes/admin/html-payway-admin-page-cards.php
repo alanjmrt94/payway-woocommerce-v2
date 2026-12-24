@@ -1,6 +1,6 @@
 <?php
 /**
- * Payway Payment Community — gateway de pago para WooCommerce (fork independiente).
+ * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 
@@ -39,8 +39,8 @@ $params = array(
 $is_creation = $params['action'] === $ACTION_NAME_NEW;
 
 $title = $is_creation
-	? esc_html__( 'Add New', 'payway-payment-community' )
-	: esc_html__( 'Cards', 'payway-payment-community' );
+	? esc_html__( 'Add New', 'community-gateway-payway' )
+	: esc_html__( 'Cards', 'community-gateway-payway' );
 ?>
 <div class="wrap">
 	<h1 class="wp-heading-inline">
@@ -48,11 +48,11 @@ $title = $is_creation
 	</h1>
 	<?php if ( '' === $params['action'] ) : ?>
 		<?php if ( isset( $_GET['payway_deleted'] ) && '1' === $_GET['payway_deleted'] ) : ?>
-			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Card deleted.', 'payway-payment-community' ); ?></p></div>
+			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Card deleted.', 'community-gateway-payway' ); ?></p></div>
 		<?php endif; ?>
-		<p class="description" style="max-width:900px"><?php esc_html_e( 'Each card must match the Decidir id_sps (payment method) used when building checkout options.', 'payway-payment-community' ); ?></p>
+		<p class="description" style="max-width:900px"><?php esc_html_e( 'Each card must match the Decidir id_sps (payment method) used when building checkout options.', 'community-gateway-payway' ); ?></p>
 		<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME . '&action=' . $ACTION_NAME_NEW ) ); ?>" class="page-title-action">
-			<?php echo esc_html__( 'Add New', 'payway-payment-community' ); ?>
+			<?php echo esc_html__( 'Add New', 'community-gateway-payway' ); ?>
 		</a>
 		<?php echo wp_kses_post( $this->get_table() ); ?>
 	<?php else : ?>
@@ -67,13 +67,13 @@ $title = $is_creation
 					$errors = new WP_Error();
 					$data   = WC_Payway_Admin_Sanitize::card_from_post( wp_unslash( $_POST ) );
 				if ( '' === $data['card_name'] ) {
-					$errors->add( 'card_name', __( 'Name is a required field', 'payway-payment-community' ) );
+					$errors->add( 'card_name', __( 'Name is a required field', 'community-gateway-payway' ) );
 				}
 				if ( '' === $data['id_sps'] ) {
-					$errors->add( 'id_sps', __( 'ID SPS is a required field', 'payway-payment-community' ) );
+					$errors->add( 'id_sps', __( 'ID SPS is a required field', 'community-gateway-payway' ) );
 				}
 				if ( '' === $data['id_nps'] ) {
-					$errors->add( 'id_nps', __( 'ID NPS is a required field', 'payway-payment-community' ) );
+					$errors->add( 'id_nps', __( 'ID NPS is a required field', 'community-gateway-payway' ) );
 				}
 				?>
 				<?php if ( ! $errors->has_errors() ) : ?>
@@ -83,8 +83,8 @@ $title = $is_creation
 						<?php wp_safe_redirect( $redirect ); ?>
 						<?php exit; ?>
 					<?php else : ?>
-						<p><?php echo esc_html__( 'Some things happened during Card creation', 'payway-payment-community' ); ?></p>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
+						<p><?php echo esc_html__( 'Some things happened during Card creation', 'community-gateway-payway' ); ?></p>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'community-gateway-payway' ); ?></a>
 					<?php endif; ?>
 				<?php else : ?>
 					<div class="error">
@@ -94,7 +94,7 @@ $title = $is_creation
 						<?php endforeach; ?>
 						</ul>
 					</div>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME . '&action=' . $ACTION_NAME_NEW ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME . '&action=' . $ACTION_NAME_NEW ) ); ?>"><?php echo esc_html__( 'Go back', 'community-gateway-payway' ); ?></a>
 				<?php endif; ?>
 			<?php elseif ( $post_action === $ACTION_NAME_EDIT ) : ?>
 				<?php check_admin_referer( 'payway-create-edit-card', '_wpnonce_payway-create-edit-card' ); ?>
@@ -107,11 +107,11 @@ $title = $is_creation
 					<?php wp_safe_redirect( $redirect ); ?>
 					<?php exit; ?>
 				<?php else : ?>
-					<p><?php echo esc_html__( 'Some things happened while updating the Card', 'payway-payment-community' ); ?></p>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
+					<p><?php echo esc_html__( 'Some things happened while updating the Card', 'community-gateway-payway' ); ?></p>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'community-gateway-payway' ); ?></a>
 				<?php endif; ?>
 			<?php else : ?>
-			<p><?php echo esc_html__( 'Unhandled action.', 'payway-payment-community' ); ?></p>
+			<p><?php echo esc_html__( 'Unhandled action.', 'community-gateway-payway' ); ?></p>
 			<?php endif; ?>
 		<?php elseif ( $ACTION_NAME_NEW === $params['action']
 			|| $ACTION_NAME_EDIT === $params['action'] ) : ?>
@@ -120,7 +120,7 @@ $title = $is_creation
 				<?php $card = $card_id ? $this->get_card( $card_id ) : false; ?>
 				<?php if ( $is_edit && ! $card ) : ?>
 					<?php $errors = new WP_Error(); ?>
-					<?php $errors->add( 'card_id', __( 'Card does not exist', 'payway-payment-community' ) ); ?>
+					<?php $errors->add( 'card_id', __( 'Card does not exist', 'community-gateway-payway' ) ); ?>
 					<div class="error">
 						<ul>
 						<?php foreach ( $errors->get_error_messages() as $err ) : ?>
@@ -128,7 +128,7 @@ $title = $is_creation
 						<?php endforeach; ?>
 						</ul>
 					</div>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'community-gateway-payway' ); ?></a>
 					<?php return; ?>
 				<?php endif; ?>
 				<form method="post" name="<?php echo esc_attr( $params['action'] ); ?>" id="<?php echo esc_attr( $params['action'] ); ?>" class="validate" novalidate="novalidate">
@@ -145,7 +145,7 @@ $title = $is_creation
 					<table class="form-table" role="presentation">
 						<tr class="form-field form-required">
 							<th scope="row"><label for="card_name">
-								<?php esc_html_e( 'Card Name', 'payway-payment-community' ); ?> <span class="description"><?php esc_html_e( '(required)', 'payway-payment-community' ); ?></span></label>
+								<?php esc_html_e( 'Card Name', 'community-gateway-payway' ); ?> <span class="description"><?php esc_html_e( '(required)', 'community-gateway-payway' ); ?></span></label>
 							</th>
 							<td>
 								<input name="card_name" type="text" id="card_name" value="<?php echo esc_attr( $card_name ); ?>" aria-required="true" autocapitalize="none" autocorrect="off" maxlength="100" />
@@ -153,16 +153,16 @@ $title = $is_creation
 						</tr>
 						<tr class="form-field form-required">
 							<th scope="row"><label for="id_sps">
-								<?php esc_html_e( 'ID SPS', 'payway-payment-community' ); ?> <span class="description"><?php esc_html_e( '(required)', 'payway-payment-community' ); ?></span></label>
+								<?php esc_html_e( 'ID SPS', 'community-gateway-payway' ); ?> <span class="description"><?php esc_html_e( '(required)', 'community-gateway-payway' ); ?></span></label>
 							</th>
 							<td>
 								<input name="id_sps" type="text" id="id_sps" value="<?php echo esc_attr( $id_sps ); ?>" aria-required="true" autocapitalize="none" autocorrect="off" maxlength="100" />
-								<p class="description"><?php esc_html_e( 'Numeric payment method id from Decidir / Mi Payway (must match the card brand at checkout).', 'payway-payment-community' ); ?></p>
+								<p class="description"><?php esc_html_e( 'Numeric payment method id from Decidir / Mi Payway (must match the card brand at checkout).', 'community-gateway-payway' ); ?></p>
 							</td>
 						</tr>
 						<tr class="form-field form-required">
 							<th scope="row"><label for="id_nps">
-								<?php esc_html_e( 'ID NPS', 'payway-payment-community' ); ?> <span class="description"><?php esc_html_e( '(required)', 'payway-payment-community' ); ?></span></label>
+								<?php esc_html_e( 'ID NPS', 'community-gateway-payway' ); ?> <span class="description"><?php esc_html_e( '(required)', 'community-gateway-payway' ); ?></span></label>
 							</th>
 							<td>
 								<input name="id_nps" type="text" id="id_nps" value="<?php echo esc_attr( $id_nps ); ?>" aria-required="true" autocapitalize="none" autocorrect="off" maxlength="100" />
@@ -171,19 +171,19 @@ $title = $is_creation
 					</table>
 					<div>
 						<?php if ( $is_edit ) : ?>
-							<?php submit_button( __( 'Save', 'payway-payment-community' ), 'primary', 'editcard', true, array( 'id' => 'editcardsub' ) ); ?>
+							<?php submit_button( __( 'Save', 'community-gateway-payway' ), 'primary', 'editcard', true, array( 'id' => 'editcardsub' ) ); ?>
 						<?php else : ?>
-							<?php submit_button( __( 'Add', 'payway-payment-community' ), 'primary', 'createcard', true, array( 'id' => 'newcardsub' ) ); ?>
+							<?php submit_button( __( 'Add', 'community-gateway-payway' ), 'primary', 'createcard', true, array( 'id' => 'newcardsub' ) ); ?>
 						<?php endif; ?>
 					</div>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'community-gateway-payway' ); ?></a>
 				</form>
 		<?php elseif ( $ACTION_NAME_DELETE === $params['action'] ) : ?>
 			<?php
 			WC_Payway_Admin_Sanitize::require_manage_cap();
 			$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
 			if ( ! $nonce || ! wp_verify_nonce( $nonce, '_wpnonce_payway-delete-card-' . $params['card_id'] ) ) {
-				wp_die( esc_html__( 'Invalid nonce. The card was not deleted.', 'payway-payment-community' ) );
+				wp_die( esc_html__( 'Invalid nonce. The card was not deleted.', 'community-gateway-payway' ) );
 			}
 			$this->delete_card( $params['card_id'] );
 			$redirect = add_query_arg( 'payway_deleted', '1', remove_query_arg( array( 'action', 'card_id', '_wpnonce', 'payway_deleted' ) ) );
@@ -191,7 +191,7 @@ $title = $is_creation
 			exit;
 			?>
 		<?php else : ?>
-			<p><?php echo esc_html__( 'You should not be here.', 'payway-payment-community' ); ?></p>
+			<p><?php echo esc_html__( 'You should not be here.', 'community-gateway-payway' ); ?></p>
 		<?php endif; ?>
 	<?php endif; ?>
 </div>

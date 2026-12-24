@@ -1,6 +1,6 @@
 <?php
 /**
- * Payway Payment Community — gateway de pago para WooCommerce (fork independiente).
+ * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -46,8 +46,8 @@ $promotion_form_values = null;
 
 // Page Title
 $title = $is_creation
-	? esc_html__('Add New', 'payway-payment-community')
-	: esc_html__('Promotions', 'payway-payment-community');
+	? esc_html__('Add New', 'community-gateway-payway')
+	: esc_html__('Promotions', 'community-gateway-payway');
 ?>
 <div class="wrap">
 	<h1 class="wp-heading-inline">
@@ -55,13 +55,13 @@ $title = $is_creation
 	</h1>
 	<?php if ( '' === $params['action'] ) : ?>
 		<?php if ( isset( $_GET['payway_deleted'] ) && '1' === $_GET['payway_deleted'] ) : ?>
-			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Promotion deleted.', 'payway-payment-community' ); ?></p></div>
+			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Promotion deleted.', 'community-gateway-payway' ); ?></p></div>
 		<?php endif; ?>
 		<p class="description" style="max-width:960px">
-			<?php esc_html_e( 'Each promotion ties a card and bank to installment fee plans. Use “No expiry” for standing installment rules; otherwise set From/To dates.', 'payway-payment-community' ); ?>
+			<?php esc_html_e( 'Each promotion ties a card and bank to installment fee plans. Use “No expiry” for standing installment rules; otherwise set From/To dates.', 'community-gateway-payway' ); ?>
 		</p>
 		<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME . '&action=' . $ACTION_NAME_NEW ) ); ?>" class="page-title-action">
-			<?php echo esc_html__( 'Add New', 'payway-payment-community' ); ?>
+			<?php echo esc_html__( 'Add New', 'community-gateway-payway' ); ?>
 		</a>
 		<?php echo wp_kses_post( $this->get_table() ); ?>
 	<?php else : ?>
@@ -84,8 +84,8 @@ $title = $is_creation
 						<?php wp_safe_redirect( $redirect ); ?>
 						<?php exit; ?>
 					<?php else : ?>
-						<p><?php echo esc_html__( 'Some things happened during Promotion creation', 'payway-payment-community' ); ?></p>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
+						<p><?php echo esc_html__( 'Some things happened during Promotion creation', 'community-gateway-payway' ); ?></p>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'community-gateway-payway' ); ?></a>
 						<?php return; ?>
 					<?php endif; ?>
 				<?php else : ?>
@@ -108,8 +108,8 @@ $title = $is_creation
 						<?php wp_safe_redirect( $redirect ); ?>
 						<?php exit; ?>
 					<?php else : ?>
-						<p><?php echo esc_html__( 'Ensure all required fields are being filled with valid information', 'payway-payment-community' ); ?></p>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
+						<p><?php echo esc_html__( 'Ensure all required fields are being filled with valid information', 'community-gateway-payway' ); ?></p>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'community-gateway-payway' ); ?></a>
 					<?php endif; ?>
 					<?php return; ?>
 				<?php else : ?>
@@ -141,7 +141,7 @@ $title = $is_creation
 				<?php endif; ?>
 				<?php if ( $is_edit && ! $promotion && ! $promotion_form_values ) : ?>
 					<?php $errors = new WP_Error(); ?>
-					<?php $errors->add( 'promotion_id', __( 'Promotion does not exist', 'payway-payment-community' ) ); ?>
+					<?php $errors->add( 'promotion_id', __( 'Promotion does not exist', 'community-gateway-payway' ) ); ?>
 					<div class="error">
 						<ul>
 						<?php foreach ( $errors->get_error_messages() as $err ) : ?>
@@ -149,7 +149,7 @@ $title = $is_creation
 						<?php endforeach; ?>
 						</ul>
 					</div>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'community-gateway-payway' ); ?></a>
 					<?php return; ?>
 				<?php endif; ?>
 				<form method="post" name="<?php echo esc_attr( $params['action'] ); ?>" id="<?php echo esc_attr( $params['action'] ); ?>" class="validate" novalidate="novalidate">
@@ -196,7 +196,7 @@ $title = $is_creation
 					<table class="form-table" role="presentation">
 						<tr class="form-field form-required">
 							<th scope="row"><label for="rule_name">
-								<?php esc_html_e( 'Promotion Name', 'payway-payment-community' ); ?> <span class="description"><?php echo esc_html__( '(required)', 'payway-payment-community' ); ?></span></label>
+								<?php esc_html_e( 'Promotion Name', 'community-gateway-payway' ); ?> <span class="description"><?php echo esc_html__( '(required)', 'community-gateway-payway' ); ?></span></label>
 							</th>
 							<td>
 								<input name="rule_name" type="text" id="rule_name" value="<?php echo esc_attr( $rule_name ); ?>" aria-required="true" autocapitalize="none" autocorrect="off" maxlength="100" />
@@ -204,29 +204,29 @@ $title = $is_creation
 						</tr>
 						<tr class="form-field form-required">
 							<th scope="row"><label for="is_active">
-								<?php esc_html_e( 'Is Active', 'payway-payment-community' ); ?></label>
+								<?php esc_html_e( 'Is Active', 'community-gateway-payway' ); ?></label>
 							</th>
 							<td>
 								<select name="is_active" type="text" id="is_active">
-									<option value="1" <?php selected( $is_active, 1 ); ?>><?php echo esc_html__( 'Enabled', 'payway-payment-community' ); ?></option>
-									<option value="0" <?php selected( $is_active, 0 ); ?>><?php echo esc_html__( 'Disabled', 'payway-payment-community' ); ?></option>
+									<option value="1" <?php selected( $is_active, 1 ); ?>><?php echo esc_html__( 'Enabled', 'community-gateway-payway' ); ?></option>
+									<option value="0" <?php selected( $is_active, 0 ); ?>><?php echo esc_html__( 'Disabled', 'community-gateway-payway' ); ?></option>
 								</select>
 							</td>
 						</tr>
 						<tr class="form-field">
 							<th scope="row"><label for="no_expiry">
-								<?php esc_html_e( 'No expiry', 'payway-payment-community' ); ?></label>
+								<?php esc_html_e( 'No expiry', 'community-gateway-payway' ); ?></label>
 							</th>
 							<td>
 								<label>
 									<input type="checkbox" name="no_expiry" id="no_expiry" value="1" <?php checked( $no_expiry, 1 ); ?> />
-									<?php esc_html_e( 'Do not validate end date (recommended for installment plans).', 'payway-payment-community' ); ?>
+									<?php esc_html_e( 'Do not validate end date (recommended for installment plans).', 'community-gateway-payway' ); ?>
 								</label>
 							</td>
 						</tr>
 						<tr class="form-field form-required">
 							<th scope="row"><label for="bank_id">
-								<?php esc_html_e( 'Bank', 'payway-payment-community' ); ?> <span class="description"><?php echo esc_html__( '(required)', 'payway-payment-community' ); ?></span></label>
+								<?php esc_html_e( 'Bank', 'community-gateway-payway' ); ?> <span class="description"><?php echo esc_html__( '(required)', 'community-gateway-payway' ); ?></span></label>
 							</th>
 							<td>
 								<select name="bank_id" type="text" id="bank_id" aria-required="true">
@@ -238,7 +238,7 @@ $title = $is_creation
 						</tr>
 						<tr class="form-field form-required">
 							<th scope="row"><label for="card_id">
-								<?php esc_html_e( 'Card', 'payway-payment-community' ); ?> <span class="description"><?php echo esc_html__( '(required)', 'payway-payment-community' ); ?></span></label>
+								<?php esc_html_e( 'Card', 'community-gateway-payway' ); ?> <span class="description"><?php echo esc_html__( '(required)', 'community-gateway-payway' ); ?></span></label>
 							</th>
 							<td>
 								<select name="card_id" type="text" id="card_id" aria-required="true">
@@ -250,7 +250,7 @@ $title = $is_creation
 						</tr>
 						<tr class="form-field form-required">
 							<th scope="row"><label for="from_date">
-								<?php esc_html_e( 'From Date', 'payway-payment-community' ); ?> <span class="description"><?php echo esc_html__( '(required)', 'payway-payment-community' ); ?></span></label>
+								<?php esc_html_e( 'From Date', 'community-gateway-payway' ); ?> <span class="description"><?php echo esc_html__( '(required)', 'community-gateway-payway' ); ?></span></label>
 							</th>
 							<td>
 								<input type="datetime-local" name="from_date" id="from_date" value="<?php echo esc_attr( $from_date ); ?>" />
@@ -258,22 +258,15 @@ $title = $is_creation
 						</tr>
 						<tr class="form-field form-required" id="payway-to-date-row" <?php echo $no_expiry ? 'style="display:none"' : ''; ?>>
 							<th scope="row"><label for="to_date">
-								<?php esc_html_e( 'To Date', 'payway-payment-community' ); ?> <span class="description"><?php echo esc_html__( '(required when expiry is enabled)', 'payway-payment-community' ); ?></span></label>
+								<?php esc_html_e( 'To Date', 'community-gateway-payway' ); ?> <span class="description"><?php echo esc_html__( '(required when expiry is enabled)', 'community-gateway-payway' ); ?></span></label>
 							</th>
 							<td>
 								<input type="datetime-local" name="to_date" id="to_date" value="<?php echo esc_attr( $to_date ); ?>"/>
 							</td>
 						</tr>
-						<script type="text/javascript">
-						jQuery(function ($) {
-							$('#no_expiry').on('change', function () {
-								$('#payway-to-date-row').toggle(!this.checked);
-							});
-						});
-						</script>
 						<tr class="form-field form-required">
 							<th scope="row"><label for="priority">
-								<?php esc_html_e( 'Priority', 'payway-payment-community' ); ?></label>
+								<?php esc_html_e( 'Priority', 'community-gateway-payway' ); ?></label>
 							</th>
 							<td>
 								<input name="priority" type="text" id="priority" value="<?php echo esc_attr( $priority ); ?>" maxlength="2" />
@@ -281,7 +274,7 @@ $title = $is_creation
 						</tr>
 						<tr class="form-field form-required">
 							<th scope="row"><label for="applicable_days">
-								<?php esc_html_e( 'Applicable days', 'payway-payment-community' ); ?> <span class="description"><?php echo esc_html__( '(required)', 'payway-payment-community' ); ?></span></label>
+								<?php esc_html_e( 'Applicable days', 'community-gateway-payway' ); ?> <span class="description"><?php echo esc_html__( '(required)', 'community-gateway-payway' ); ?></span></label>
 							</th>
 							<td>
 								<?php
@@ -304,19 +297,19 @@ $title = $is_creation
 
 					<div>
 						<?php if ( $is_edit ): ?>
-							<?php submit_button( __( 'Save', 'payway-payment-community' ), 'primary', 'editpromotion', true, array( 'id' => 'editpromotionsub' ) ); ?>
+							<?php submit_button( __( 'Save', 'community-gateway-payway' ), 'primary', 'editpromotion', true, array( 'id' => 'editpromotionsub' ) ); ?>
 						<?php else: ?>
-							<?php submit_button( __( 'Add', 'payway-payment-community' ), 'primary', 'createpromotion', true, array( 'id' => 'newpromotionsub' ) ); ?>
+							<?php submit_button( __( 'Add', 'community-gateway-payway' ), 'primary', 'createpromotion', true, array( 'id' => 'newpromotionsub' ) ); ?>
 						<?php endif; ?>
 					</div>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'community-gateway-payway' ); ?></a>
 				</form>
 		<?php elseif ( $ACTION_NAME_DELETE === $params['action'] ) : ?>
 			<?php
 			WC_Payway_Admin_Sanitize::require_manage_cap();
 			$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
 			if ( ! $nonce || ! wp_verify_nonce( $nonce, '_wpnonce_payway-delete-promotion-' . $params['promotion_id'] ) ) {
-				wp_die( esc_html__( 'Invalid nonce. The promotion was not deleted.', 'payway-payment-community' ) );
+				wp_die( esc_html__( 'Invalid nonce. The promotion was not deleted.', 'community-gateway-payway' ) );
 			}
 			$this->delete_promotion( $params['promotion_id'] );
 			$redirect = add_query_arg( 'payway_deleted', '1', remove_query_arg( array( 'action', 'promotion_id', '_wpnonce', 'payway_deleted' ) ) );

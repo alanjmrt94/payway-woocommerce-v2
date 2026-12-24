@@ -1,6 +1,6 @@
 <?php
 /**
- * Payway Payment Community — gateway de pago para WooCommerce (fork independiente).
+ * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -52,7 +52,7 @@ class WC_Payway_Bank_Factory {
 		$errors = new WP_Error();
 		$name   = isset( $data['name'] ) ? trim( (string) $data['name'] ) : '';
 		if ( '' === $name ) {
-			$errors->add( 'name', __( 'Name is a required field', 'payway-payment-community' ) );
+			$errors->add( 'name', __( 'Name is a required field', 'community-gateway-payway' ) );
 		}
 		return $errors->has_errors() ? $errors : true;
 	}

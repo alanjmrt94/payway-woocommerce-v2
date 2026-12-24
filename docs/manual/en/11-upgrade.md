@@ -8,8 +8,8 @@ Author: Alan Martinez ([alanjmrt94](https://github.com/alanjmrt94)).
 
 1. Note settings / banks / promos (or DB backup).
 2. Deactivate the original plugin.
-3. Install the Community ZIP (root folder `payway-payment-community`). You can remove the old `wc-gateway-payway` folder after deactivating it.
-4. Activate **Payway Payment Community**.
+3. Install the Community ZIP (root folder `community-gateway-payway`). You can remove the old `wc-gateway-payway` folder after deactivating it.
+4. Activate **Community Payment Gateway for Payway**.
 5. Run a sandbox payment (ideally with Cybersource ON).
 
 Tables `prisma_payway_*` and option `woocommerce_payway_gateway_settings` are reused on purpose.

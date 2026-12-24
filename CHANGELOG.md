@@ -1,6 +1,6 @@
 # Changelog
 
-Cambios notables de **Payway Payment Community** respecto del plugin original  
+Cambios notables de **Community Payment Gateway for Payway** respecto del plugin original  
 [`payway-ar/plugin-woocommerce`](https://github.com/payway-ar/plugin-woocommerce) **0.3.3**.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/) y [SemVer](https://semver.org/).
@@ -145,7 +145,7 @@ Pedido explícito: **MINOR 2.1.0**. Desde `2.0.7`: `fix=1` (`decidir.js` + hosts
 - **Breaking:** SDK PHP Decidir/Payway **V1.4.0 → V2.0.10** (`decidir2/php-sdk`). El SDK V2 **ya no multiplica ×100** los montos: el plugin envía `amount` y `purchase_totals.amount` en **centavos**.
 - Vendor unificado: `wc-gateway-payway/decidir/` es un puente Composer; se eliminó el árbol duplicado `decidir/Decidir/` y el vendor anidado basura.
 - Endpoint prod del SDK PHP: `https://ventasonline.payway.com.ar` (lo define el SDK; el `decidir.js` de checkout sigue en hosts frontend).
-- Connector `developer` / `service` atribuidos a Payway Payment Community.
+- Connector `developer` / `service` atribuidos a Community Payment Gateway for Payway.
 - Admin: menú **Setup → Banks → Cards → Promotions → Recent Payments → Status**; settings WC agrupados (General / Sandbox / Production); tips en keys; notices si faltan keys o promos; CRUD con ayuda/i18n/`Edit` domain.
 - Panel **Recent Payments** (`PaymentList`) con link a pedido WC por meta `_payway_*`.
 - Versión del plugin a **2.0.0**; constante SDK codebase `2.0.10`.
@@ -264,7 +264,7 @@ Se mantienen a propósito la carpeta `wc-gateway-payway`, el gateway id `payway_
 
 ### Added
 
-- Identidad **Payway Payment Community** (disclaimer de fork independiente).
+- Identidad **Community Payment Gateway for Payway** (disclaimer de fork independiente).
 - Licencia **GPL-2.0-or-later** completa (`LICENSE` + avisos en el plugin).
 - Documentación básica: README, matriz de compatibilidad provisional, notas de licencia.
 - Declaración de compatibilidad con **HPOS** y meta de pedidos vía API de WooCommerce.
@@ -309,7 +309,7 @@ Mitigaciones respecto de issues abiertos en el repo original (el fork no espera 
 
 1. Desactivar el plugin original.
 2. Reemplazar `wp-content/plugins/wc-gateway-payway` por esta versión (o subir el ZIP de release).
-3. Activar **Payway Payment Community**.
+3. Activar **Community Payment Gateway for Payway**.
 4. Revisar credenciales sandbox/prod y hacer una operación de prueba antes de producción.
 
 Settings y tablas (`woocommerce_payway_gateway_settings`, `prisma_payway_*`) se reutilizan con el mismo gateway id.

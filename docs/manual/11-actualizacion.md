@@ -10,12 +10,12 @@ SemVer (`MAJOR.MINOR.PATCH`). Fuente de verdad: header `Version:` en `index.php`
 
 ## Migración desde el plugin oficial (0.3.x)
 
-Se reutilizan settings y tablas; la carpeta WordPress pasa a ser `payway-payment-community`:
+Se reutilizan settings y tablas; la carpeta WordPress pasa a ser `community-gateway-payway`:
 
 1. Backup de DB y/o exportá settings / bancos / promos.
 2. Desactivá el plugin original (`wc-gateway-payway`).
-3. Instalá el ZIP Community (carpeta `payway-payment-community`). Podés dejar o borrar la carpeta vieja después de desactivar.
-4. Activá **Payway Payment Community**.
+3. Instalá el ZIP Community (carpeta `community-gateway-payway`). Podés dejar o borrar la carpeta vieja después de desactivar.
+4. Activá **Community Payment Gateway for Payway**.
 5. Revisá credenciales del ambiente y hacé **una operación sandbox** (idealmente con Cybersource ON).
 
 Se reutilizan `woocommerce_payway_gateway_settings` y tablas `prisma_payway_*`.

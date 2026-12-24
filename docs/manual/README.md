@@ -1,4 +1,4 @@
-# Manual — Payway Payment Community 2.1.x
+# Manual — Community Payment Gateway for Payway 2.1.x
 
 > **Disclaimer:** desarrollo independiente. No es un producto oficial de Payway; no está desarrollado, mantenido, respaldado ni certificado por Payway. Responsabilidad: Alan Martinez ([alanjmrt94](https://github.com/alanjmrt94)).
 

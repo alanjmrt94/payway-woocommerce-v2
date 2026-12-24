@@ -1,6 +1,6 @@
 <?php
 /**
- * Payway Payment Community — gateway de pago para WooCommerce (fork independiente).
+ * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -52,18 +52,12 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	 */
 	public function __construct() {
 		parent::__construct( [
-			'singular' => __( 'Promotion', 'payway-payment-community' ),
-			'plural' => __( 'Promotions', 'payway-payment-community' ),
+			'singular' => __( 'Promotion', 'community-gateway-payway' ),
+			'plural' => __( 'Promotions', 'community-gateway-payway' ),
 			'ajax' => false,
 			'screen' => 'payway_admin_page_promotions'
 		] );
 
-		// wp_register_script(
-		// 	'payway_admin_promotions_plans',
-		// 	plugins_url('assets/js/admin-promotions-plans.js', WC_PAYWAY_PLUGIN_FILE),
-		// 	array('jquery')
-		// );
-		// wp_enqueue_script('payway_admin_promotions_plans');
 	}
 
 	/**
@@ -123,7 +117,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 				$errors->add(
 					$field['name'],
 					/* translators: %s: field label */
-					sprintf( __( '%s is a required field', 'payway-payment-community' ), $field['label'] )
+					sprintf( __( '%s is a required field', 'community-gateway-payway' ), $field['label'] )
 				);
 			}
 		}
@@ -134,7 +128,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 			}
 			$errors->add(
 				'to_date',
-				__( 'To Date is required when the promotion has an expiry date', 'payway-payment-community' )
+				__( 'To Date is required when the promotion has an expiry date', 'community-gateway-payway' )
 			);
 		}
 
@@ -197,7 +191,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	}
 
 	public function no_items() {
-		return __( 'No Promotions available', 'payway-payment-community' );
+		return __( 'No Promotions available', 'community-gateway-payway' );
 	}
 
 	/**
@@ -269,14 +263,14 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	*/
 	public function get_columns() {
 		return array(
-			'rule_name' => __( 'Name', 'payway-payment-community' ),
-			'bank_id' => __( 'Bank', 'payway-payment-community' ),
-			'card_id' => __( 'Card', 'payway-payment-community' ),
-			'from_date' => __( 'From Date', 'payway-payment-community' ),
-			'to_date' => __( 'To Date', 'payway-payment-community' ),
-			'priority' => __( 'Priority', 'payway-payment-community' ),
-			'is_active' => __( 'Enabled?', 'payway-payment-community' ),
-			'applicable_days' => __( 'Applicable Days', 'payway-payment-community' )
+			'rule_name' => __( 'Name', 'community-gateway-payway' ),
+			'bank_id' => __( 'Bank', 'community-gateway-payway' ),
+			'card_id' => __( 'Card', 'community-gateway-payway' ),
+			'from_date' => __( 'From Date', 'community-gateway-payway' ),
+			'to_date' => __( 'To Date', 'community-gateway-payway' ),
+			'priority' => __( 'Priority', 'community-gateway-payway' ),
+			'is_active' => __( 'Enabled?', 'community-gateway-payway' ),
+			'applicable_days' => __( 'Applicable Days', 'community-gateway-payway' )
 		);
 	}
 
@@ -313,8 +307,8 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	 */
 	public function column_is_active( $item ) {
 		return $item->is_active
-			? __( 'Enabled', 'payway-payment-community' )
-			: __( 'Disabled', 'payway-payment-community' );
+			? __( 'Enabled', 'community-gateway-payway' )
+			: __( 'Disabled', 'community-gateway-payway' );
 	}
 
 	/**
@@ -361,13 +355,13 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 
 		$actions = [
 			'edit' => sprintf(
-				'<a href="?page=%s&action=%s&promotion_id=%s">' . __( 'Edit', 'payway-payment-community' ) . '</a>',
+				'<a href="?page=%s&action=%s&promotion_id=%s">' . __( 'Edit', 'community-gateway-payway' ) . '</a>',
 				esc_attr( $_REQUEST['page'] ),
 				'editpromotion',
 				absint( $item->id )
 			),
 			'delete' => sprintf(
-				'<a href="?page=%s&action=%s&promotion_id=%s&_wpnonce=%s">' . __('Delete', 'payway-payment-community')  . '</a>',
+				'<a href="?page=%s&action=%s&promotion_id=%s&_wpnonce=%s">' . __('Delete', 'community-gateway-payway')  . '</a>',
 				esc_attr( $_REQUEST['page'] ),
 				'deletepromotion',
 				absint( $item->id ),
@@ -430,9 +424,59 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	}
 
 	public function render() {
+		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( in_array( $action, array( 'newpromotion', 'editpromotion' ), true ) ) {
+			$this->enqueue_form_scripts();
+		}
+
 		require_once WC_PAYWAY_ABSPATH . 'includes/admin/html-payway-admin-page-promotions.php';
 
 		return $this;
+	}
+
+	/**
+	 * Scripts del formulario de alta/edición (sin JS inline).
+	 *
+	 * @return void
+	 */
+	private function enqueue_form_scripts() {
+		$asset_ver = function_exists( 'wc_payway_asset_version' ) ? wc_payway_asset_version() : '0.0.0';
+		wp_enqueue_script(
+			'payway-admin-promotions',
+			plugins_url( 'assets/js/admin-promotions.js', WC_PAYWAY_PLUGIN_FILE ),
+			array( 'jquery' ),
+			$asset_ver,
+			true
+		);
+		wp_enqueue_script(
+			'payway-admin-promotions-plans',
+			plugins_url( 'assets/js/admin-promotions-plans.js', WC_PAYWAY_PLUGIN_FILE ),
+			array( 'jquery' ),
+			$asset_ver,
+			true
+		);
+
+		$promotion_id = isset( $_GET['promotion_id'] ) ? absint( $_GET['promotion_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$plans        = array();
+		if ( $promotion_id && class_exists( 'WC_Payway_Promotion_Factory' ) ) {
+			$promotion = WC_Payway_Promotion_Factory::get_promotion( $promotion_id );
+			if ( $promotion && ! empty( $promotion->fee_plans ) ) {
+				$decoded = json_decode( $promotion->fee_plans, true );
+				if ( is_array( $decoded ) ) {
+					$plans = $decoded;
+				}
+			}
+		}
+
+		wp_localize_script(
+			'payway-admin-promotions-plans',
+			'paywayPromoPlans',
+			array(
+				'plans'       => $plans,
+				'mipymeMap'   => WC_Payway_Default_Catalog::MIPYME_FEE_TO_SEND,
+				'deleteLabel' => __( 'Delete', 'community-gateway-payway' ),
+			)
+		);
 	}
 
 	/**

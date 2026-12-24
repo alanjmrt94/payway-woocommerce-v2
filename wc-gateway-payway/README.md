@@ -1,4 +1,4 @@
-# Payway Payment Community
+# Community Payment Gateway for Payway
 
 Plugin WooCommerce para Payway/Decidir — **fork independiente** (no oficial de Payway).  
 Disclaimer y licencia: ver el [README del repositorio](../README.md). Mantenedor: Alan Martinez ([alanjmrt94](https://github.com/alanjmrt94)).
@@ -19,11 +19,11 @@ Disclaimer y licencia: ver el [README del repositorio](../README.md). Mantenedor
 
 ## Instalación
 
-El ZIP debe traer la carpeta `payway-payment-community` en la raíz. Subilo en **Plugins → Añadir nuevo → Subir plugin** o copialo a `wp-content/plugins/`.
+El ZIP debe traer la carpeta `community-gateway-payway` en la raíz. Subilo en **Plugins → Añadir nuevo → Subir plugin** o copialo a `wp-content/plugins/`.
 
 ## Configuración
 
-1. WooCommerce → Ajustes → Pagos → **Payway Payment Community** (Enabled + claves)
+1. WooCommerce → Ajustes → Pagos → **Community Payment Gateway for Payway** (Enabled + claves)
 2. **Payway → Instalación**: checklist y defaults (banco Todos, tarjetas, promos)
 3. Menú Payway: Banks / Cards / Promotions / **Recent Payments** / Status
 4. Moneda ARS o USD; decimales de WooCommerce en **2**
@@ -47,12 +47,12 @@ Salen del portal / backoffice Payway del comercio (sandbox y prod son distintas)
 
 ## Migración desde el plugin original
 
-Slug WordPress `payway-payment-community`. Se reutilizan options y tablas `prisma_payway_*` (el gateway id sigue siendo `payway_gateway`).
+Slug WordPress `community-gateway-payway`. Se reutilizan options y tablas `prisma_payway_*` (el gateway id sigue siendo `payway_gateway`).
 
 1. Anotá settings / bancos / promos (o backup de DB)  
 2. Desactivá el original  
 3. Reemplazá la carpeta por este fork (o subí el ZIP)  
-4. Activá **Payway Payment Community**  
+4. Activá **Community Payment Gateway for Payway**  
 5. Probá una operación en sandbox
 
 ## Docs y cambios

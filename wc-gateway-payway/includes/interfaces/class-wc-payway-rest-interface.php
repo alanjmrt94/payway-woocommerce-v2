@@ -1,6 +1,6 @@
 <?php
 /**
- * Payway Payment Community — gateway de pago para WooCommerce (fork independiente).
+ * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -95,12 +95,12 @@ interface WC_Payway_Rest_Interface {
 	 *
 	 * @var string
 	 */
-	const CONNECTOR_DEVELOPER = 'Payway Payment Community';
+	const CONNECTOR_DEVELOPER = 'Community Payment Gateway for Payway';
 
 	/**
 	 * Value to set transaction platform origin grouper
 	 *
 	 * @var string
 	 */
-	const CONNECTOR_GROUPER = 'payway-payment-community';
+	const CONNECTOR_GROUPER = 'community-gateway-payway';
 }

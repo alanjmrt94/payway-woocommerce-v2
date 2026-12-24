@@ -1,8 +1,8 @@
-=== Payway Payment Community ===
+=== Community Payment Gateway for Payway ===
 Contributors: alanjmrt94
 Donate link: https://github.com/alanjmrt94
 Tags: woocommerce, payments, payway, decidir, argentina
-Requires at least: 5.8.3
+Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 2.2.0
@@ -13,11 +13,11 @@ Independent WooCommerce payment gateway for Payway/Decidir. Community fork — n
 
 == Description ==
 
-**Payway Payment Community** connects your WooCommerce store to Payway/Decidir (browser tokenization + server-side charge).
+**Community Payment Gateway for Payway** connects your WooCommerce store to Payway/Decidir (browser tokenization + server-side charge).
 
 This is an **independent community fork** maintained by Alan Martinez (https://github.com/alanjmrt94). It is **not** developed, endorsed, or supported by Payway.
 
-Based on https://github.com/payway-ar/plugin-woocommerce 0.3.3. Settings and tables (`prisma_payway_*`) are reused so you can migrate without losing banks, cards, promotions, or keys. WordPress slug: `payway-payment-community`.
+Based on https://github.com/payway-ar/plugin-woocommerce 0.3.3. Settings and tables (`prisma_payway_*`) are reused so you can migrate without losing banks, cards, promotions, or keys. WordPress slug: `community-gateway-payway`.
 
 = Highlights =
 
@@ -41,9 +41,9 @@ Not an official Payway product. Obtain Site Id and API keys from your Payway mer
 
 == Installation ==
 
-1. Upload the plugin ZIP so the folder `payway-payment-community` lands in `wp-content/plugins/`, or install via **Plugins → Add New → Upload Plugin**.
-2. Activate **Payway Payment Community**.
-3. Go to **WooCommerce → Settings → Payments → Payway Payment Community** and enable the method with Sandbox or Production keys.
+1. Upload the plugin ZIP so the folder `community-gateway-payway` lands in `wp-content/plugins/`, or install via **Plugins → Add New → Upload Plugin**.
+2. Activate **Community Payment Gateway for Payway**.
+3. Go to **WooCommerce → Settings → Payments → Community Payment Gateway for Payway** and enable the method with Sandbox or Production keys.
 4. Open **Payway → Setup**: apply recommended config and seed banks/cards/promotions if needed.
 5. Set WooCommerce decimals to **2** and currency to ARS or USD.
 6. Run a sandbox payment before going live.
@@ -68,7 +68,28 @@ Some merchant sites require Fraud Detection. Keep Cybersource ON and complete bi
 
 = Does it support refunds from WooCommerce? =
 
-Not yet. The gateway does not declare `refunds` in `supports` in 2.1.x.
+Not yet. The gateway does not declare `refunds` in `supports` in 2.2.x.
+
+== External services ==
+
+This plugin connects to Payway / Decidir (Payway S.A.U.) to tokenize cards in the shopper browser and to create or query payments. The merchant must have a Payway online-sales account and API keys. The plugin does not send data until the merchant enables the gateway and a shopper pays (or an admin opens Recent Payments).
+
+= decidir.js (browser tokenization) =
+
+Loaded on checkout from `https://ventasonline.payway.com.ar/static/v2.6.4/decidir.js` (sandbox and production share this script host; the public key selects the environment).
+
+Card number, expiry, CVV, and cardholder name are sent from the shopper browser to Payway so a one-time token can be created. The private API key is not sent to the browser.
+
+= Payway REST API =
+
+Server-side calls use:
+
+* Sandbox: `https://developers-ventasonline.payway.com.ar/api/v2`
+* Production: `https://ventasonline.payway.com.ar/api/v2`
+
+When a shopper places an order, the store sends the payment token, amount (in cents), currency, installments, Site Id, merchant transaction id, customer email and billing data required by the API, and (if enabled) Cybersource fraud-detection fields. The merchant private key authenticates those requests. Recent Payments in wp-admin lists transactions for the configured Site Id.
+
+These services are provided by Payway S.A.U.: [terms of service](https://www.payway.com.ar/legales-terminos-y-condiciones), [privacy policy](https://www.payway.com.ar/legales).
 
 == Screenshots ==
 

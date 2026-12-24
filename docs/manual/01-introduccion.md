@@ -1,6 +1,6 @@
 # 1. Introducción
 
-**Payway Payment Community** es un gateway de pago para WooCommerce que conecta la tienda con Payway/Decidir (tokenización en el navegador + cobro en servidor).
+**Community Payment Gateway for Payway** es un gateway de pago para WooCommerce que conecta la tienda con Payway/Decidir (tokenización en el navegador + cobro en servidor).
 
 Es un **fork independiente** mantenido por Alan Martinez ([alanjmrt94](https://github.com/alanjmrt94)), a partir del plugin publicado en [payway-ar/plugin-woocommerce](https://github.com/payway-ar/plugin-woocommerce) (IURCO / Prisma SA), versión de referencia **0.3.3**.
 
@@ -23,9 +23,9 @@ Se conservan a propósito:
 
 | Concepto | Valor |
 |---|---|
-| Carpeta / slug WordPress | `payway-payment-community` |
+| Carpeta / slug WordPress | `community-gateway-payway` |
 | Gateway id | `payway_gateway` |
-| Text domain | `payway-payment-community` |
+| Text domain | `community-gateway-payway` |
 | Tablas | `prisma_payway_*` |
 | Option de settings | `woocommerce_payway_gateway_settings` |
 

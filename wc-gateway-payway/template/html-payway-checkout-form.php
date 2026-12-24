@@ -1,11 +1,11 @@
 <?php
 /**
- * Payway Payment Community — gateway de pago para WooCommerce (fork independiente).
+ * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 
@@ -18,7 +18,7 @@ $payway_gateway_field_id    = $payway_gateway_identifier . '_';
 $payway_gateway_description = $this->get_option( 'description' );
 
 ?>
-<fieldset id="<?php echo esc_attr( $payway_gateway_identifier ); ?>-cc-form" class="payway-payment-community">
+<fieldset id="<?php echo esc_attr( $payway_gateway_identifier ); ?>-cc-form" class="wc-gateway-payway">
 	<?php if ( ! empty( $payway_gateway_description ) ) : ?>
 		<hr style="border: 1px solid #ddd;">
 		<p class="fieldset-description">
@@ -34,42 +34,42 @@ $payway_gateway_description = $this->get_option( 'description' );
 		data-payway-cart-total="<?php echo esc_attr( $this->get_order_total() ); ?>" />
 	<div class="fields-wrapper">
 		<div class="form-row validate-required">
-			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_bank"><?php echo esc_html__( 'Bank', 'payway-payment-community' ); ?> <span class="required">*</span></label>
+			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_bank"><?php echo esc_html__( 'Bank', 'community-gateway-payway' ); ?> <span class="required">*</span></label>
 			<select id="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_bank"
 				class="input-text wc-credit-card-form-cc-bank"
 				name="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_bank">
-				<option value=""><?php echo esc_html__( 'Please select...', 'payway-payment-community' ); ?></option>
+				<option value=""><?php echo esc_html__( 'Please select...', 'community-gateway-payway' ); ?></option>
 			</select>
 		</div>
 		<div class="form-row validate-required">
-			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_type"><?php echo esc_html__( 'Card', 'payway-payment-community' ); ?> <span class="required">*</span></label>
+			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_type"><?php echo esc_html__( 'Card', 'community-gateway-payway' ); ?> <span class="required">*</span></label>
 			<select id="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_type"
 				class="input-text wc-credit-card-form-cc-type"
 				name="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_type">
-				<option value=""><?php echo esc_html__( 'Please select...', 'payway-payment-community' ); ?></option>
+				<option value=""><?php echo esc_html__( 'Please select...', 'community-gateway-payway' ); ?></option>
 			</select>
 		</div>
 		<div class="form-row validate-required">
-			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_installments"><?php echo esc_html__( 'Installments', 'payway-payment-community' ); ?> <span class="required">*</span></label>
+			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_installments"><?php echo esc_html__( 'Installments', 'community-gateway-payway' ); ?> <span class="required">*</span></label>
 			<select id="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_installments"
 				class="input-text wc-credit-card-form-cc-installments"
 				name="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_installments">
-				<option value=""><?php echo esc_html__( 'Please select...', 'payway-payment-community' ); ?></option>
+				<option value=""><?php echo esc_html__( 'Please select...', 'community-gateway-payway' ); ?></option>
 			</select>
 		</div>
 
 		<div class="form-row validate-required">
-			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_number"><?php echo esc_html__( 'Credit Card Number', 'payway-payment-community' ); ?> <span class="required">*</span></label>
+			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_number"><?php echo esc_html__( 'Credit Card Number', 'community-gateway-payway' ); ?> <span class="required">*</span></label>
 			<input type="text"
 				id="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_number"
 				name="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_number"
-				placeholder="<?php echo esc_attr__( 'Credit Card Number', 'payway-payment-community' ); ?>"
+				placeholder="<?php echo esc_attr__( 'Credit Card Number', 'community-gateway-payway' ); ?>"
 				class="input-text"
 				autocomplete="off" />
 		</div>
 
 		<div class="form-row validate-required">
-			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_exp_month"><?php echo esc_html__( 'Card Expiration Month', 'payway-payment-community' ); ?> <span class="required">*</span></label>
+			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_exp_month"><?php echo esc_html__( 'Card Expiration Month', 'community-gateway-payway' ); ?> <span class="required">*</span></label>
 			<input type="text"
 				id="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_exp_month"
 				name="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_exp_month"
@@ -78,7 +78,7 @@ $payway_gateway_description = $this->get_option( 'description' );
 				autocomplete="off" />
 		</div>
 		<div class="form-row validate-required">
-			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_exp_year"><?php echo esc_html__( 'Card Expiration Year', 'payway-payment-community' ); ?> <span class="required">*</span></label>
+			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_exp_year"><?php echo esc_html__( 'Card Expiration Year', 'community-gateway-payway' ); ?> <span class="required">*</span></label>
 			<input type="text"
 				id="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_exp_year"
 				name="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_exp_year"
@@ -97,23 +97,23 @@ $payway_gateway_description = $this->get_option( 'description' );
 		</div>
 
 		<div class="form-row validate-required">
-			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_holder_name"><?php echo esc_html__( 'Holder Name', 'payway-payment-community' ); ?> <span class="required">*</span></label>
+			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_holder_name"><?php echo esc_html__( 'Holder Name', 'community-gateway-payway' ); ?> <span class="required">*</span></label>
 			<input type="text"
 				id="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_holder_name"
 				name="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_holder_name"
-				placeholder="<?php echo esc_attr__( 'Holder Name', 'payway-payment-community' ); ?>"
+				placeholder="<?php echo esc_attr__( 'Holder Name', 'community-gateway-payway' ); ?>"
 				class="input-text"
 				autocomplete="off" />
 		</div>
 
 		<div class="form-row validate-required">
-			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_doc_type"><?php echo esc_html__( 'Document Type', 'payway-payment-community' ); ?> <span class="required">*</span></label>
+			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_doc_type"><?php echo esc_html__( 'Document Type', 'community-gateway-payway' ); ?> <span class="required">*</span></label>
 			<select id="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_doc_type" name="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_doc_type">
 				<option selected value="dni">DNI</option>
 			</select>
 		</div>
 		<div class="form-row validate-required">
-			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_doc_number"><?php echo esc_html__( 'Document Number', 'payway-payment-community' ); ?> <span class="required">*</span></label>
+			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_doc_number"><?php echo esc_html__( 'Document Number', 'community-gateway-payway' ); ?> <span class="required">*</span></label>
 			<input type="text"
 				id="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_doc_number"
 				name="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_doc_number"
@@ -122,7 +122,7 @@ $payway_gateway_description = $this->get_option( 'description' );
 		</div>
 
 		<div class="form-row">
-			<label for="cc-direccion"><?php echo esc_html__( 'Billing Address', 'payway-payment-community' ); ?></label>
+			<label for="cc-direccion"><?php echo esc_html__( 'Billing Address', 'community-gateway-payway' ); ?></label>
 			<input type="text"
 				id="cc-direccion"
 				name="cc-direccion"
@@ -131,7 +131,7 @@ $payway_gateway_description = $this->get_option( 'description' );
 		</div>
 
 		<div class="form-row validate-required">
-			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_holder_door_number"><?php echo esc_html__( 'Street number (door number)', 'payway-payment-community' ); ?> <span class="required">*</span></label>
+			<label for="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_holder_door_number"><?php echo esc_html__( 'Street number (door number)', 'community-gateway-payway' ); ?> <span class="required">*</span></label>
 			<input type="text"
 				id="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_holder_door_number"
 				name="<?php echo esc_attr( $payway_gateway_field_id ); ?>cc_holder_door_number"

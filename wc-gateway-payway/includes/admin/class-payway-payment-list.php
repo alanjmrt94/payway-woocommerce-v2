@@ -2,7 +2,7 @@
 /**
  * Admin service: Decidir PaymentList for the active or selected environment.
  *
- * @package payway-payment-community
+ * @package community-gateway-payway
  * @license GPL-2.0-or-later
  */
 
@@ -67,7 +67,7 @@ class WC_Payway_Payment_List {
 		);
 
 		if ( ! self::environment_has_credentials( $environment ) ) {
-			$empty['error_message'] = __( 'Configure API keys for this environment under WooCommerce → Payments.', 'payway-payment-community' );
+			$empty['error_message'] = __( 'Configure API keys for this environment under WooCommerce → Payments.', 'community-gateway-payway' );
 			return $empty;
 		}
 
@@ -152,15 +152,15 @@ class WC_Payway_Payment_List {
 	 */
 	private static function human_error_message( $code, $e ) {
 		if ( 401 === $code ) {
-			return __( 'Decidir returned 401 Unauthorized: check that the private key matches the selected environment and is active.', 'payway-payment-community' );
+			return __( 'Decidir returned 401 Unauthorized: check that the private key matches the selected environment and is active.', 'community-gateway-payway' );
 		}
 		if ( 403 === $code ) {
-			return __( 'Decidir returned 403 Forbidden: this private key is not allowed to list payments for the merchant.', 'payway-payment-community' );
+			return __( 'Decidir returned 403 Forbidden: this private key is not allowed to list payments for the merchant.', 'community-gateway-payway' );
 		}
 
 		return $e->getMessage()
 			? $e->getMessage()
-			: __( 'Could not load payments from Decidir.', 'payway-payment-community' );
+			: __( 'Could not load payments from Decidir.', 'community-gateway-payway' );
 	}
 
 	/**
