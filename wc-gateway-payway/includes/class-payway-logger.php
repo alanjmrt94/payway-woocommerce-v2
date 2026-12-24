@@ -21,6 +21,7 @@
  * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
+
 /**
  * Logger seguro — respeta Debug Mode y redacta secretos.
  *
@@ -36,17 +37,30 @@ class WC_Payway_Logger {
 
 	const LOG_SOURCE = 'payway-gateway';
 
-	/** @var WC_Logger */
-	static $wc_logger;
+	/**
+	 * Logger de WooCommerce.
+	 *
+	 * @var WC_Logger
+	 */
+	public static $wc_logger;
 
-	/** @var self|null */
+	/**
+	 * Instancia singleton.
+	 *
+	 * @var self|null
+	 */
 	protected static $instance = null;
 
+	/**
+	 * Inicializa el logger de WooCommerce.
+	 */
 	public function __construct() {
 		self::$wc_logger = wc_get_logger();
 	}
 
 	/**
+	 * Devuelve la instancia singleton.
+	 *
 	 * @return self
 	 */
 	public static function instance() {
@@ -57,6 +71,8 @@ class WC_Payway_Logger {
 	}
 
 	/**
+	 * Devuelve el logger de WooCommerce.
+	 *
 	 * @return WC_Logger
 	 */
 	public static function get_logger() {
@@ -67,8 +83,10 @@ class WC_Payway_Logger {
 	}
 
 	/**
-	 * @param string $message
-	 * @param string $level
+	 * Escribe un mensaje si Debug Mode lo permite.
+	 *
+	 * @param string $message Mensaje a registrar.
+	 * @param string $level   Nivel WC_Log_Levels.
 	 * @return void
 	 */
 	public static function log( $message, $level = 'info' ) {
@@ -87,7 +105,9 @@ class WC_Payway_Logger {
 	}
 
 	/**
-	 * @param string $message
+	 * Log de nivel info.
+	 *
+	 * @param string $message Mensaje a registrar.
 	 * @return void
 	 */
 	public static function info( $message ) {
@@ -95,7 +115,9 @@ class WC_Payway_Logger {
 	}
 
 	/**
-	 * @param string $message
+	 * Log de nivel debug.
+	 *
+	 * @param string $message Mensaje a registrar.
 	 * @return void
 	 */
 	public static function debug( $message ) {
@@ -103,7 +125,9 @@ class WC_Payway_Logger {
 	}
 
 	/**
-	 * @param string $message
+	 * Log de nivel error.
+	 *
+	 * @param string $message Mensaje a registrar.
 	 * @return void
 	 */
 	public static function error( $message ) {
@@ -113,7 +137,7 @@ class WC_Payway_Logger {
 	/**
 	 * Redacta claves sensibles en texto libre.
 	 *
-	 * @param mixed $message
+	 * @param mixed $message Texto o estructura a redactar.
 	 * @return string
 	 */
 	public static function redact( $message ) {
@@ -124,16 +148,16 @@ class WC_Payway_Logger {
 		$keys = 'private_key|public_key|customer_token|authenticated_token|payway_gateway_cc_token|token|security_code|card_number';
 
 		$quoted = array(
-			// JSON / "key: value"
+			// JSON / "key: value".
 			'/("?(?:' . $keys . ')"?[ \t]*[:=][ \t]*")[^"]*(")/i',
-			// print_r con comillas: [token] => '…'
+			// print_r con comillas: [token] => '…'.
 			'/(\[?(?:' . $keys . ')\]?[ \t]*=>[ \t]*\')[^\']*(\')/i',
 		);
 		foreach ( $quoted as $pattern ) {
 			$message = preg_replace( $pattern, '$1[REDACTED]$2', $message );
 		}
 
-		// print_r sin comillas: [token] => uuid (no cruzar de línea si el valor está vacío)
+		// print_r sin comillas: [token] => uuid (no cruzar de línea si el valor está vacío).
 		$message = preg_replace(
 			'/(\[?(?:' . $keys . ')\]?[ \t]*=>[ \t]*)([^\s\r\n]+)/i',
 			'$1[REDACTED]',

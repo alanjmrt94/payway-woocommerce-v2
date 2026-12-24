@@ -21,25 +21,28 @@
  * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
+
 /**
+ * Settings de WooCommerce Payments para Payway.
+ *
  * @author IURCO - Prisma SA
  */
 
 defined( 'ABSPATH' ) || exit;
 
 return array(
-	'payway_section_general' => array(
+	'payway_section_general'                              => array(
 		'title' => __( 'General', 'payway-payment-community' ),
 		'type'  => 'title',
 	),
-	WC_Payway_Config_Interface::FIELD_ENABLED => array(
+	WC_Payway_Config_Interface::FIELD_ENABLED             => array(
 		'title'       => __( 'Enabled', 'payway-payment-community' ),
 		'label'       => __( 'Enabled?', 'payway-payment-community' ),
 		'type'        => 'checkbox',
 		'description' => '',
 		'default'     => 'no',
 	),
-	WC_Payway_Config_Interface::FIELD_GATEWAY_TITLE => array(
+	WC_Payway_Config_Interface::FIELD_GATEWAY_TITLE       => array(
 		'title'       => __( 'Title', 'payway-payment-community' ),
 		'type'        => 'text',
 		'description' => __( 'Payment method title that will be displayed during Checkout.', 'payway-payment-community' ),
@@ -52,7 +55,7 @@ return array(
 		'description' => __( 'This controls the description which the user sees during checkout.', 'payway-payment-community' ),
 		'default'     => __( 'Pay with Payway using your card right from the store.', 'payway-payment-community' ),
 	),
-	WC_Payway_Config_Interface::FIELD_SANDBOX_MODE => array(
+	WC_Payway_Config_Interface::FIELD_SANDBOX_MODE        => array(
 		'title'       => __( 'Sandbox Mode', 'payway-payment-community' ),
 		'label'       => __( 'Enable test mode', 'payway-payment-community' ),
 		'type'        => 'checkbox',
@@ -68,7 +71,7 @@ return array(
 		'desc_tip'    => true,
 		'default'     => 'yes',
 	),
-	WC_Payway_Config_Interface::FIELD_DEBUG_ENABLED => array(
+	WC_Payway_Config_Interface::FIELD_DEBUG_ENABLED       => array(
 		'title'       => __( 'Debug Mode', 'payway-payment-community' ),
 		'label'       => __( 'Enable debug log', 'payway-payment-community' ),
 		'type'        => 'checkbox',
@@ -79,19 +82,19 @@ return array(
 		),
 		'default'     => 'no',
 	),
-	'payway_section_sandbox_credentials' => array(
-		'title' => __( 'Sandbox credentials', 'payway-payment-community' ),
-		'type'  => 'title',
+	'payway_section_sandbox_credentials'                  => array(
+		'title'       => __( 'Sandbox credentials', 'payway-payment-community' ),
+		'type'        => 'title',
 		'description' => __( 'Used when Sandbox Mode is enabled. Public key is exposed to the browser; keep the private key server-side only.', 'payway-payment-community' ),
 	),
-	WC_Payway_Config_Interface::FIELD_SANDBOX_SITE_ID => array(
+	WC_Payway_Config_Interface::FIELD_SANDBOX_SITE_ID     => array(
 		'title'       => __( 'Sandbox Site Id', 'payway-payment-community' ),
 		'type'        => 'text',
 		'description' => __( 'One Site Id per environment. Parent/child merchant trees are not supported in this plugin — use the Site Id issued for this store.', 'payway-payment-community' ),
 		'desc_tip'    => true,
 		'default'     => '',
 	),
-	WC_Payway_Config_Interface::FIELD_SANDBOX_PUBLIC_KEY => array(
+	WC_Payway_Config_Interface::FIELD_SANDBOX_PUBLIC_KEY  => array(
 		'title'       => __( 'Sandbox Public Key', 'payway-payment-community' ),
 		'type'        => 'text',
 		'description' => __( 'Public API key from Mi Payway / Decidir (sandbox). Used in the checkout form and tokenization.', 'payway-payment-community' ),
@@ -105,12 +108,12 @@ return array(
 		'desc_tip'    => true,
 		'default'     => '',
 	),
-	'payway_section_production_credentials' => array(
-		'title' => __( 'Production credentials', 'payway-payment-community' ),
-		'type'  => 'title',
+	'payway_section_production_credentials'               => array(
+		'title'       => __( 'Production credentials', 'payway-payment-community' ),
+		'type'        => 'title',
 		'description' => __( 'Used when Sandbox Mode is disabled. Public key is exposed to the browser; keep the private key server-side only.', 'payway-payment-community' ),
 	),
-	WC_Payway_Config_Interface::FIELD_PRODUCTION_SITE_ID => array(
+	WC_Payway_Config_Interface::FIELD_PRODUCTION_SITE_ID  => array(
 		'title'       => __( 'Production Site Id', 'payway-payment-community' ),
 		'type'        => 'text',
 		'description' => __( 'One Site Id per environment. Parent/child merchant trees are not supported in this plugin — use the Site Id issued for this store.', 'payway-payment-community' ),

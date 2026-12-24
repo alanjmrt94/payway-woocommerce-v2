@@ -15,6 +15,8 @@ defined( 'ABSPATH' ) || exit;
 final class WC_Payway_Blocks_Bootstrap {
 
 	/**
+	 * Engancha el registro del medio de pago Blocks.
+	 *
 	 * @return void
 	 */
 	public static function init() {
@@ -22,6 +24,8 @@ final class WC_Payway_Blocks_Bootstrap {
 	}
 
 	/**
+	 * Carga la clase del medio de pago cuando Blocks está disponible.
+	 *
 	 * @return void
 	 */
 	public static function on_blocks_loaded() {
