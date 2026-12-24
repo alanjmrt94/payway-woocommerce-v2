@@ -4,6 +4,14 @@ Merchant-oriented summary. Full detail: root [`CHANGELOG.md`](../../../CHANGELOG
 
 Notable changes versus original [payway-ar/plugin-woocommerce](https://github.com/payway-ar/plugin-woocommerce) **0.3.3**.
 
+## [2.2.1] — 2026-12-24
+
+### Fixed
+
+- Name **Community Payment Gateway for Payway** and slug **`community-gateway-payway`**.
+- WordPress.org review fixes (admin scripts, minimum WP version, external services).
+- Version **2.2.1**.
+
 ## [2.2.0] — 2026-12-24
 
 ### Fixed

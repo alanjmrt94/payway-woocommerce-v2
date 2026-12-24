@@ -13,7 +13,7 @@ Fuente de diseño: [`../../assets/wordpress-org/`](../../assets/wordpress-org/) 
 
 Mantenedor: Alan Martinez ([alanjmrt94](https://github.com/alanjmrt94)).
 
-Versión del kit alineada a **Stable tag 2.2.0** (`readme.txt`). El ZIP se genera en local con `ci/bin/package-plugin-zip.sh` → `ci/dist/community-gateway-payway-2.2.0.zip`. No subir a WordPress.org hasta pedido explícito.
+Versión del kit alineada a **Stable tag 2.2.1** (`readme.txt`). El ZIP se genera en local con `ci/bin/package-plugin-zip.sh` → `ci/dist/community-gateway-payway-2.2.1.zip`. No subir a WordPress.org hasta pedido explícito.
 
 ## Submit
 

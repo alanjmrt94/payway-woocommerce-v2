@@ -4,6 +4,14 @@ Resumen orientado al comercio. Detalle completo: [`CHANGELOG.md`](../../CHANGELO
 
 Cambios notables respecto del plugin original [payway-ar/plugin-woocommerce](https://github.com/payway-ar/plugin-woocommerce) **0.3.3**.
 
+## [2.2.1] — 2026-12-24
+
+### Fixed
+
+- Nombre **Community Payment Gateway for Payway** y slug **`community-gateway-payway`**.
+- Ajustes pedidos por la revisión de WordPress.org (scripts admin, versión mínima WP, servicios externos).
+- Versión **2.2.1**.
+
 ## [2.2.0] — 2026-12-24
 
 ### Fixed

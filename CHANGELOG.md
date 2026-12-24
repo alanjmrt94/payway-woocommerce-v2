@@ -5,6 +5,26 @@ Cambios notables de **Community Payment Gateway for Payway** respecto del plugin
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/) y [SemVer](https://semver.org/).
 
+## [2.2.1] — 2026-12-24
+
+### Fixed
+
+- Nombre visible **Community Payment Gateway for Payway** y slug **`community-gateway-payway`** (marca al final, sin implicar producto oficial).
+- Scripts de admin (Setup, Promotions, fee plans) encolados con `wp_enqueue_script` / `wp_localize_script`.
+- `Requires at least: 5.8` en header y `readme.txt`.
+- Sección **External services** en `readme.txt` (decidir.js, API sandbox/producción, datos enviados, términos y privacidad).
+- Clase gateway `WC_Payway_Gateway` (prefijo `WC_Payway_`).
+
+### Changed
+
+- Versión del plugin a **2.2.1**.
+
+### Conteo SemVer
+
+Desde `2.2.0`: `feat=0`, `fix=1`, `N=1` → **PATCH 2.2.1**. Mismo minor 2.2 (cumplimiento WordPress.org).
+
+---
+
 ## [2.2.0] — 2026-12-24
 
 ### Fixed
@@ -316,6 +336,7 @@ Settings y tablas (`woocommerce_payway_gateway_settings`, `prisma_payway_*`) se 
 
 ---
 
+[2.2.1]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.2.1
 [2.2.0]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.2.0
 [2.1.0]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.1.0
 [2.0.7]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.0.7
