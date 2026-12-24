@@ -36,15 +36,16 @@ El SDK PHP **2.0.10** no multiplica ×100. El plugin envía `amount` y `purchase
 - `wc_payway_request_builder_process_before|after`
 - `woocommerce_payway_supported_currencies`
 - `woocommerce_payway_icon`
-- `woocommerce_payway_decidir_js_url` — URL de `decidir.js` (default CDN versionada)
+- `woocommerce_payway_decidir_js_url` — URL de `decidir.js` (default CDN `https://ventasonline.payway.com.ar/static/v2.6.4/decidir.js`)
+- API sandbox: `https://developers-ventasonline.payway.com.ar/api/v2` · API prod: `https://ventasonline.payway.com.ar/api/v2`
 - `payway_skip_settings_cache` / `payway_skip_promo_cache`
 
 ## Empaquetado
 
 ```bash
 ci/bin/package-plugin-zip.sh          # lee Version del header
-ci/bin/package-plugin-zip.sh 2.0.7    # fuerza versión en el nombre
-# → ci/dist/wc-gateway-payway-2.0.7.zip
+ci/bin/package-plugin-zip.sh 2.1.0    # fuerza versión en el nombre
+# → ci/dist/wc-gateway-payway-2.1.0.zip
 
 # PDFs del manual:
 # cd ci && npm install && npx playwright install chromium

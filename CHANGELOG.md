@@ -5,6 +5,21 @@ Cambios notables de **Payway Payment Community** respecto del plugin original
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/) y [SemVer](https://semver.org/).
 
+## [2.1.0] — 2026-12-24
+
+### Changed
+
+- `decidir.js` de checkout: CDN **v2.5 → v2.6.4** en `https://ventasonline.payway.com.ar/static/v2.6.4/decidir.js` (`live.decidir.com` queda legacy).
+- Endpoint developers/sandbox: `https://developers-ventasonline.payway.com.ar/api/v2` (`developers.decidir.com` queda legacy).
+- Endpoint producción: `https://ventasonline.payway.com.ar/api/v2`.
+- Versión del plugin a **2.1.0**.
+
+### Conteo SemVer
+
+Pedido explícito: **MINOR 2.1.0**. Desde `2.0.7`: `fix=1` (`decidir.js` + hosts). Desde `2.0.5`: `feat=1` + `fix=1` → **N=2**.
+
+---
+
 ## [2.0.7] — 2026-12-24
 
 ### Added
@@ -281,6 +296,7 @@ Settings y tablas (`woocommerce_payway_gateway_settings`, `prisma_payway_*`) se 
 
 ---
 
+[2.1.0]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.1.0
 [2.0.7]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.0.7
 [2.0.5]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.0.5
 [2.0.4]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.0.4

@@ -4,6 +4,15 @@ Resumen orientado al comercio. Detalle completo: [`CHANGELOG.md`](../../CHANGELO
 
 Cambios notables respecto del plugin original [payway-ar/plugin-woocommerce](https://github.com/payway-ar/plugin-woocommerce) **0.3.3**.
 
+## [2.1.0] — 2026-12-24
+
+### Changed
+
+- `decidir.js` de checkout **v2.6.4** desde `ventasonline.payway.com.ar`.
+- API developers: `https://developers-ventasonline.payway.com.ar/api/v2`.
+- API producción: `https://ventasonline.payway.com.ar/api/v2`.
+- Versión **2.1.0**.
+
 ## [2.0.7] — 2026-12-24
 
 ### Added

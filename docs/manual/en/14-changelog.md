@@ -4,6 +4,15 @@ Merchant-oriented summary. Full detail: root [`CHANGELOG.md`](../../../CHANGELOG
 
 Notable changes versus original [payway-ar/plugin-woocommerce](https://github.com/payway-ar/plugin-woocommerce) **0.3.3**.
 
+## [2.1.0] — 2026-12-24
+
+### Changed
+
+- Checkout `decidir.js` **v2.6.4** from `ventasonline.payway.com.ar`.
+- Developers API: `https://developers-ventasonline.payway.com.ar/api/v2`.
+- Production API: `https://ventasonline.payway.com.ar/api/v2`.
+- Version **2.1.0**.
+
 ## [2.0.7] — 2026-12-24
 
 ### Added

@@ -37,7 +37,8 @@ PHP SDK **2.0.10** does not multiply ×100. The plugin sends `amount` and `purch
 - `wc_payway_request_builder_process_before|after`
 - `woocommerce_payway_supported_currencies`
 - `woocommerce_payway_icon`
-- `woocommerce_payway_decidir_js_url` — `decidir.js` URL (versioned CDN default)
+- `woocommerce_payway_decidir_js_url` — `decidir.js` URL (default CDN `https://ventasonline.payway.com.ar/static/v2.6.4/decidir.js`)
+- Sandbox API: `https://developers-ventasonline.payway.com.ar/api/v2` · Production API: `https://ventasonline.payway.com.ar/api/v2`
 - `woocommerce_payway_checkout_posted_data`
 - `payway_skip_settings_cache` / `payway_skip_promo_cache`
 
@@ -45,8 +46,8 @@ PHP SDK **2.0.10** does not multiply ×100. The plugin sends `amount` and `purch
 
 ```bash
 ci/bin/package-plugin-zip.sh           # reads Version: header
-ci/bin/package-plugin-zip.sh 2.0.7     # force version in filename
-# → ci/dist/wc-gateway-payway-2.0.7.zip
+ci/bin/package-plugin-zip.sh 2.1.0     # force version in filename
+# → ci/dist/wc-gateway-payway-2.1.0.zip
 ```
 
 Manual PDFs:
