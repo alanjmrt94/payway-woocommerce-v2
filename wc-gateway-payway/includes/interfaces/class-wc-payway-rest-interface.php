@@ -36,12 +36,12 @@ interface WC_Payway_Rest_Interface {
 	/**
 	 * @var string
 	 */
-	const PRODUCTION_URL = 'https://live.decidir.com/api/v2';
+	const PRODUCTION_URL = 'https://ventasonline.payway.com.ar/api/v2';
 
 	/**
 	 * @var string
 	 */
-	const SANDBOX_URL = 'https://developers.decidir.com/api/v2';
+	const SANDBOX_URL = 'https://developers-ventasonline.payway.com.ar/api/v2';
 
 	/**
 	 * RestClient fields used to hold public key

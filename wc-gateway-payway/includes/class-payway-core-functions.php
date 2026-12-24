@@ -259,12 +259,12 @@ function wc_payway_get_current_day_number() {
 }
 
 /**
- * Frontend Decidir.js URL (filterable; default CDN v2.5).
+ * Frontend Decidir.js URL (filterable; default CDN v2.6.4).
  *
  * @return string
  */
 function wc_payway_decidir_js_url() {
-	$url = 'https://live.decidir.com/static/v2.5/decidir.js';
+	$url = 'https://ventasonline.payway.com.ar/static/v2.6.4/decidir.js';
 	/**
 	 * Filters the Decidir.js script URL used on classic and Blocks checkout.
 	 *
@@ -277,5 +277,5 @@ function wc_payway_decidir_js_url() {
  * @return string Version string for the Decidir.js handle.
  */
 function wc_payway_decidir_js_version() {
-	return (string) apply_filters( 'wc_payway_decidir_js_version', '2.5' );
+	return (string) apply_filters( 'wc_payway_decidir_js_version', '2.6.4' );
 }

@@ -96,7 +96,7 @@ $recommended_checks = array_filter(
 				sprintf(
 					/* translators: %s: Payway developers URL */
 					__( 'Sandbox tip: use official test cards from the <a href="%s" target="_blank" rel="noopener noreferrer">Payway / Decidir developers portal</a>. Wrong BINs often return “invalid merchant”.', 'wc-gateway-payway' ),
-					esc_url( 'https://developers.decidir.com/' )
+					esc_url( 'https://developers-ventasonline.payway.com.ar/' )
 				),
 				array(
 					'a' => array(

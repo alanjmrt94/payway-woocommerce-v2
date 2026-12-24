@@ -62,9 +62,9 @@ final class WC_Payway_Blocks_Payment_Method extends AbstractPaymentMethodType {
 
 		wp_register_script(
 			'woocommerce-gateway-payway-sdk',
-			function_exists( 'wc_payway_decidir_js_url' ) ? wc_payway_decidir_js_url() : 'https://live.decidir.com/static/v2.5/decidir.js',
+			function_exists( 'wc_payway_decidir_js_url' ) ? wc_payway_decidir_js_url() : 'https://ventasonline.payway.com.ar/static/v2.6.4/decidir.js',
 			array(),
-			function_exists( 'wc_payway_decidir_js_version' ) ? wc_payway_decidir_js_version() : '2.5',
+			function_exists( 'wc_payway_decidir_js_version' ) ? wc_payway_decidir_js_version() : '2.6.4',
 			true
 		);
 
