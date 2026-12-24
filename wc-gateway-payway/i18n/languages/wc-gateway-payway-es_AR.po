@@ -1156,7 +1156,7 @@ msgid "Street number (door number)"
 msgstr "Altura de calle (Nro de puerta)"
 
 msgid "Checkout Payway"
-msgstr "Checkout Payway"
+msgstr "Pago con Payway"
 
 msgid "Pay with Payway using your card right from the store."
 msgstr "Pagá con Payway usando tu tarjeta desde la tienda."

@@ -126,6 +126,7 @@ final class WC_Payway_Blocks_Payment_Method extends AbstractPaymentMethodType {
 		$options['supports']    = $this->get_supported_features();
 		if ( empty( $options['i18n'] ) || ! is_array( $options['i18n'] ) ) {
 			$options['i18n'] = array(
+				'checkout_title'     => __( 'Checkout Payway', 'wc-gateway-payway' ),
 				'please_select'      => __( 'Please select...', 'wc-gateway-payway' ),
 				'bank'               => __( 'Bank', 'wc-gateway-payway' ),
 				'card'               => __( 'Card', 'wc-gateway-payway' ),

@@ -70,8 +70,14 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 		$this->init_settings();
 
 		// Define Checkout Form variables.
-		$this->title          = $this->get_option( 'title' );
-		$this->description    = $this->get_option( 'description' );
+		$this->title          = $this->translate_default_option(
+			$this->get_option( 'title' ),
+			'Checkout Payway'
+		);
+		$this->description    = $this->translate_default_option(
+			$this->get_option( 'description' ),
+			'Pay with Payway using your card right from the store.'
+		);
 
 		if ( ! $this->is_valid_for_use() ) {
 			// TODO: add an admin notice
@@ -108,6 +114,26 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 				array( $this, 'update_checkout_cart_total_fragment' )
 			);
 		}
+	}
+
+	/**
+	 * Si el comercio no personalizó el texto, muestra la traducción del default.
+	 *
+	 * @param string $value   Valor guardado.
+	 * @param string $default Msgid inglés del default.
+	 * @return string
+	 */
+	private function translate_default_option( $value, $default ) {
+		$value = is_string( $value ) ? $value : '';
+		if ( '' !== $value && $default !== $value ) {
+			return $value;
+		}
+
+		if ( 'Checkout Payway' === $default ) {
+			return __( 'Checkout Payway', 'wc-gateway-payway' );
+		}
+
+		return __( 'Pay with Payway using your card right from the store.', 'wc-gateway-payway' );
 	}
 
 	/**

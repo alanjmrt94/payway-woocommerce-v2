@@ -34,12 +34,14 @@
       )
     : settings;
 
-  var labelText = decodeEntities(settings.title || 'Checkout Payway');
-
   function i18n(key, fallback) {
     var bag = (config && config.i18n) || (settings && settings.i18n) || {};
     return bag[key] || fallback;
   }
+
+  var labelText = decodeEntities(
+    settings.title || i18n('checkout_title', 'Checkout Payway')
+  );
 
   function asList(maybe) {
     if (!maybe) {

@@ -194,6 +194,10 @@ function wc_payway_checkout_promotions() {
  * @return array|string
  */
 function wc_payway_storefront_options( $encode_as_json = false ) {
+	if ( class_exists( 'PaywayWC' ) && is_callable( array( PaywayWC::instance(), 'load_localization_files' ) ) ) {
+		PaywayWC::instance()->load_localization_files();
+	}
+
 	$config_options = wc_payway_get_config_options();
 	if ( ! is_array( $config_options ) ) {
 		$config_options = array();
@@ -218,6 +222,7 @@ function wc_payway_storefront_options( $encode_as_json = false ) {
 	$options['sandbox_enabled']  = $sandbox;
 	$options['promotions']       = wc_payway_checkout_promotions();
 	$options['i18n']             = array(
+		'checkout_title'      => __( 'Checkout Payway', 'wc-gateway-payway' ),
 		'please_select'       => __( 'Please select...', 'wc-gateway-payway' ),
 		'bank'                => __( 'Bank', 'wc-gateway-payway' ),
 		'card'                => __( 'Card', 'wc-gateway-payway' ),
