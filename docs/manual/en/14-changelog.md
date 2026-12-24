@@ -4,6 +4,34 @@ Merchant-oriented summary. Full detail: root [`CHANGELOG.md`](../../../CHANGELOG
 
 Notable changes versus original [payway-ar/plugin-woocommerce](https://github.com/payway-ar/plugin-woocommerce) **0.3.3**.
 
+## [2.0.7] — 2026-12-24
+
+### Added
+
+- Blocks checkout `es_AR`: Payway form labels and default title **Pago con Payway**.
+- Version **2.0.7**.
+
+## [2.0.5] — 2026-11-24
+
+### Fixed
+
+- Plugin Check / Tested up to 7.1.
+- Version **2.0.5**.
+
+## [2.0.4] — 2026-11-24
+
+### Fixed
+
+- WPCS file names and PHPStan 2 cleanup.
+- Version **2.0.4**.
+
+## [2.0.3] — 2026-11-23
+
+### Added
+
+- Community brand + official Payway checkout logo; EN manuals/PDFs; WordPress.org kit.
+- Version **2.0.3**.
+
 ## [2.0.2] — 2026-11-23
 
 ### Added / Fixed (November lote)

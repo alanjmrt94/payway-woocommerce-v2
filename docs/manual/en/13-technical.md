@@ -45,8 +45,8 @@ PHP SDK **2.0.10** does not multiply ×100. The plugin sends `amount` and `purch
 
 ```bash
 ci/bin/package-plugin-zip.sh           # reads Version: header
-ci/bin/package-plugin-zip.sh 2.0.2     # force version in filename
-# → ci/dist/wc-gateway-payway-2.0.2.zip
+ci/bin/package-plugin-zip.sh 2.0.7     # force version in filename
+# → ci/dist/wc-gateway-payway-2.0.7.zip
 ```
 
 Manual PDFs:

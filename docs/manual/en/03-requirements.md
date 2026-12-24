@@ -27,7 +27,7 @@ Docker cell `recommended` after wipe + fresh install:
 | WooCommerce | 9.4.0 |
 | PHP | 8.1.34 |
 | MariaDB | 10.11 |
-| Plugin / SDK | 2.0.0 base / 2.0.10 (current plugin **2.0.2**) |
+| Plugin / SDK | 2.0.0 base / 2.0.10 (current plugin **2.0.7**) |
 | Classic sandbox | Order #14 approved (CS green) |
 | Blocks sandbox | Order #16 approved (CS green) |
 

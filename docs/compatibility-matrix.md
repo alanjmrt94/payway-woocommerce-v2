@@ -26,7 +26,7 @@ Wipe completo + install de cero (`wp-env-down --volumes` → `wp-env-up`):
 | WooCommerce | **9.4.0** |
 | PHP | **8.1.34** |
 | MariaDB | 10.11 |
-| Plugin | **2.0.0** UAT base (actual **2.0.5**; SDK PHP **2.0.10**) |
+| Plugin | **2.0.0** UAT base (actual **2.0.7**; SDK PHP **2.0.10**) |
 | HPOS | on |
 | Classic sandbox | OK pedido **#14** (`approved`, CS green, amount `300000` centavos, STID `payway-14`) |
 | Blocks sandbox | OK pedido **#16** (`approved`, CS green, STID `payway-16`) |
@@ -47,6 +47,7 @@ Notas:
 
 - CS OFF contra este site_id sandbox falla con **10734** (Fraud Detection requerido por el comercio). No es bug de montos: con CS ON los amounts V2 (centavos) OK. Detalle interno: `ci/.cursor/docs/cybersource-site-fd.md`.
 - Refund nativo WC aún no está en `supports` del gateway.
+- Playwright pago card (`PAYWAY_E2E_CARD=1`, site sandbox **92226101**, Blocks, CS ON): OK 2026-12-24 en `recommended` — pedido **#42** `processing`, STID `payway-42`.
 
 ### Pairwise (cobertura lab, no factorial completa)
 

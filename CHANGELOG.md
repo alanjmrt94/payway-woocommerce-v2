@@ -5,6 +5,22 @@ Cambios notables de **Payway Payment Community** respecto del plugin original
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/) y [SemVer](https://semver.org/).
 
+## [2.0.7] — 2026-12-24
+
+### Added
+
+- i18n `es_AR` del checkout Blocks: labels del form vía `__()` / `config.i18n`; título default **Checkout Payway** → **Pago con Payway** (también si el setting guardado sigue siendo el default inglés).
+
+### Changed
+
+- Versión del plugin a **2.0.7** (pedido explícito; el conteo feat+fix desde 2.0.5 daría 2.0.6).
+
+### Conteo SemVer
+
+`feat=1` desde `2.0.5` → **N=1**. Versión publicada en codebase: **2.0.7**.
+
+---
+
 ## [2.0.5] — 2026-11-24
 
 ### Fixed
@@ -265,6 +281,7 @@ Settings y tablas (`woocommerce_payway_gateway_settings`, `prisma_payway_*`) se 
 
 ---
 
+[2.0.7]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.0.7
 [2.0.5]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.0.5
 [2.0.4]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.0.4
 [2.0.3]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.0.3

@@ -4,6 +4,27 @@ Resumen orientado al comercio. Detalle completo: [`CHANGELOG.md`](../../CHANGELO
 
 Cambios notables respecto del plugin original [payway-ar/plugin-woocommerce](https://github.com/payway-ar/plugin-woocommerce) **0.3.3**.
 
+## [2.0.7] — 2026-12-24
+
+### Added
+
+- Checkout Blocks en `es_AR`: labels del form Payway y título default **Pago con Payway**.
+- Versión **2.0.7**.
+
+## [2.0.5] — 2026-11-24
+
+### Fixed
+
+- Plugin Check / `Tested up to` 7.1.
+- Versión **2.0.5**.
+
+## [2.0.4] — 2026-11-24
+
+### Fixed
+
+- Nombres de archivo WPCS y ajuste PHPStan 2.
+- Versión **2.0.4**.
+
 ## [2.0.3] — 2026-11-23
 
 ### Added
