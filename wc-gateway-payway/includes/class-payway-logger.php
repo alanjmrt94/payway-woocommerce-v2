@@ -18,13 +18,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
  * Logger seguro — respeta Debug Mode y redacta secretos.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -121,14 +121,24 @@ class WC_Payway_Logger {
 			$message = print_r( $message, true ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
 		}
 
-		$patterns = array(
-			'/("?(?:private_key|public_key|token|security_code|card_number)"?\s*[:=]\s*")[^"]*(")/i',
-			'/("?(?:private_key|public_key|token)"?\s*=>\s*\')[^\']*(\')/i',
-		);
+		$keys = 'private_key|public_key|customer_token|authenticated_token|payway_gateway_cc_token|token|security_code|card_number';
 
-		foreach ( $patterns as $pattern ) {
+		$quoted = array(
+			// JSON / "key: value"
+			'/("?(?:' . $keys . ')"?[ \t]*[:=][ \t]*")[^"]*(")/i',
+			// print_r con comillas: [token] => '…'
+			'/(\[?(?:' . $keys . ')\]?[ \t]*=>[ \t]*\')[^\']*(\')/i',
+		);
+		foreach ( $quoted as $pattern ) {
 			$message = preg_replace( $pattern, '$1[REDACTED]$2', $message );
 		}
+
+		// print_r sin comillas: [token] => uuid (no cruzar de línea si el valor está vacío)
+		$message = preg_replace(
+			'/(\[?(?:' . $keys . ')\]?[ \t]*=>[ \t]*)([^\s\r\n]+)/i',
+			'$1[REDACTED]',
+			$message
+		);
 
 		return $message;
 	}

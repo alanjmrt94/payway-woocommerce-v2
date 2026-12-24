@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -52,8 +52,8 @@ class WC_Payway_Admin_Navigation_Page_Cards extends WP_List_Table {
 	 */
 	public function __construct() {
 		parent::__construct( [
-			'singular' => __( 'Card', 'wc-gateway-payway' ),
-			'plural' => __( 'Cards', 'wc-gateway-payway' ),
+			'singular' => __( 'Card', 'payway-payment-community' ),
+			'plural' => __( 'Cards', 'payway-payment-community' ),
 			'ajax' => false,
 			'screen' => 'payway_admin_page_cards'
 		] );
@@ -132,7 +132,7 @@ class WC_Payway_Admin_Navigation_Page_Cards extends WP_List_Table {
 	}
 
 	public function no_items() {
-		return __( 'No Cards available', 'wc-gateway-payway' );
+		return __( 'No Cards available', 'payway-payment-community' );
 	}
 
 	/**
@@ -143,10 +143,10 @@ class WC_Payway_Admin_Navigation_Page_Cards extends WP_List_Table {
 	public function get_columns() {
 		return array(
 			// 'cb' => '<input type="checkbox" />',
-			'card_name' => __( 'Name', 'wc-gateway-payway' ),
-			'id_sps' => __( 'ID SPS', 'wc-gateway-payway' ),
-			'id_nps' => __( 'ID NPS', 'wc-gateway-payway' ),
-			// 'logo' => __( 'Logo', 'wc-gateway-payway' ),
+			'card_name' => __( 'Name', 'payway-payment-community' ),
+			'id_sps' => __( 'ID SPS', 'payway-payment-community' ),
+			'id_nps' => __( 'ID NPS', 'payway-payment-community' ),
+			// 'logo' => __( 'Logo', 'payway-payment-community' ),
 		);
 	}
 
@@ -170,13 +170,13 @@ class WC_Payway_Admin_Navigation_Page_Cards extends WP_List_Table {
 
 		$actions = [
 			'edit' => sprintf(
-				'<a href="?page=%s&action=%s&card_id=%s">' . __( 'Edit', 'wc-gateway-payway' ) . '</a>',
+				'<a href="?page=%s&action=%s&card_id=%s">' . __( 'Edit', 'payway-payment-community' ) . '</a>',
 				esc_attr( $_REQUEST['page'] ),
 				'editcard',
 				absint( $item->id )
 			),
 			'delete' => sprintf(
-				'<a href="?page=%s&action=%s&card_id=%s&_wpnonce=%s">' . __('Delete', 'wc-gateway-payway')  . '</a>',
+				'<a href="?page=%s&action=%s&card_id=%s&_wpnonce=%s">' . __('Delete', 'payway-payment-community')  . '</a>',
 				esc_attr( $_REQUEST['page'] ),
 				'deletecard',
 				absint( $item->id ),

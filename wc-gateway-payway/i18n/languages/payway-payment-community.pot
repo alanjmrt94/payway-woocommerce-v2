@@ -3,7 +3,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Payway Payment Gateway for WooCommerce 0.3.3\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wc-gateway-payway\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/payway-payment-community\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -12,7 +12,7 @@ msgstr ""
 "POT-Creation-Date: 2022-06-23T21:07:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
-"X-Domain: wc-gateway-payway\n"
+"X-Domain: payway-payment-community\n"
 
 #. Plugin Name of the plugin
 msgid "Payway Payment Gateway for WooCommerce"

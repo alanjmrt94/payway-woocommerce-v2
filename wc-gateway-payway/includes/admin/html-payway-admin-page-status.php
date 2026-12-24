@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -31,32 +31,32 @@ defined( 'ABSPATH' ) || exit;
 /** @var array $setup_checks */
 /** @var array $setup_failures */
 
-$title = __('Status Page', 'wc-gateway-payway');
+$title = __('Status Page', 'payway-payment-community');
 ?>
 <div class="wrap payway-admin-status">
 	<h1 class="wp-heading-inline">
 		<?php echo esc_html( $title ); ?>
 	</h1>
 	<div class="notice notice-warning">
-		<p><?php esc_html_e( 'This project is an independent development (Payway Payment Community). It is not an official Payway product and is not developed, maintained, endorsed, or certified by Payway.', 'wc-gateway-payway' ); ?></p>
-		<p><?php esc_html_e( 'Fork author: Alan Martinez (alanjmrt94).', 'wc-gateway-payway' ); ?></p>
+		<p><?php esc_html_e( 'This project is an independent development (Payway Payment Community). It is not an official Payway product and is not developed, maintained, endorsed, or certified by Payway.', 'payway-payment-community' ); ?></p>
+		<p><?php esc_html_e( 'Fork author: Alan Martinez (alanjmrt94).', 'payway-payment-community' ); ?></p>
 	</div>
 	<div class="notice notice-info">
-		<p><?php echo wp_kses_post( __( 'Logs are integrated with WooCommerce. Find them under <strong>WooCommerce / Status / Logs</strong>. Look for `payway-gateway-xxx.log` files.', 'wc-gateway-payway' ) ); ?></p>
+		<p><?php echo wp_kses_post( __( 'Logs are integrated with WooCommerce. Find them under <strong>WooCommerce / Status / Logs</strong>. Look for `payway-gateway-xxx.log` files.', 'payway-payment-community' ) ); ?></p>
 		<p>
-			<a class="button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=wc-status&tab=logs' ) ); ?>"><?php esc_html_e( 'Go to WooCommerce logs', 'wc-gateway-payway' ); ?></a>
-			<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=payway_admin_setup' ) ); ?>"><?php esc_html_e( 'Go to Setup', 'wc-gateway-payway' ); ?></a>
+			<a class="button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=wc-status&tab=logs' ) ); ?>"><?php esc_html_e( 'Go to WooCommerce logs', 'payway-payment-community' ); ?></a>
+			<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=payway_admin_setup' ) ); ?>"><?php esc_html_e( 'Go to Setup', 'payway-payment-community' ); ?></a>
 		</p>
 	</div>
 
-	<h2><?php esc_html_e( 'Availability diagnosis', 'wc-gateway-payway' ); ?></h2>
+	<h2><?php esc_html_e( 'Availability diagnosis', 'payway-payment-community' ); ?></h2>
 	<?php if ( empty( $setup_failures ) ) : ?>
 		<div class="notice notice-success inline">
-			<p><?php esc_html_e( 'No configuration blockers detected: the method should be able to appear on classic checkout or WooCommerce Blocks checkout (if the rest of the site is OK).', 'wc-gateway-payway' ); ?></p>
+			<p><?php esc_html_e( 'No configuration blockers detected: the method should be able to appear on classic checkout or WooCommerce Blocks checkout (if the rest of the site is OK).', 'payway-payment-community' ); ?></p>
 		</div>
 	<?php else : ?>
 		<div class="notice notice-error inline">
-			<p><?php esc_html_e( 'There are issues that may prevent the plugin from appearing or working correctly:', 'wc-gateway-payway' ); ?></p>
+			<p><?php esc_html_e( 'There are issues that may prevent the plugin from appearing or working correctly:', 'payway-payment-community' ); ?></p>
 			<ul style="list-style:disc;margin-left:1.5em">
 				<?php foreach ( $setup_failures as $failure ) : ?>
 					<li>
@@ -66,7 +66,7 @@ $title = __('Status Page', 'wc-gateway-payway');
 							<br><em><?php
 							printf(
 								/* translators: %s: shopper-facing WooCommerce message */
-								esc_html__( 'Shopper symptom: %s', 'wc-gateway-payway' ),
+								esc_html__( 'Shopper symptom: %s', 'payway-payment-community' ),
 								esc_html( $failure['symptom'] )
 							);
 							?></em>
@@ -83,13 +83,13 @@ $title = __('Status Page', 'wc-gateway-payway');
 	<table class="wc_status_table widefat payway-admin-status" cellspacing="0" id="payway-setup-status">
 		<thead>
 			<tr>
-				<th colspan="4"><h2><?php esc_html_e( 'Configuration checklist', 'wc-gateway-payway' ); ?></h2></th>
+				<th colspan="4"><h2><?php esc_html_e( 'Configuration checklist', 'payway-payment-community' ); ?></h2></th>
 			</tr>
 			<tr>
-				<th><?php esc_html_e( 'Requirement', 'wc-gateway-payway' ); ?></th>
-				<th><?php esc_html_e( 'Status', 'wc-gateway-payway' ); ?></th>
-				<th><?php esc_html_e( 'Suggestion', 'wc-gateway-payway' ); ?></th>
-				<th><?php esc_html_e( 'Action', 'wc-gateway-payway' ); ?></th>
+				<th><?php esc_html_e( 'Requirement', 'payway-payment-community' ); ?></th>
+				<th><?php esc_html_e( 'Status', 'payway-payment-community' ); ?></th>
+				<th><?php esc_html_e( 'Suggestion', 'payway-payment-community' ); ?></th>
+				<th><?php esc_html_e( 'Action', 'payway-payment-community' ); ?></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -99,22 +99,22 @@ $title = __('Status Page', 'wc-gateway-payway');
 				$is_blocking = ! empty( $check['blocking'] );
 				if ( $is_ok ) {
 					$mark_class = 'yes payway-ok';
-					$mark_label = __( 'OK', 'wc-gateway-payway' );
+					$mark_label = __( 'OK', 'payway-payment-community' );
 				} elseif ( $is_blocking ) {
 					$mark_class = 'error payway-error';
-					$mark_label = __( 'Error', 'wc-gateway-payway' );
+					$mark_label = __( 'Error', 'payway-payment-community' );
 				} else {
 					$mark_class = 'warning payway-warning';
-					$mark_label = __( 'Warning', 'wc-gateway-payway' );
+					$mark_label = __( 'Warning', 'payway-payment-community' );
 				}
 				?>
 				<tr>
 					<td>
 						<strong><?php echo esc_html( $check['label'] ); ?></strong>
 						<?php if ( $is_blocking ) : ?>
-							<br><small><?php esc_html_e( 'Required', 'wc-gateway-payway' ); ?></small>
+							<br><small><?php esc_html_e( 'Required', 'payway-payment-community' ); ?></small>
 						<?php else : ?>
-							<br><small><?php esc_html_e( 'Recommended', 'wc-gateway-payway' ); ?></small>
+							<br><small><?php esc_html_e( 'Recommended', 'payway-payment-community' ); ?></small>
 						<?php endif; ?>
 					</td>
 					<td>
@@ -140,33 +140,33 @@ $title = __('Status Page', 'wc-gateway-payway');
 	<table class="wc_status_table widefat" cellspacing="0" id="status">
 		<thead>
 			<tr>
-				<th colspan="2"><h2><?php esc_html_e( 'Plugin Information', 'wc-gateway-payway' ); ?></h2></th>
+				<th colspan="2"><h2><?php esc_html_e( 'Plugin Information', 'payway-payment-community' ); ?></h2></th>
 			</tr>
 		</thead>
 		<tbody>
 			<tr>
-				<td><?php esc_html_e( 'Plugin Version', 'wc-gateway-payway' ); ?>:</td>
+				<td><?php esc_html_e( 'Plugin Version', 'payway-payment-community' ); ?>:</td>
 				<td><?php echo $plugin['version']
 					? esc_html( (string) $plugin['version'] )
-					: '<mark class="error"><span class="dashicons dashicons-warning"></span> ' . esc_html__('No version found', 'wc-gateway-payway') . '</mark>'; ?></td>
+					: '<mark class="error"><span class="dashicons dashicons-warning"></span> ' . esc_html__('No version found', 'payway-payment-community') . '</mark>'; ?></td>
 			</tr>
 			<tr>
-				<td><?php esc_html_e( 'Bundled Decidir SDK version', 'wc-gateway-payway' ); ?>:</td>
+				<td><?php esc_html_e( 'Bundled Decidir SDK version', 'payway-payment-community' ); ?>:</td>
 				<td><?php echo $plugin['sdk_version']
 					? esc_html( (string) $plugin['sdk_version'] )
-					: '<mark class="error"><span class="dashicons dashicons-warning"></span> ' . esc_html__('No version found', 'wc-gateway-payway') . '</mark>'; ?></td>
+					: '<mark class="error"><span class="dashicons dashicons-warning"></span> ' . esc_html__('No version found', 'payway-payment-community') . '</mark>'; ?></td>
 			</tr>
 			<tr>
-				<td><?php esc_html_e( 'Codebase Plugin Version', 'wc-gateway-payway' ); ?>:</td>
+				<td><?php esc_html_e( 'Codebase Plugin Version', 'payway-payment-community' ); ?>:</td>
 				<td><?php echo $plugin['cb_version']
 					? esc_html( (string) $plugin['cb_version'] )
-					: '<mark class="error"><span class="dashicons dashicons-warning"></span> ' . esc_html__('No version found', 'wc-gateway-payway') . '</mark>'; ?></td>
+					: '<mark class="error"><span class="dashicons dashicons-warning"></span> ' . esc_html__('No version found', 'payway-payment-community') . '</mark>'; ?></td>
 			</tr>
 			<tr>
-				<td><?php esc_html_e( 'Codebase SDK Version', 'wc-gateway-payway' ); ?>:</td>
+				<td><?php esc_html_e( 'Codebase SDK Version', 'payway-payment-community' ); ?>:</td>
 				<td><?php echo $plugin['cb_sdk_version']
 					? esc_html( (string) $plugin['cb_sdk_version'] )
-					: '<mark class="error"><span class="dashicons dashicons-warning"></span> ' . esc_html__('No version found', 'wc-gateway-payway') . '</mark>'; ?></td>
+					: '<mark class="error"><span class="dashicons dashicons-warning"></span> ' . esc_html__('No version found', 'payway-payment-community') . '</mark>'; ?></td>
 			</tr>
 		</tbody>
 	</table>

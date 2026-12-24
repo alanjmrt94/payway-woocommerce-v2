@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -52,7 +52,7 @@ class WC_Payway_Bank_Factory {
 		$errors = new WP_Error();
 		$name   = isset( $data['name'] ) ? trim( (string) $data['name'] ) : '';
 		if ( '' === $name ) {
-			$errors->add( 'name', __( 'Name is a required field', 'wc-gateway-payway' ) );
+			$errors->add( 'name', __( 'Name is a required field', 'payway-payment-community' ) );
 		}
 		return $errors->has_errors() ? $errors : true;
 	}

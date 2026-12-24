@@ -5,7 +5,7 @@
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 
@@ -32,7 +32,7 @@ class WC_Payway_Admin_Sanitize {
 	 */
 	public static function require_manage_cap() {
 		if ( ! current_user_can( self::required_capability() ) ) {
-			wp_die( esc_html__( 'You do not have permission for this action.', 'wc-gateway-payway' ) );
+			wp_die( esc_html__( 'You do not have permission for this action.', 'payway-payment-community' ) );
 		}
 	}
 

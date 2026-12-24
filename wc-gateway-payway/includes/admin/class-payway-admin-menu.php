@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -155,8 +155,8 @@ class WC_Payway_Admin_Menu {
 			: 'manage_woocommerce';
 
 		add_menu_page(
-			__( 'Payway', 'wc-gateway-payway' ),
-			__( 'Payway', 'wc-gateway-payway' ),
+			__( 'Payway', 'payway-payment-community' ),
+			__( 'Payway', 'payway-payment-community' ),
 			$cap,
 			'payway_admin_dashboard',
 			array( $this, 'render_setup_page' ),
@@ -166,8 +166,8 @@ class WC_Payway_Admin_Menu {
 
 		add_submenu_page(
 			'payway_admin_dashboard',
-			__( 'Setup', 'wc-gateway-payway' ),
-			__( 'Setup', 'wc-gateway-payway' ),
+			__( 'Setup', 'payway-payment-community' ),
+			__( 'Setup', 'payway-payment-community' ),
 			$cap,
 			'payway_admin_setup',
 			array( $this, 'render_setup_page' )
@@ -175,8 +175,8 @@ class WC_Payway_Admin_Menu {
 
 		add_submenu_page(
 			'payway_admin_dashboard',
-			__( 'Manage Banks', 'wc-gateway-payway' ),
-			__( 'Manage Banks', 'wc-gateway-payway' ),
+			__( 'Manage Banks', 'payway-payment-community' ),
+			__( 'Manage Banks', 'payway-payment-community' ),
 			$cap,
 			'payway_admin_banks',
 			array( $this, 'render_banks_page' )
@@ -184,8 +184,8 @@ class WC_Payway_Admin_Menu {
 
 		add_submenu_page(
 			'payway_admin_dashboard',
-			__( 'Manage Cards', 'wc-gateway-payway' ),
-			__( 'Manage Cards', 'wc-gateway-payway' ),
+			__( 'Manage Cards', 'payway-payment-community' ),
+			__( 'Manage Cards', 'payway-payment-community' ),
 			$cap,
 			'payway_admin_cards',
 			array( $this, 'render_cards_page' )
@@ -193,8 +193,8 @@ class WC_Payway_Admin_Menu {
 
 		add_submenu_page(
 			'payway_admin_dashboard',
-			__( 'Manage Promotions', 'wc-gateway-payway' ),
-			__( 'Manage Promotions', 'wc-gateway-payway' ),
+			__( 'Manage Promotions', 'payway-payment-community' ),
+			__( 'Manage Promotions', 'payway-payment-community' ),
 			$cap,
 			'payway_admin_promotions',
 			array( $this, 'render_promotions_page' )
@@ -202,8 +202,8 @@ class WC_Payway_Admin_Menu {
 
 		add_submenu_page(
 			'payway_admin_dashboard',
-			__( 'Recent Payments', 'wc-gateway-payway' ),
-			__( 'Recent Payments', 'wc-gateway-payway' ),
+			__( 'Recent Payments', 'payway-payment-community' ),
+			__( 'Recent Payments', 'payway-payment-community' ),
 			$cap,
 			'payway_admin_payments',
 			array( $this, 'render_payments_page' )
@@ -211,8 +211,8 @@ class WC_Payway_Admin_Menu {
 
 		add_submenu_page(
 			'payway_admin_dashboard',
-			__( 'Status', 'wc-gateway-payway' ),
-			__( 'Status', 'wc-gateway-payway' ),
+			__( 'Status', 'payway-payment-community' ),
+			__( 'Status', 'payway-payment-community' ),
 			$cap,
 			'payway_admin_status',
 			array( $this, 'render_status_page' )

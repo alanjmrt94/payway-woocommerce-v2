@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 
@@ -34,7 +34,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 	 */
 	public function render() {
 		if ( ! current_user_can( WC_Payway_Admin_Sanitize::required_capability() ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'wc-gateway-payway' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'payway-payment-community' ) );
 		}
 
 		wp_enqueue_style(
@@ -82,7 +82,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 				'type'    => 'success',
 				'message' => sprintf(
 					/* translators: 1: changed count 2: list */
-					__( 'Recommended settings applied (%1$d changes): %2$s. API keys were not modified.', 'wc-gateway-payway' ),
+					__( 'Recommended settings applied (%1$d changes): %2$s. API keys were not modified.', 'payway-payment-community' ),
 					count( $result['changed'] ),
 					$result['changed'] ? implode( ', ', $result['changed'] ) : '—'
 				),
@@ -95,11 +95,11 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 			$notices[] = $id
 				? array(
 					'type'    => 'success',
-					'message' => __( 'Bank “Todos” is available.', 'wc-gateway-payway' ),
+					'message' => __( 'Bank “Todos” is available.', 'payway-payment-community' ),
 				)
 				: array(
 					'type'    => 'error',
-					'message' => __( 'Could not create bank Todos.', 'wc-gateway-payway' ),
+					'message' => __( 'Could not create bank Todos.', 'payway-payment-community' ),
 				);
 			return $notices;
 		}
@@ -108,7 +108,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 			if ( empty( $selected ) ) {
 				$notices[] = array(
 					'type'    => 'error',
-					'message' => __( 'Select at least one card.', 'wc-gateway-payway' ),
+					'message' => __( 'Select at least one card.', 'payway-payment-community' ),
 				);
 				return $notices;
 			}
@@ -118,7 +118,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 				'type'    => empty( $result['errors'] ) ? 'success' : 'warning',
 				'message' => sprintf(
 					/* translators: 1: created count 2: skipped count */
-					__( 'Cards: %1$d created, %2$d already existed.', 'wc-gateway-payway' ),
+					__( 'Cards: %1$d created, %2$d already existed.', 'payway-payment-community' ),
 					count( $result['created'] ),
 					count( $result['skipped'] )
 				),
@@ -136,7 +136,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 			if ( empty( $selected ) ) {
 				$notices[] = array(
 					'type'    => 'error',
-					'message' => __( 'Select at least one card for promotions.', 'wc-gateway-payway' ),
+					'message' => __( 'Select at least one card for promotions.', 'payway-payment-community' ),
 				);
 				return $notices;
 			}
@@ -149,7 +149,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 			if ( empty( $periods ) ) {
 				$notices[] = array(
 					'type'    => 'error',
-					'message' => __( 'Select at least one installment period.', 'wc-gateway-payway' ),
+					'message' => __( 'Select at least one installment period.', 'payway-payment-community' ),
 				);
 				return $notices;
 			}
@@ -162,7 +162,7 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 				'type'    => 'success',
 				'message' => sprintf(
 					/* translators: 1: cards created 2: promos created 3: promos skipped 4: periods list */
-					__( 'Defaults: %1$d new cards, %2$d promotions created, %3$d promotions already existed (periods: %4$s).', 'wc-gateway-payway' ),
+					__( 'Defaults: %1$d new cards, %2$d promotions created, %3$d promotions already existed (periods: %4$s).', 'payway-payment-community' ),
 					count( $cards_result['created'] ),
 					count( $promo_result['created'] ),
 					count( $promo_result['skipped'] ),

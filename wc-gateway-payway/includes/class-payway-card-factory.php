@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -53,10 +53,10 @@ class WC_Payway_Card_Factory {
 	public static function validate_card_data( $data ) {
 		$errors = new WP_Error();
 		if ( empty( $data['card_name'] ) ) {
-			$errors->add( 'card_name', __( 'Card Name is a required field', 'wc-gateway-payway' ) );
+			$errors->add( 'card_name', __( 'Card Name is a required field', 'payway-payment-community' ) );
 		}
 		if ( ! isset( $data['id_sps'] ) || '' === (string) $data['id_sps'] ) {
-			$errors->add( 'id_sps', __( 'ID SPS is a required field', 'wc-gateway-payway' ) );
+			$errors->add( 'id_sps', __( 'ID SPS is a required field', 'payway-payment-community' ) );
 		}
 		return $errors->has_errors() ? $errors : true;
 	}

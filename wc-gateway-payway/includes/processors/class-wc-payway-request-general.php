@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -53,7 +53,7 @@ class WC_Payway_Request_General_Processor implements WC_Payway_Request_Processor
 		$blog     = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 		return sprintf(
 			/* translators: 1: site name 2: order id */
-			__( '%1$s order #%2$d', 'wc-gateway-payway' ),
+			__( '%1$s order #%2$d', 'payway-payment-community' ),
 			$blog ? $blog : 'Payway',
 			(int) $order_id
 		);

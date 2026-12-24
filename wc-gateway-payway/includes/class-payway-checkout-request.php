@@ -5,7 +5,7 @@
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 

@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 
@@ -117,7 +117,7 @@ class WC_Payway_Default_Catalog {
 				'id_sps'    => 65,
 				'id_nps'    => 65,
 				'plan_type' => self::PLAN_CREDIT,
-				'note'      => __( 'Usually applies to Decidir 2.0, not Ventas Online.', 'wc-gateway-payway' ),
+				'note'      => __( 'Usually applies to Decidir 2.0, not Ventas Online.', 'payway-payment-community' ),
 			),
 			array(
 				'name'      => 'Discover',
@@ -319,7 +319,7 @@ class WC_Payway_Default_Catalog {
 			if ( ! $meta ) {
 				$result['errors'][] = sprintf(
 					/* translators: %d: id_sps */
-					__( 'SPS ID %d is not in the catalog.', 'wc-gateway-payway' ),
+					__( 'SPS ID %d is not in the catalog.', 'payway-payment-community' ),
 					$id_sps
 				);
 				continue;
@@ -343,7 +343,7 @@ class WC_Payway_Default_Catalog {
 			} else {
 				$result['errors'][] = sprintf(
 					/* translators: %s: card name */
-					__( 'Could not create card %s.', 'wc-gateway-payway' ),
+					__( 'Could not create card %s.', 'payway-payment-community' ),
 					$meta['name']
 				);
 			}
@@ -369,7 +369,7 @@ class WC_Payway_Default_Catalog {
 
 		$bank_id = self::ensure_default_bank();
 		if ( ! $bank_id ) {
-			$result['errors'][] = __( 'Could not create bank Todos.', 'wc-gateway-payway' );
+			$result['errors'][] = __( 'Could not create bank Todos.', 'payway-payment-community' );
 			return $result;
 		}
 
@@ -386,7 +386,7 @@ class WC_Payway_Default_Catalog {
 			if ( ! $meta || ! $card ) {
 				$result['errors'][] = sprintf(
 					/* translators: %d: id_sps */
-					__( 'Card with SPS ID %d is missing. Add it before creating the promotion.', 'wc-gateway-payway' ),
+					__( 'Card with SPS ID %d is missing. Add it before creating the promotion.', 'payway-payment-community' ),
 					$id_sps
 				);
 				continue;
@@ -418,7 +418,7 @@ class WC_Payway_Default_Catalog {
 			} else {
 				$result['errors'][] = sprintf(
 					/* translators: %s: promotion name */
-					__( 'Could not create promotion %s.', 'wc-gateway-payway' ),
+					__( 'Could not create promotion %s.', 'payway-payment-community' ),
 					$rule_name
 				);
 			}

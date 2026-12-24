@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -52,8 +52,8 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	 */
 	public function __construct() {
 		parent::__construct( [
-			'singular' => __( 'Promotion', 'wc-gateway-payway' ),
-			'plural' => __( 'Promotions', 'wc-gateway-payway' ),
+			'singular' => __( 'Promotion', 'payway-payment-community' ),
+			'plural' => __( 'Promotions', 'payway-payment-community' ),
 			'ajax' => false,
 			'screen' => 'payway_admin_page_promotions'
 		] );
@@ -123,7 +123,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 				$errors->add(
 					$field['name'],
 					/* translators: %s: field label */
-					sprintf( __( '%s is a required field', 'wc-gateway-payway' ), $field['label'] )
+					sprintf( __( '%s is a required field', 'payway-payment-community' ), $field['label'] )
 				);
 			}
 		}
@@ -134,7 +134,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 			}
 			$errors->add(
 				'to_date',
-				__( 'To Date is required when the promotion has an expiry date', 'wc-gateway-payway' )
+				__( 'To Date is required when the promotion has an expiry date', 'payway-payment-community' )
 			);
 		}
 
@@ -197,7 +197,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	}
 
 	public function no_items() {
-		return __( 'No Promotions available', 'wc-gateway-payway' );
+		return __( 'No Promotions available', 'payway-payment-community' );
 	}
 
 	/**
@@ -269,14 +269,14 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	*/
 	public function get_columns() {
 		return array(
-			'rule_name' => __( 'Name', 'wc-gateway-payway' ),
-			'bank_id' => __( 'Bank', 'wc-gateway-payway' ),
-			'card_id' => __( 'Card', 'wc-gateway-payway' ),
-			'from_date' => __( 'From Date', 'wc-gateway-payway' ),
-			'to_date' => __( 'To Date', 'wc-gateway-payway' ),
-			'priority' => __( 'Priority', 'wc-gateway-payway' ),
-			'is_active' => __( 'Enabled?', 'wc-gateway-payway' ),
-			'applicable_days' => __( 'Applicable Days', 'wc-gateway-payway' )
+			'rule_name' => __( 'Name', 'payway-payment-community' ),
+			'bank_id' => __( 'Bank', 'payway-payment-community' ),
+			'card_id' => __( 'Card', 'payway-payment-community' ),
+			'from_date' => __( 'From Date', 'payway-payment-community' ),
+			'to_date' => __( 'To Date', 'payway-payment-community' ),
+			'priority' => __( 'Priority', 'payway-payment-community' ),
+			'is_active' => __( 'Enabled?', 'payway-payment-community' ),
+			'applicable_days' => __( 'Applicable Days', 'payway-payment-community' )
 		);
 	}
 
@@ -313,8 +313,8 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	 */
 	public function column_is_active( $item ) {
 		return $item->is_active
-			? __( 'Enabled', 'wc-gateway-payway' )
-			: __( 'Disabled', 'wc-gateway-payway' );
+			? __( 'Enabled', 'payway-payment-community' )
+			: __( 'Disabled', 'payway-payment-community' );
 	}
 
 	/**
@@ -361,13 +361,13 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 
 		$actions = [
 			'edit' => sprintf(
-				'<a href="?page=%s&action=%s&promotion_id=%s">' . __( 'Edit', 'wc-gateway-payway' ) . '</a>',
+				'<a href="?page=%s&action=%s&promotion_id=%s">' . __( 'Edit', 'payway-payment-community' ) . '</a>',
 				esc_attr( $_REQUEST['page'] ),
 				'editpromotion',
 				absint( $item->id )
 			),
 			'delete' => sprintf(
-				'<a href="?page=%s&action=%s&promotion_id=%s&_wpnonce=%s">' . __('Delete', 'wc-gateway-payway')  . '</a>',
+				'<a href="?page=%s&action=%s&promotion_id=%s&_wpnonce=%s">' . __('Delete', 'payway-payment-community')  . '</a>',
 				esc_attr( $_REQUEST['page'] ),
 				'deletepromotion',
 				absint( $item->id ),

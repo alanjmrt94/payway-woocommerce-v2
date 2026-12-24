@@ -2,7 +2,7 @@
 /**
  * Thin adapter around the Decidir/Payway PHP SDK connector.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 

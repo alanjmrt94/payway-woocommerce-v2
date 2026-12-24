@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -45,33 +45,33 @@ if ( ! isset( $params ) || ! is_array( $params ) ) {
 		<?php $is_edit = $ACTION_NAME_EDIT === $params['action']; ?>
 
 		<div class="wrap-table-fee-plans" id="wrap-table-fee-plans">
-			<h2><?php echo esc_html__( 'Fee Plans configuration', 'wc-gateway-payway' ); ?></h2>
-			<p class="description"><?php esc_html_e( 'Define one row per installment option (period, coefficient, TEA/CFT, and fee_to_send sent to Decidir).', 'wc-gateway-payway' ); ?></p>
+			<h2><?php echo esc_html__( 'Fee Plans configuration', 'payway-payment-community' ); ?></h2>
+			<p class="description"><?php esc_html_e( 'Define one row per installment option (period, coefficient, TEA/CFT, and fee_to_send sent to Decidir).', 'payway-payment-community' ); ?></p>
 			<p>
 				<label>
 					<input type="checkbox" id="payway-mipyme-toggle" value="1" />
-					<?php esc_html_e( 'MiPyME installments (3 → send 13, 6 → send 16)', 'wc-gateway-payway' ); ?>
+					<?php esc_html_e( 'MiPyME installments (3 → send 13, 6 → send 16)', 'payway-payment-community' ); ?>
 				</label>
 			</p>
 			<p class="description">
-				<?php esc_html_e( 'Requires MiPyME to be enabled in Mi Payway and the merchant category (rubro / MCC) to be eligible. If either is missing, Decidir may reject those installment codes.', 'wc-gateway-payway' ); ?>
+				<?php esc_html_e( 'Requires MiPyME to be enabled in Mi Payway and the merchant category (rubro / MCC) to be eligible. If either is missing, Decidir may reject those installment codes.', 'payway-payment-community' ); ?>
 			</p>
 			<table id="payway-admin-promotions-plans">
 				<thead>
 					<tr>
-						<th><?php echo esc_html__( 'Period', 'wc-gateway-payway' ); ?></th>
-						<th><?php echo esc_html__( 'Coeficient', 'wc-gateway-payway' ); ?></th>
-						<th><?php echo esc_html__( 'TEA', 'wc-gateway-payway' ); ?></th>
-						<th><?php echo esc_html__( 'CFT', 'wc-gateway-payway' ); ?></th>
-						<th><?php echo esc_html__( 'Fee to send', 'wc-gateway-payway' ); ?></th>
-						<th><?php echo esc_html__( 'Delete', 'wc-gateway-payway' ); ?></th>
+						<th><?php echo esc_html__( 'Period', 'payway-payment-community' ); ?></th>
+						<th><?php echo esc_html__( 'Coeficient', 'payway-payment-community' ); ?></th>
+						<th><?php echo esc_html__( 'TEA', 'payway-payment-community' ); ?></th>
+						<th><?php echo esc_html__( 'CFT', 'payway-payment-community' ); ?></th>
+						<th><?php echo esc_html__( 'Fee to send', 'payway-payment-community' ); ?></th>
+						<th><?php echo esc_html__( 'Delete', 'payway-payment-community' ); ?></th>
 					</tr>
 				</thead>
 				<tfoot>
 					<tr>
 						<td colspan="6">
-							<a href="#" id="fee-plans-add-new" title="<?php echo esc_attr__( 'Add new plan', 'wc-gateway-payway' ); ?>">
-								<?php echo esc_html__( 'Add new plan', 'wc-gateway-payway' ); ?>
+							<a href="#" id="fee-plans-add-new" title="<?php echo esc_attr__( 'Add new plan', 'payway-payment-community' ); ?>">
+								<?php echo esc_html__( 'Add new plan', 'payway-payment-community' ); ?>
 							</a>
 						</td>
 					</tr>
@@ -80,7 +80,7 @@ if ( ! isset( $params ) || ! is_array( $params ) ) {
 			</table>
 		</div>
 	<?php else: ?>
-		<p><?php esc_html_e( 'Invalid view.', 'wc-gateway-payway' ); ?></p>
+		<p><?php esc_html_e( 'Invalid view.', 'payway-payment-community' ); ?></p>
 	<?php endif; ?>
 <?php endif; ?>
 <script type="text/javascript">
@@ -130,8 +130,8 @@ jQuery( function( $ ) {
 			<td><input type="text" name="fee_plans[${row_id}][fee_to_send]"
 				id="plan_${row_id}_fee_to_send" class="promotion-fee-plan-field field-fee-to-send" value="${row_fee_to_send}" /></td>
 			<td>
-				<a href="#" class="plans-remove-row" id="fee-plans-remove-row" title="<?php echo esc_attr__( 'Delete', 'wc-gateway-payway' ); ?>">
-					<?php echo esc_html__( 'Delete', 'wc-gateway-payway' ); ?>
+				<a href="#" class="plans-remove-row" id="fee-plans-remove-row" title="<?php echo esc_attr__( 'Delete', 'payway-payment-community' ); ?>">
+					<?php echo esc_html__( 'Delete', 'payway-payment-community' ); ?>
 				</a>
 			</td>
 		</tr>`;

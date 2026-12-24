@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 
@@ -55,28 +55,28 @@ class WC_Payway_Errors {
 	 */
 	public static function message( $code ) {
 		$messages = array(
-			self::CONFIG_INCOMPLETE         => __( 'Payment method configuration is incomplete. Check credentials and promotions.', 'wc-gateway-payway' ),
-			self::AUTH_CREDENTIALS          => __( 'Authentication error with Payway. Verify the keys for the active environment.', 'wc-gateway-payway' ),
-			self::CONNECTIVITY              => __( 'Could not connect to the payment service. Try again later.', 'wc-gateway-payway' ),
-			self::VALIDATION_TOKEN          => __( 'Card token was not received. Reload checkout and try again.', 'wc-gateway-payway' ),
-			self::VALIDATION_INSTALLMENTS   => __( 'Select a valid bank, card, and installments.', 'wc-gateway-payway' ),
-			self::VALIDATION_PROMOTION      => __( 'The selected promotion is not available. Refresh the page and choose installments again.', 'wc-gateway-payway' ),
-			self::VALIDATION_FEE_PLAN       => __( 'The selected installment plan is not valid.', 'wc-gateway-payway' ),
-			self::VALIDATION_PAYMENT_METHOD => __( 'The card identifier (payment_method_id) is not valid for this merchant.', 'wc-gateway-payway' ),
-			self::PROCESSING                => __( 'An error occurred while processing the payment.', 'wc-gateway-payway' ),
-			self::ISSUER_REJECTED           => __( 'The payment was declined by the issuer or the processor.', 'wc-gateway-payway' ),
-			self::PAYMENT_IN_PROGRESS       => __( 'A payment is already being processed for this order. Please wait a moment and try again.', 'wc-gateway-payway' ),
-			self::INVALID_CARD              => __( 'The card is invalid or not enabled for this merchant. Please try another card.', 'wc-gateway-payway' ),
-			self::CS_ADDRESS                => __( 'We could not validate your billing or shipping address for fraud prevention. Please complete both addresses (street and number) and try again.', 'wc-gateway-payway' ),
-			self::CS_CUSTOMER_DATA          => __( 'Some checkout details required for fraud prevention are missing or invalid. Please review your contact and address information and try again.', 'wc-gateway-payway' ),
-			self::COMPATIBILITY             => __( 'Environment incompatibility detected. Check the plugin version matrix.', 'wc-gateway-payway' ),
-			self::INTERNAL                  => __( 'Internal plugin error. Contact the site administrator.', 'wc-gateway-payway' ),
-			self::GATEWAY_COMM              => __( 'Communication error with Payway.', 'wc-gateway-payway' ),
+			self::CONFIG_INCOMPLETE         => __( 'Payment method configuration is incomplete. Check credentials and promotions.', 'payway-payment-community' ),
+			self::AUTH_CREDENTIALS          => __( 'Authentication error with Payway. Verify the keys for the active environment.', 'payway-payment-community' ),
+			self::CONNECTIVITY              => __( 'Could not connect to the payment service. Try again later.', 'payway-payment-community' ),
+			self::VALIDATION_TOKEN          => __( 'Card token was not received. Reload checkout and try again.', 'payway-payment-community' ),
+			self::VALIDATION_INSTALLMENTS   => __( 'Select a valid bank, card, and installments.', 'payway-payment-community' ),
+			self::VALIDATION_PROMOTION      => __( 'The selected promotion is not available. Refresh the page and choose installments again.', 'payway-payment-community' ),
+			self::VALIDATION_FEE_PLAN       => __( 'The selected installment plan is not valid.', 'payway-payment-community' ),
+			self::VALIDATION_PAYMENT_METHOD => __( 'The card identifier (payment_method_id) is not valid for this merchant.', 'payway-payment-community' ),
+			self::PROCESSING                => __( 'An error occurred while processing the payment.', 'payway-payment-community' ),
+			self::ISSUER_REJECTED           => __( 'The payment was declined by the issuer or the processor.', 'payway-payment-community' ),
+			self::PAYMENT_IN_PROGRESS       => __( 'A payment is already being processed for this order. Please wait a moment and try again.', 'payway-payment-community' ),
+			self::INVALID_CARD              => __( 'The card is invalid or not enabled for this merchant. Please try another card.', 'payway-payment-community' ),
+			self::CS_ADDRESS                => __( 'We could not validate your billing or shipping address for fraud prevention. Please complete both addresses (street and number) and try again.', 'payway-payment-community' ),
+			self::CS_CUSTOMER_DATA          => __( 'Some checkout details required for fraud prevention are missing or invalid. Please review your contact and address information and try again.', 'payway-payment-community' ),
+			self::COMPATIBILITY             => __( 'Environment incompatibility detected. Check the plugin version matrix.', 'payway-payment-community' ),
+			self::INTERNAL                  => __( 'Internal plugin error. Contact the site administrator.', 'payway-payment-community' ),
+			self::GATEWAY_COMM              => __( 'Communication error with Payway.', 'payway-payment-community' ),
 		);
 
 		return isset( $messages[ $code ] )
 			? $messages[ $code ]
-			: __( 'Unknown error while processing the payment.', 'wc-gateway-payway' );
+			: __( 'Unknown error while processing the payment.', 'payway-payment-community' );
 	}
 
 	/**

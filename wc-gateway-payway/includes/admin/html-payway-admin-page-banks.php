@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 
@@ -39,8 +39,8 @@ $params = array(
 $is_creation = $params['action'] === $ACTION_NAME_NEW;
 
 $title = $is_creation
-	? esc_html__( 'Add New', 'wc-gateway-payway' )
-	: esc_html__( 'Banks', 'wc-gateway-payway' );
+	? esc_html__( 'Add New', 'payway-payment-community' )
+	: esc_html__( 'Banks', 'payway-payment-community' );
 ?>
 <div class="wrap">
 	<h1 class="wp-heading-inline">
@@ -48,11 +48,11 @@ $title = $is_creation
 	</h1>
 	<?php if ( '' === $params['action'] ) : ?>
 		<?php if ( isset( $_GET['payway_deleted'] ) && '1' === $_GET['payway_deleted'] ) : ?>
-			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Bank deleted.', 'wc-gateway-payway' ); ?></p></div>
+			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Bank deleted.', 'payway-payment-community' ); ?></p></div>
 		<?php endif; ?>
-		<p class="description" style="max-width:900px"><?php esc_html_e( 'Use bank “Todos” (all banks) unless you need issuer-specific promotions.', 'wc-gateway-payway' ); ?></p>
+		<p class="description" style="max-width:900px"><?php esc_html_e( 'Use bank “Todos” (all banks) unless you need issuer-specific promotions.', 'payway-payment-community' ); ?></p>
 		<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME . '&action=' . $ACTION_NAME_NEW ) ); ?>" class="page-title-action">
-			<?php echo esc_html__( 'Add New', 'wc-gateway-payway' ); ?>
+			<?php echo esc_html__( 'Add New', 'payway-payment-community' ); ?>
 		</a>
 		<?php echo wp_kses_post( $this->get_table() ); ?>
 	<?php else : ?>
@@ -77,8 +77,8 @@ $title = $is_creation
 						<?php wp_safe_redirect( $redirect ); ?>
 						<?php exit; ?>
 					<?php else : ?>
-						<p><?php echo esc_html__( 'Some things happened during bank creation', 'wc-gateway-payway' ); ?></p>
-						<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'wc-gateway-payway' ); ?></a>
+						<p><?php echo esc_html__( 'Some things happened during bank creation', 'payway-payment-community' ); ?></p>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
 					<?php endif; ?>
 				<?php else : ?>
 					<div class="error">
@@ -88,7 +88,7 @@ $title = $is_creation
 						<?php endforeach; ?>
 						</ul>
 					</div>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME . '&action=' . $ACTION_NAME_NEW ) ); ?>"><?php echo esc_html__( 'Go back', 'wc-gateway-payway' ); ?></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME . '&action=' . $ACTION_NAME_NEW ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
 				<?php endif; ?>
 			<?php elseif ( $post_action === $ACTION_NAME_EDIT ) : ?>
 				<?php check_admin_referer( 'payway-create-edit-bank', '_wpnonce_payway-create-edit-bank' ); ?>
@@ -101,11 +101,11 @@ $title = $is_creation
 					<?php wp_safe_redirect( $redirect ); ?>
 					<?php exit; ?>
 				<?php else : ?>
-					<p><?php echo esc_html__( 'Some things happened while updating the bank', 'wc-gateway-payway' ); ?></p>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'wc-gateway-payway' ); ?></a>
+					<p><?php echo esc_html__( 'Some things happened while updating the bank', 'payway-payment-community' ); ?></p>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
 				<?php endif; ?>
 			<?php else : ?>
-			<p><?php echo esc_html__( 'Unhandled action.', 'wc-gateway-payway' ); ?></p>
+			<p><?php echo esc_html__( 'Unhandled action.', 'payway-payment-community' ); ?></p>
 			<?php endif; ?>
 		<?php elseif ( $ACTION_NAME_NEW === $params['action']
 			|| $ACTION_NAME_EDIT === $params['action'] ) : ?>
@@ -114,7 +114,7 @@ $title = $is_creation
 				<?php $bank = $bank_id ? $this->get_bank( $bank_id ) : false; ?>
 				<?php if ( $is_edit && ! $bank ) : ?>
 					<?php $errors = new WP_Error(); ?>
-					<?php $errors->add( 'bank_id', __( 'Bank does not exist', 'wc-gateway-payway' ) ); ?>
+					<?php $errors->add( 'bank_id', __( 'Bank does not exist', 'payway-payment-community' ) ); ?>
 					<div class="error">
 						<ul>
 						<?php foreach ( $errors->get_error_messages() as $err ) : ?>
@@ -122,7 +122,7 @@ $title = $is_creation
 						<?php endforeach; ?>
 						</ul>
 					</div>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'wc-gateway-payway' ); ?></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
 					<?php return; ?>
 				<?php endif; ?>
 				<form method="post" name="<?php echo esc_attr( $params['action'] ); ?>" id="<?php echo esc_attr( $params['action'] ); ?>" class="validate" novalidate="novalidate">
@@ -136,25 +136,25 @@ $title = $is_creation
 					?>
 					<table class="form-table" role="presentation">
 						<tr class="form-field form-required">
-							<th scope="row"><label for="name"><?php esc_html_e( 'Name', 'wc-gateway-payway' ); ?> <span class="description"><?php esc_html_e( '(required)', 'wc-gateway-payway' ); ?></span></label></th>
+							<th scope="row"><label for="name"><?php esc_html_e( 'Name', 'payway-payment-community' ); ?> <span class="description"><?php esc_html_e( '(required)', 'payway-payment-community' ); ?></span></label></th>
 							<td><input name="name" type="text" id="name" value="<?php echo esc_attr( $bank_name ); ?>" aria-required="true" autocapitalize="none" autocorrect="off" maxlength="100" /></td>
 						</tr>
 					</table>
 					<div>
 						<?php if ( $is_edit ) : ?>
-							<?php submit_button( __( 'Save', 'wc-gateway-payway' ), 'primary', 'editbank', true, array( 'id' => 'editbanksub' ) ); ?>
+							<?php submit_button( __( 'Save', 'payway-payment-community' ), 'primary', 'editbank', true, array( 'id' => 'editbanksub' ) ); ?>
 						<?php else : ?>
-							<?php submit_button( __( 'Add', 'wc-gateway-payway' ), 'primary', 'createbank', true, array( 'id' => 'newbanksub' ) ); ?>
+							<?php submit_button( __( 'Add', 'payway-payment-community' ), 'primary', 'createbank', true, array( 'id' => 'newbanksub' ) ); ?>
 						<?php endif; ?>
 					</div>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'wc-gateway-payway' ); ?></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $PAGE_KEY_NAME ) ); ?>"><?php echo esc_html__( 'Go back', 'payway-payment-community' ); ?></a>
 				</form>
 		<?php elseif ( $ACTION_NAME_DELETE === $params['action'] ) : ?>
 			<?php
 			WC_Payway_Admin_Sanitize::require_manage_cap();
 			$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
 			if ( ! $nonce || ! wp_verify_nonce( $nonce, '_wpnonce_payway-delete-bank-' . $params['bank_id'] ) ) {
-				wp_die( esc_html__( 'Invalid nonce. The bank was not deleted.', 'wc-gateway-payway' ) );
+				wp_die( esc_html__( 'Invalid nonce. The bank was not deleted.', 'payway-payment-community' ) );
 			}
 			$this->delete_bank( $params['bank_id'] );
 			$redirect = add_query_arg( 'payway_deleted', '1', remove_query_arg( array( 'action', 'bank_id', '_wpnonce', 'payway_deleted' ) ) );
@@ -162,7 +162,7 @@ $title = $is_creation
 			exit;
 			?>
 		<?php else : ?>
-			<p><?php echo esc_html__( 'You should not be here.', 'wc-gateway-payway' ); ?></p>
+			<p><?php echo esc_html__( 'You should not be here.', 'payway-payment-community' ); ?></p>
 		<?php endif; ?>
 	<?php endif; ?>
 </div>

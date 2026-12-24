@@ -15,7 +15,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.1\n"
-"X-Domain: wc-gateway-payway\n"
+"X-Domain: payway-payment-community\n"
 
 #. Plugin Name of the plugin
 msgid "Payway Payment Gateway for WooCommerce"
@@ -840,14 +840,11 @@ msgstr "El pago fue rechazado por el emisor o la entidad procesadora."
 msgid "Unknown error while processing the payment."
 msgstr "Error desconocido al procesar el pago."
 
-msgid "Debug is off (acceptable in production if there are no incidents)."
-msgstr "Debug apagado (aceptable en producción si no hay incidentes)."
+msgid "Debug is off (recommended in production). Enable it only for short troubleshooting."
+msgstr "Debug apagado (recomendado en producción). Activalo solo para un diagnóstico puntual."
 
-msgid "Debug is off in Sandbox: enable it for troubleshooting."
-msgstr "Debug apagado en Sandbox: conviene activarlo para diagnosticar."
-
-msgid "Debug is on (logs under WooCommerce → Status → Logs)."
-msgstr "Debug activo (logs en WooCommerce → Estado → Registros)."
+msgid "Debug is on (logs under WooCommerce → Status → Logs). Turn it off in production: payment tokens can be written to the log."
+msgstr "Debug activo (logs en WooCommerce → Estado → Registros). Apagalo en producción: el log puede guardar tokens de pago."
 
 msgid "Default catalog setup"
 msgstr "Configuración por defecto (catálogo)"
@@ -1008,6 +1005,9 @@ msgstr "Seleccioná al menos una tarjeta."
 msgid "Sets Enabled, Sandbox, Cybersource, Debug, default title/description, and decimals=2. Does not change Site Id or keys."
 msgstr "Pone Enabled, Sandbox, Cybersource, Debug, título/descripción por defecto y decimales=2. No toca Site Id ni keys."
 
+msgid "— enables the gateway, Sandbox, Cybersource, default title/description, Debug off, and WC decimals=2 (does not change Site Id or keys)."
+msgstr "— activa el medio, Sandbox, Cybersource, título/descripción por defecto, Debug apagado y decimales=2 (no toca Site Id ni keys)."
+
 msgid "Setup"
 msgstr "Instalación"
 
@@ -1023,8 +1023,8 @@ msgstr "Falta Status → Enabled. El manual lo marca como obligatorio para ver e
 msgid "Store currency"
 msgstr "Moneda de la tienda"
 
-msgid "Suggested for testing: Debug = yes."
-msgstr "Propuesta en pruebas: Debug = sí."
+msgid "Suggested: Debug = no. Enable only while diagnosing."
+msgstr "Propuesta: Debug = no. Activalo solo mientras diagnosticás."
 
 msgid "Suggested for testing: Sandbox = yes. For live production: disable Sandbox and load production keys."
 msgstr "Propuesta para pruebas: Sandbox = sí. En producción real: desactivar Sandbox y cargar keys prod."

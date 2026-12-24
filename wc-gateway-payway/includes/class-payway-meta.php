@@ -18,13 +18,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
  * Order meta HPOS-compatible.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  */
 
 defined( 'ABSPATH' ) || exit;

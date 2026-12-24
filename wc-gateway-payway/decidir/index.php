@@ -2,7 +2,7 @@
 /**
  * Decidir/Payway PHP SDK bootstrap (Composer autoload).
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

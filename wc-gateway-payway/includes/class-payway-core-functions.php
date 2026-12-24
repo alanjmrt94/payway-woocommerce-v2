@@ -18,13 +18,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
  * Core helpers — Payway Payment Community
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -222,21 +222,21 @@ function wc_payway_storefront_options( $encode_as_json = false ) {
 	$options['sandbox_enabled']  = $sandbox;
 	$options['promotions']       = wc_payway_checkout_promotions();
 	$options['i18n']             = array(
-		'checkout_title'      => __( 'Checkout Payway', 'wc-gateway-payway' ),
-		'please_select'       => __( 'Please select...', 'wc-gateway-payway' ),
-		'bank'                => __( 'Bank', 'wc-gateway-payway' ),
-		'card'                => __( 'Card', 'wc-gateway-payway' ),
-		'installments'        => __( 'Installments', 'wc-gateway-payway' ),
-		'credit_card_number'  => __( 'Credit Card Number', 'wc-gateway-payway' ),
-		'exp_month'           => __( 'Card Expiration Month', 'wc-gateway-payway' ),
-		'exp_year'            => __( 'Card Expiration Year', 'wc-gateway-payway' ),
-		'cvv'                 => __( 'CVV', 'wc-gateway-payway' ),
-		'holder_name'         => __( 'Holder Name', 'wc-gateway-payway' ),
-		'doc_number'          => __( 'Document Number', 'wc-gateway-payway' ),
-		'door_number'         => __( 'Street number (door number)', 'wc-gateway-payway' ),
-		'complete_fields'     => __( 'Please complete all Payway payment fields.', 'wc-gateway-payway' ),
-		'token_failed'        => __( 'Payment Token could not be generated at this time.', 'wc-gateway-payway' ),
-		'core_unavailable'    => __( 'Payway checkout core is not available.', 'wc-gateway-payway' ),
+		'checkout_title'      => __( 'Checkout Payway', 'payway-payment-community' ),
+		'please_select'       => __( 'Please select...', 'payway-payment-community' ),
+		'bank'                => __( 'Bank', 'payway-payment-community' ),
+		'card'                => __( 'Card', 'payway-payment-community' ),
+		'installments'        => __( 'Installments', 'payway-payment-community' ),
+		'credit_card_number'  => __( 'Credit Card Number', 'payway-payment-community' ),
+		'exp_month'           => __( 'Card Expiration Month', 'payway-payment-community' ),
+		'exp_year'            => __( 'Card Expiration Year', 'payway-payment-community' ),
+		'cvv'                 => __( 'CVV', 'payway-payment-community' ),
+		'holder_name'         => __( 'Holder Name', 'payway-payment-community' ),
+		'doc_number'          => __( 'Document Number', 'payway-payment-community' ),
+		'door_number'         => __( 'Street number (door number)', 'payway-payment-community' ),
+		'complete_fields'     => __( 'Please complete all Payway payment fields.', 'payway-payment-community' ),
+		'token_failed'        => __( 'Payment Token could not be generated at this time.', 'payway-payment-community' ),
+		'core_unavailable'    => __( 'Payway checkout core is not available.', 'payway-payment-community' ),
 	);
 
 	// Defensa en profundidad: nunca filtrar private_key al frontend.

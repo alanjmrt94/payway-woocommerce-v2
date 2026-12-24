@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -57,23 +57,23 @@ class WC_Payway_Promotion_Factory {
 		return array(
 			array(
 				'name' => 'rule_name',
-				'label' => __( 'Name', 'wc-gateway-payway' )
+				'label' => __( 'Name', 'payway-payment-community' )
 			),
 			array(
 				'name' => 'bank_id',
-				'label' => __( 'Bank', 'wc-gateway-payway' )
+				'label' => __( 'Bank', 'payway-payment-community' )
 			),
 			array(
 				'name' => 'card_id',
-				'label' => __( 'Card', 'wc-gateway-payway' )
+				'label' => __( 'Card', 'payway-payment-community' )
 			),
 			array(
 				'name' => 'from_date',
-				'label' => __( 'From Date', 'wc-gateway-payway' )
+				'label' => __( 'From Date', 'payway-payment-community' )
 			),
 			array(
 				'name' => 'applicable_days',
-				'label' => __( 'Applicable Days', 'wc-gateway-payway' )
+				'label' => __( 'Applicable Days', 'payway-payment-community' )
 			),
 		);
 	}
@@ -353,12 +353,12 @@ class WC_Payway_Promotion_Factory {
 
 		foreach ( $required as $key ) {
 			if ( ! isset( $data[ $key ] ) || ( is_string( $data[ $key ] ) && '' === trim( (string) $data[ $key ] ) ) ) {
-				$errors->add( $key, sprintf( /* translators: %s: field key */ __( 'Missing required promotion field: %s', 'wc-gateway-payway' ), $key ) );
+				$errors->add( $key, sprintf( /* translators: %s: field key */ __( 'Missing required promotion field: %s', 'payway-payment-community' ), $key ) );
 			}
 		}
 
 		if ( empty( $data['no_expiry'] ) && ( ! isset( $data['to_date'] ) || '' === (string) $data['to_date'] ) ) {
-			$errors->add( 'to_date', __( 'To Date is required when the promotion has an expiry date', 'wc-gateway-payway' ) );
+			$errors->add( 'to_date', __( 'To Date is required when the promotion has an expiry date', 'payway-payment-community' ) );
 		}
 
 		if ( ! empty( $errors->get_error_codes() ) ) {

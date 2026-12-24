@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -102,5 +102,5 @@ interface WC_Payway_Rest_Interface {
 	 *
 	 * @var string
 	 */
-	const CONNECTOR_GROUPER = 'wc-gateway-payway';
+	const CONNECTOR_GROUPER = 'payway-payment-community';
 }

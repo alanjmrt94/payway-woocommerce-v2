@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -60,9 +60,9 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 			'woocommerce_payway_icon',
 			plugins_url( 'assets/images/checkout/payway-official-48.png', WC_PAYWAY_PLUGIN_FILE )
 		);
-		$this->order_button_text	= __( 'Pay with Payway', 'wc-gateway-payway' );
-		$this->method_title			= __( 'Payway Payment Community', 'wc-gateway-payway' );
-		$this->method_description	= __( 'Fork independiente para WooCommerce. No es un producto oficial de Payway.', 'wc-gateway-payway' );
+		$this->order_button_text	= __( 'Pay with Payway', 'payway-payment-community' );
+		$this->method_title			= __( 'Payway Payment Community', 'payway-payment-community' );
+		$this->method_description	= __( 'Fork independiente para WooCommerce. No es un producto oficial de Payway.', 'payway-payment-community' );
 		$this->supports				= array( 'products' );
 
 		// Load the settings.
@@ -130,10 +130,10 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 		}
 
 		if ( 'Checkout Payway' === $default ) {
-			return __( 'Checkout Payway', 'wc-gateway-payway' );
+			return __( 'Checkout Payway', 'payway-payment-community' );
 		}
 
-		return __( 'Pay with Payway using your card right from the store.', 'wc-gateway-payway' );
+		return __( 'Pay with Payway using your card right from the store.', 'payway-payment-community' );
 	}
 
 	/**
@@ -171,7 +171,7 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 
 			if ( $charge > 0 ) {
 				$fee = new WC_Order_Item_Fee();
-				$fee->set_name( __( 'Financing Cost', 'wc-gateway-payway' ) );
+				$fee->set_name( __( 'Financing Cost', 'payway-payment-community' ) );
 				$fee->set_amount( $charge );
 				$fee->set_total( $charge );
 
@@ -268,12 +268,12 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 			parent::admin_options();
 		} else {
 			echo '<div class="notice notice-error inline"><p>';
-			esc_html_e( 'Payway does not support the store currency. Switch WooCommerce currency to ARS or USD, or filter woocommerce_payway_supported_currencies.', 'wc-gateway-payway' );
+			esc_html_e( 'Payway does not support the store currency. Switch WooCommerce currency to ARS or USD, or filter woocommerce_payway_supported_currencies.', 'payway-payment-community' );
 			echo '</p></div>';
 			?>
 			<div class="inline error">
 				<p>
-					<strong><?php esc_html_e( 'Gateway disabled', 'wc-gateway-payway' ); ?></strong>: <?php esc_html_e( 'Payway Gateway does not support your store currency.', 'wc-gateway-payway' ); ?>
+					<strong><?php esc_html_e( 'Gateway disabled', 'payway-payment-community' ); ?></strong>: <?php esc_html_e( 'Payway Gateway does not support your store currency.', 'payway-payment-community' ); ?>
 				</p>
 			</div>
 			<?php
@@ -373,7 +373,7 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 		$lock_key = 'payway_pay_lock_' . (int) $order_id;
 		if ( get_transient( $lock_key ) ) {
 			$busy = WC_Payway_Errors::message( WC_Payway_Errors::PAYMENT_IN_PROGRESS );
-			wc_add_notice( __( 'Payment error: ', 'wc-gateway-payway' ) . $busy, 'error' );
+			wc_add_notice( __( 'Payment error: ', 'payway-payment-community' ) . $busy, 'error' );
 			return array(
 				'result'   => 'failure',
 				'refresh'  => true,
@@ -440,7 +440,7 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 			$error_raw  = $request->get_error_messages();
 			$error_text = WC_Payway_Errors::format_gateway_failure( $error_raw );
 			wc_add_notice(
-				__( 'Payment error: ', 'wc-gateway-payway' ) . $error_text,
+				__( 'Payment error: ', 'payway-payment-community' ) . $error_text,
 				'error'
 			);
 			$this->add_failure_note_to_order( $order, is_string( $error_raw ) ? $error_raw : wp_json_encode( $error_raw ) );
@@ -448,7 +448,7 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 				'failed',
 				sprintf(
 					/* translators: %s: gateway error */
-					__( 'Pago fallido en la pasarela: %s', 'wc-gateway-payway' ),
+					__( 'Pago fallido en la pasarela: %s', 'payway-payment-community' ),
 					$error_text
 				)
 			);
@@ -471,7 +471,7 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 				$friendly = $e->getMessage();
 			}
 			wc_add_notice(
-				__( 'Payment error: ', 'wc-gateway-payway' ) . $friendly,
+				__( 'Payment error: ', 'payway-payment-community' ) . $friendly,
 				'error'
 			);
 			$this->add_failure_note_to_order( $order, $e->getMessage() );
@@ -479,7 +479,7 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 				'failed',
 				sprintf(
 					/* translators: %s: exception message */
-					__( 'Pago fallido: %s', 'wc-gateway-payway' ),
+					__( 'Pago fallido: %s', 'payway-payment-community' ),
 					$friendly
 				)
 			);
@@ -520,10 +520,10 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 	 * @param string $error_message
 	 */
 	private function add_failure_note_to_order( $order, $error_message = '' ) {
-		$note = __('Order couldn\'t be processed through Payway Payment Gateway', 'wc-gateway-payway');
+		$note = __('Order couldn\'t be processed through Payway Payment Gateway', 'payway-payment-community');
 
 		if ( wc_payway_config_is_cs_enabled() ) {
-			$note .= __(' using Cybersource', 'wc-gateway-payway');
+			$note .= __(' using Cybersource', 'payway-payment-community');
 		}
 
 		if ( $error_message ) {
@@ -539,10 +539,10 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 	 * @param WC_Order $order
 	 */
 	private function add_success_note_to_order( $order ) {
-		$note = __('Order successfully processed through Payway Payment Gateway', 'wc-gateway-payway');
+		$note = __('Order successfully processed through Payway Payment Gateway', 'payway-payment-community');
 
 		if ( wc_payway_config_is_cs_enabled() ) {
-			$note .= __(' using Cybersource', 'wc-gateway-payway');
+			$note .= __(' using Cybersource', 'payway-payment-community');
 		}
 
 		$order->add_order_note( $note );
@@ -745,7 +745,7 @@ class WC_Payment_Gateway_Payway extends WC_Payment_Gateway {
 	 */
 	public function order_received_text( $text, $order ) {
 		if ( $order && $this->id === $order->get_payment_method() ) {
-			return esc_html__( 'Thank you for your payment. Your transaction has been completed.', 'wc-gateway-payway' );
+			return esc_html__( 'Thank you for your payment. Your transaction has been completed.', 'payway-payment-community' );
 		}
 
 		return $text;

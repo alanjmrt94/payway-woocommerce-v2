@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -52,8 +52,8 @@ class WC_Payway_Admin_Navigation_Page_Banks extends WP_List_Table {
 	 */
 	public function __construct() {
 		parent::__construct( [
-			'singular' => __( 'Bank', 'wc-gateway-payway' ),
-			'plural' => __( 'Banks', 'wc-gateway-payway' ),
+			'singular' => __( 'Bank', 'payway-payment-community' ),
+			'plural' => __( 'Banks', 'payway-payment-community' ),
 			'ajax' => false,
 			'screen' => 'payway_admin_page_banks'
 		] );
@@ -126,7 +126,7 @@ class WC_Payway_Admin_Navigation_Page_Banks extends WP_List_Table {
 	}
 
 	public function no_items() {
-		return __( 'No Banks available', 'wc-gateway-payway' );
+		return __( 'No Banks available', 'payway-payment-community' );
 	}
 
 	/**
@@ -137,8 +137,8 @@ class WC_Payway_Admin_Navigation_Page_Banks extends WP_List_Table {
 	public function get_columns() {
 		$columns = [
 			// 'cb' => '<input type="checkbox" />',
-			'name' => __( 'Name', 'wc-gateway-payway' ),
-			// 'logo' => __( 'Logo', 'wc-gateway-payway' ),
+			'name' => __( 'Name', 'payway-payment-community' ),
+			// 'logo' => __( 'Logo', 'payway-payment-community' ),
 		];
 
 		return $columns;
@@ -164,13 +164,13 @@ class WC_Payway_Admin_Navigation_Page_Banks extends WP_List_Table {
 
 		$actions = [
 			'edit' => sprintf(
-				'<a href="?page=%s&action=%s&bank_id=%s">' . __( 'Edit', 'wc-gateway-payway' ) . '</a>',
+				'<a href="?page=%s&action=%s&bank_id=%s">' . __( 'Edit', 'payway-payment-community' ) . '</a>',
 				esc_attr( $_REQUEST['page'] ),
 				'editbank',
 				absint( $item->id )
 			),
 			'delete' => sprintf(
-				'<a href="?page=%s&action=%s&bank_id=%s&_wpnonce=%s">' . __('Delete', 'wc-gateway-payway')  . '</a>',
+				'<a href="?page=%s&action=%s&bank_id=%s&_wpnonce=%s">' . __('Delete', 'payway-payment-community')  . '</a>',
 				esc_attr( $_REQUEST['page'] ),
 				'deletebank',
 				absint( $item->id ),

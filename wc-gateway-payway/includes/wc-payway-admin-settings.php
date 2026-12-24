@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @license GPL-2.0-or-later
  */
 /**
@@ -29,105 +29,105 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'payway_section_general' => array(
-		'title' => __( 'General', 'wc-gateway-payway' ),
+		'title' => __( 'General', 'payway-payment-community' ),
 		'type'  => 'title',
 	),
 	WC_Payway_Config_Interface::FIELD_ENABLED => array(
-		'title'       => __( 'Enabled', 'wc-gateway-payway' ),
-		'label'       => __( 'Enabled?', 'wc-gateway-payway' ),
+		'title'       => __( 'Enabled', 'payway-payment-community' ),
+		'label'       => __( 'Enabled?', 'payway-payment-community' ),
 		'type'        => 'checkbox',
 		'description' => '',
 		'default'     => 'no',
 	),
 	WC_Payway_Config_Interface::FIELD_GATEWAY_TITLE => array(
-		'title'       => __( 'Title', 'wc-gateway-payway' ),
+		'title'       => __( 'Title', 'payway-payment-community' ),
 		'type'        => 'text',
-		'description' => __( 'Payment method title that will be displayed during Checkout.', 'wc-gateway-payway' ),
+		'description' => __( 'Payment method title that will be displayed during Checkout.', 'payway-payment-community' ),
 		'desc_tip'    => true,
-		'default'     => __( 'Checkout Payway', 'wc-gateway-payway' ),
+		'default'     => __( 'Checkout Payway', 'payway-payment-community' ),
 	),
 	WC_Payway_Config_Interface::FIELD_GATEWAY_DESCRIPTION => array(
-		'title'       => __( 'Description', 'wc-gateway-payway' ),
+		'title'       => __( 'Description', 'payway-payment-community' ),
 		'type'        => 'textarea',
-		'description' => __( 'This controls the description which the user sees during checkout.', 'wc-gateway-payway' ),
-		'default'     => __( 'Pay with Payway using your card right from the store.', 'wc-gateway-payway' ),
+		'description' => __( 'This controls the description which the user sees during checkout.', 'payway-payment-community' ),
+		'default'     => __( 'Pay with Payway using your card right from the store.', 'payway-payment-community' ),
 	),
 	WC_Payway_Config_Interface::FIELD_SANDBOX_MODE => array(
-		'title'       => __( 'Sandbox Mode', 'wc-gateway-payway' ),
-		'label'       => __( 'Enable test mode', 'wc-gateway-payway' ),
+		'title'       => __( 'Sandbox Mode', 'payway-payment-community' ),
+		'label'       => __( 'Enable test mode', 'payway-payment-community' ),
 		'type'        => 'checkbox',
-		'description' => __( 'Gateway will place all the transactions against the Sandbox environment using the test credentials.', 'wc-gateway-payway' ),
+		'description' => __( 'Gateway will place all the transactions against the Sandbox environment using the test credentials.', 'payway-payment-community' ),
 		'desc_tip'    => true,
 		'default'     => 'yes',
 	),
 	WC_Payway_Config_Interface::FIELD_CYBERSOURCE_ENABLED => array(
-		'title'       => __( 'Use Cybersource', 'wc-gateway-payway' ),
-		'label'       => __( 'Enable Cybersource', 'wc-gateway-payway' ),
+		'title'       => __( 'Use Cybersource', 'payway-payment-community' ),
+		'label'       => __( 'Enable Cybersource', 'payway-payment-community' ),
 		'type'        => 'checkbox',
-		'description' => __( 'Use Cybersource for all transactions. If the Payway site requires Fraud Detection, leaving this off can fail with code 10734.', 'wc-gateway-payway' ),
+		'description' => __( 'Use Cybersource for all transactions. If the Payway site requires Fraud Detection, leaving this off can fail with code 10734.', 'payway-payment-community' ),
 		'desc_tip'    => true,
 		'default'     => 'yes',
 	),
 	WC_Payway_Config_Interface::FIELD_DEBUG_ENABLED => array(
-		'title'       => __( 'Debug Mode', 'wc-gateway-payway' ),
-		'label'       => __( 'Enable debug log', 'wc-gateway-payway' ),
+		'title'       => __( 'Debug Mode', 'payway-payment-community' ),
+		'label'       => __( 'Enable debug log', 'payway-payment-community' ),
 		'type'        => 'checkbox',
 		'description' => sprintf(
 			/* translators: %s: URL for WooCommerce Logs tab */
-			__( 'Records information for debug purposes <small><a href="%s">WooCommerce -> Status -> Logs</a></small>', 'wc-gateway-payway' ),
+			__( 'Records information for debug purposes <small><a href="%s">WooCommerce -> Status -> Logs</a></small>', 'payway-payment-community' ),
 			admin_url( 'admin.php?page=wc-status&tab=logs' )
 		),
-		'default'     => 'yes',
+		'default'     => 'no',
 	),
 	'payway_section_sandbox_credentials' => array(
-		'title' => __( 'Sandbox credentials', 'wc-gateway-payway' ),
+		'title' => __( 'Sandbox credentials', 'payway-payment-community' ),
 		'type'  => 'title',
-		'description' => __( 'Used when Sandbox Mode is enabled. Public key is exposed to the browser; keep the private key server-side only.', 'wc-gateway-payway' ),
+		'description' => __( 'Used when Sandbox Mode is enabled. Public key is exposed to the browser; keep the private key server-side only.', 'payway-payment-community' ),
 	),
 	WC_Payway_Config_Interface::FIELD_SANDBOX_SITE_ID => array(
-		'title'       => __( 'Sandbox Site Id', 'wc-gateway-payway' ),
+		'title'       => __( 'Sandbox Site Id', 'payway-payment-community' ),
 		'type'        => 'text',
-		'description' => __( 'One Site Id per environment. Parent/child merchant trees are not supported in this plugin — use the Site Id issued for this store.', 'wc-gateway-payway' ),
+		'description' => __( 'One Site Id per environment. Parent/child merchant trees are not supported in this plugin — use the Site Id issued for this store.', 'payway-payment-community' ),
 		'desc_tip'    => true,
 		'default'     => '',
 	),
 	WC_Payway_Config_Interface::FIELD_SANDBOX_PUBLIC_KEY => array(
-		'title'       => __( 'Sandbox Public Key', 'wc-gateway-payway' ),
+		'title'       => __( 'Sandbox Public Key', 'payway-payment-community' ),
 		'type'        => 'text',
-		'description' => __( 'Public API key from Mi Payway / Decidir (sandbox). Used in the checkout form and tokenization.', 'wc-gateway-payway' ),
+		'description' => __( 'Public API key from Mi Payway / Decidir (sandbox). Used in the checkout form and tokenization.', 'payway-payment-community' ),
 		'desc_tip'    => true,
 		'default'     => '',
 	),
 	WC_Payway_Config_Interface::FIELD_SANDBOX_PRIVATE_KEY => array(
-		'title'       => __( 'Sandbox Private Key', 'wc-gateway-payway' ),
+		'title'       => __( 'Sandbox Private Key', 'payway-payment-community' ),
 		'type'        => 'password',
-		'description' => __( 'Private API key (sandbox). Required for server-side payment execution and admin payment list.', 'wc-gateway-payway' ),
+		'description' => __( 'Private API key (sandbox). Required for server-side payment execution and admin payment list.', 'payway-payment-community' ),
 		'desc_tip'    => true,
 		'default'     => '',
 	),
 	'payway_section_production_credentials' => array(
-		'title' => __( 'Production credentials', 'wc-gateway-payway' ),
+		'title' => __( 'Production credentials', 'payway-payment-community' ),
 		'type'  => 'title',
-		'description' => __( 'Used when Sandbox Mode is disabled. Public key is exposed to the browser; keep the private key server-side only.', 'wc-gateway-payway' ),
+		'description' => __( 'Used when Sandbox Mode is disabled. Public key is exposed to the browser; keep the private key server-side only.', 'payway-payment-community' ),
 	),
 	WC_Payway_Config_Interface::FIELD_PRODUCTION_SITE_ID => array(
-		'title'       => __( 'Production Site Id', 'wc-gateway-payway' ),
+		'title'       => __( 'Production Site Id', 'payway-payment-community' ),
 		'type'        => 'text',
-		'description' => __( 'One Site Id per environment. Parent/child merchant trees are not supported in this plugin — use the Site Id issued for this store.', 'wc-gateway-payway' ),
+		'description' => __( 'One Site Id per environment. Parent/child merchant trees are not supported in this plugin — use the Site Id issued for this store.', 'payway-payment-community' ),
 		'desc_tip'    => true,
 		'default'     => '',
 	),
 	WC_Payway_Config_Interface::FIELD_PRODUCTION_PUBLIC_KEY => array(
-		'title'       => __( 'Production Public Key', 'wc-gateway-payway' ),
+		'title'       => __( 'Production Public Key', 'payway-payment-community' ),
 		'type'        => 'text',
-		'description' => __( 'Public API key from Mi Payway / Decidir (production). Used in the checkout form and tokenization.', 'wc-gateway-payway' ),
+		'description' => __( 'Public API key from Mi Payway / Decidir (production). Used in the checkout form and tokenization.', 'payway-payment-community' ),
 		'desc_tip'    => true,
 		'default'     => '',
 	),
 	WC_Payway_Config_Interface::FIELD_PRODUCTION_PRIVATE_KEY => array(
-		'title'       => __( 'Production Private Key', 'wc-gateway-payway' ),
+		'title'       => __( 'Production Private Key', 'payway-payment-community' ),
 		'type'        => 'password',
-		'description' => __( 'Private API key (production). Required for server-side payment execution and admin payment list.', 'wc-gateway-payway' ),
+		'description' => __( 'Private API key (production). Required for server-side payment execution and admin payment list.', 'payway-payment-community' ),
 		'desc_tip'    => true,
 		'default'     => '',
 	),

@@ -3,10 +3,10 @@
  * Plugin Name: Payway Payment Community
  * Plugin URI: https://github.com/alanjmrt94/payway-woocommerce-v2
  * Description: Gateway de pago independiente para WooCommerce basado en la integración Payway/Decidir. No es un producto oficial de Payway.
- * Version: 2.1.0
+ * Version: 2.2.0
  * Author: Alan Martinez (alanjmrt94)
  * Author URI: https://github.com/alanjmrt94
- * Text Domain: wc-gateway-payway
+ * Text Domain: payway-payment-community
  * Domain Path: /i18n/languages
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -50,7 +50,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package wc-gateway-payway
+ * @package payway-payment-community
  * @author Alan Martinez (alanjmrt94)
  * @license GPL-2.0-or-later
  *
@@ -67,7 +67,7 @@ if ( ! defined( 'WC_PAYWAY_PLUGIN_FILE' ) ) {
 }
 
 if ( ! defined( 'WC_PAYWAY_PLUGIN_SLUG' ) ) {
-	define( 'WC_PAYWAY_PLUGIN_SLUG', 'wc-gateway-payway' );
+	define( 'WC_PAYWAY_PLUGIN_SLUG', 'payway-payment-community' );
 }
 
 // Include the main Payway class.
