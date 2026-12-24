@@ -14,9 +14,9 @@ class RESTClient{
 
     const DECIDIR_ENDPOINT_DESA = "http://decidir.payway-dev.tanzu.intra";
 	const DECIDIR_ENDPOINT_QA = "http://decidir.payway-qa.tanzu.intra";
-    const DECIDIR_ENDPOINT_TEST = "https://developers.decidir.com";
+    const DECIDIR_ENDPOINT_TEST = "https://developers-ventasonline.payway.com.ar";
     const DECIDIR_ENDPOINT_PROD = "https://ventasonline.payway.com.ar";
-	const DECIDIR_ENDPOINT_FORM_PROD = "https://live.decidir.com";
+	const DECIDIR_ENDPOINT_FORM_PROD = "https://ventasonline.payway.com.ar";
 	//const DECIDIR_ENDPOINT_TEST = "http://localhost:9001/";
 
 	public function __construct($keys_data_array, $mode = "test", $developer="", $grouper="", $service = "SDK-PHP"){

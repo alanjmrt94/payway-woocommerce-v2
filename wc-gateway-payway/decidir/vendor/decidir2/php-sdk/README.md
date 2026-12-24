@@ -1082,7 +1082,7 @@ $response = $connector->payment()->GenerateLink($data);
 ```
 ```json
 {
-    "payment_link": "https://developers.decidir.com/web/checkout/1C1DAA54DE5D2244E385F3859685B82A"
+    "payment_link": "https://developers-ventasonline.payway.com.ar/web/checkout/1C1DAA54DE5D2244E385F3859685B82A"
 }
 ```
 
@@ -1090,9 +1090,9 @@ $response = $connector->payment()->GenerateLink($data);
 
 Una vez generado el link de pago, el formulario se visualiza accediendo a la URL devuelta por el servicio:
 
-Sandbox: https://developers.decidir.com/web/checkout/{payment_id}
+Sandbox: https://developers-ventasonline.payway.com.ar/web/checkout/{payment_id}
 
-Producción: https://live.decidir.com/web/checkout/{payment_id}
+Producción: https://ventasonline.payway.com.ar/web/checkout/{payment_id}
 
 ![Formulario de pago](docs/img/checkout-example.png)</br>
 

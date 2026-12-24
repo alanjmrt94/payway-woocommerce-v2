@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html>
 <head>
-<script src="https://live.decidir.com/static/v1/decidir.js"></script>
+<script src="https://ventasonline.payway.com.ar/static/v2.6.4/decidir.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <meta charset="utf-8" />
 </head>
@@ -10,7 +10,7 @@
 <script type="text/javascript">
 
 const publicApiKey = "b192e4cb99564b84bf5db5550112adea";
-const urlSandbox = "https://developers.decidir.com/api/v1";
+const urlSandbox = "https://developers-ventasonline.payway.com.ar/api/v1";
 
 const decidirSandbox = new Decidir(urlSandbox);
 decidirSandbox.setPublishableKey(publicApiKey);
