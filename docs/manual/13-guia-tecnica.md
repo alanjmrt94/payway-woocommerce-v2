@@ -44,8 +44,8 @@ El SDK PHP **2.0.10** no multiplica ×100. El plugin envía `amount` y `purchase
 
 ```bash
 ci/bin/package-plugin-zip.sh          # lee Version del header
-ci/bin/package-plugin-zip.sh 2.2.1    # fuerza versión en el nombre
-# → ci/dist/community-gateway-payway-2.2.1.zip
+ci/bin/package-plugin-zip.sh 2.2.2    # fuerza versión en el nombre
+# → ci/dist/community-gateway-payway-2.2.2.zip
 
 # PDFs del manual:
 # cd ci && npm install && npx playwright install chromium

@@ -4,6 +4,13 @@ Merchant-oriented summary. Full detail: root [`CHANGELOG.md`](../../../CHANGELOG
 
 Notable changes versus original [payway-ar/plugin-woocommerce](https://github.com/payway-ar/plugin-woocommerce) **0.3.3**.
 
+## [2.2.2] — 2026-12-24
+
+### Fixed
+
+- `Tested up to: 7.2` (current stable WordPress).
+- Version **2.2.2**.
+
 ## [2.2.1] — 2026-12-24
 
 ### Fixed

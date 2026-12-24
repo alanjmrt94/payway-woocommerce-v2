@@ -4,6 +4,13 @@ Resumen orientado al comercio. Detalle completo: [`CHANGELOG.md`](../../CHANGELO
 
 Cambios notables respecto del plugin original [payway-ar/plugin-woocommerce](https://github.com/payway-ar/plugin-woocommerce) **0.3.3**.
 
+## [2.2.2] — 2026-12-24
+
+### Fixed
+
+- `Tested up to: 7.2` (WordPress estable actual).
+- Versión **2.2.2**.
+
 ## [2.2.1] — 2026-12-24
 
 ### Fixed

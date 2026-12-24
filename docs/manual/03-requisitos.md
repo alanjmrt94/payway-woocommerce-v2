@@ -27,7 +27,7 @@ Celda Docker `recommended` tras wipe + install de cero:
 | WooCommerce | 9.4.0 |
 | PHP | 8.1.34 |
 | MariaDB | 10.11 |
-| Plugin / SDK | 2.2.1 / 2.0.10 |
+| Plugin / SDK | 2.2.2 / 2.0.10 |
 | Classic sandbox | Pedido #14 approved (CS green) |
 | Blocks sandbox | Pedido #16 approved (CS green) |
 
