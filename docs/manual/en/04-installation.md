@@ -7,7 +7,7 @@
 ## Download the ZIP
 
 1. Get the ZIP from [GitHub Releases](https://github.com/alanjmrt94/payway-woocommerce-v2/releases) (version **2.0.2** or newer).
-2. After unzip, the root folder must be **`wc-gateway-payway`** (one level; not a nested zip or a `payway-woocommerce-v2` folder).
+2. After unzip, the root folder must be **`payway-payment-community`** (one level; not a nested zip or a `payway-woocommerce-v2` folder).
 
 ## Via WordPress admin
 

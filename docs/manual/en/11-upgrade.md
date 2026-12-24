@@ -8,17 +8,18 @@ Author: Alan Martinez ([alanjmrt94](https://github.com/alanjmrt94)).
 
 1. Note settings / banks / promos (or DB backup).
 2. Deactivate the original plugin.
-3. Replace the folder with this fork (or upload the ZIP with root `wc-gateway-payway`).
+3. Install the Community ZIP (root folder `payway-payment-community`). You can remove the old `wc-gateway-payway` folder after deactivating it.
 4. Activate **Payway Payment Community**.
 5. Run a sandbox payment (ideally with Cybersource ON).
 
 Tables `prisma_payway_*` and option `woocommerce_payway_gateway_settings` are reused on purpose.
 
-## Upgrading within the Community series (1.x → 2.0.x)
+## Upgrading within the Community series (1.x → 2.1.x)
 
 1. Replace the plugin folder / ZIP.
 2. **Breaking in 2.0.0:** amounts to the SDK are in **cents** (SDK V2 no longer multiplies ×100). No settings/table migration is required.
 3. Re-test sandbox after upgrade.
+4. If you upgraded from before **2.2.0** and Debug is still **yes**, uncheck it in production. The upgrade does not overwrite saved settings.
 
 ## Soft deactivation
 

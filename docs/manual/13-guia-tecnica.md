@@ -21,7 +21,7 @@ wc-gateway-payway/
 - `WC_Payway_Compatibility` — HPOS / detección
 - `WC_Payway_Integrity_Validator` — promo / plan / token
 - `WC_Payway_Errors` — códigos `PPC_*` + SEC-08
-- `WC_Payway_Logger` — debug gate + redacción
+- `WC_Payway_Logger` — debug gate + redacción de keys/tokens (JSON y `print_r`); Debug default **no**
 - `WC_Payway_Meta` — CRUD order meta (batch save)
 - `WC_Payway_Setup_Status` — checks de Instalación / Estado
 - Admin: Setup, Banks, Cards, Promotions, Recent Payments, Status
@@ -44,8 +44,8 @@ El SDK PHP **2.0.10** no multiplica ×100. El plugin envía `amount` y `purchase
 
 ```bash
 ci/bin/package-plugin-zip.sh          # lee Version del header
-ci/bin/package-plugin-zip.sh 2.1.0    # fuerza versión en el nombre
-# → ci/dist/wc-gateway-payway-2.1.0.zip
+ci/bin/package-plugin-zip.sh 2.2.0    # fuerza versión en el nombre
+# → ci/dist/payway-payment-community-2.2.0.zip
 
 # PDFs del manual:
 # cd ci && npm install && npx playwright install chromium
@@ -53,4 +53,4 @@ ci/bin/package-plugin-zip.sh 2.1.0    # fuerza versión en el nombre
 # → docs/payway-woo-v2-manual-es.pdf · docs/payway-woo-v2-manual-en.pdf
 ```
 
-El ZIP debe tener `wc-gateway-payway/` en la raíz.
+El ZIP debe tener `payway-payment-community/` en la raíz.

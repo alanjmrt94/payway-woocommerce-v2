@@ -31,10 +31,13 @@ With the method Enabled, missing keys or applicable promotions show error notice
 From **2.0.0** (PHP SDK 2.0.10) the plugin sends **cents** to Decidir/Payway. There is no extra ×100 in the plugin.
 
 **Does it support refunds from WooCommerce?**  
-Not yet: the gateway does not declare `refunds` in `supports` in 2.0.x.
+Not yet: the gateway does not declare `refunds` in `supports` in 2.1.x.
 
 **Do I lose banks/promos when migrating from the official plugin?**  
 No, if you reuse the same database: `prisma_payway_*` tables and `woocommerce_payway_gateway_settings`.
+
+**Can I leave Debug on in production?**  
+No. From 2.2.0 it defaults to off and the logger redacts tokens; still do not leave it on in production. If you enable it for an incident, delete the logs afterwards. Details: [`10-security.md`](10-security.md).
 
 **How do I change the plugin language?**  
 No dedicated selector. The plugin follows WordPress locale; any `es*` locale loads `es_AR`. Everything else stays English.

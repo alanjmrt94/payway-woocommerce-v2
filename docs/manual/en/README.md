@@ -1,4 +1,4 @@
-# Manual — Payway Payment Community 2.0.x (EN)
+# Manual — Payway Payment Community 2.1.x (EN)
 
 > **Disclaimer:** Independent development. Not an official Payway product; not developed, maintained, endorsed, or certified by Payway. Responsibility: Alan Martinez ([alanjmrt94](https://github.com/alanjmrt94)).
 
@@ -25,4 +25,4 @@ Spanish source of truth: [`../`](../). This folder is the English mirror for the
 
 Compiled PDFs (repo root `docs/`): [`../../payway-woo-v2-manual-es.pdf`](../../payway-woo-v2-manual-es.pdf) · [`../../payway-woo-v2-manual-en.pdf`](../../payway-woo-v2-manual-en.pdf).
 
-Documented plugin series: **2.0.x** (PHP SDK Decidir/Payway **2.0.10**).
+Documented plugin series: **2.1.x** (PHP SDK Decidir/Payway **2.0.10**).

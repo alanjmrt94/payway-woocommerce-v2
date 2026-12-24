@@ -10,7 +10,7 @@ Extended source: [`docs/compatibility-matrix.md`](../../compatibility-matrix.md)
 |---|---|---|
 | WordPress | 5.8.3 | Latest stable |
 | WooCommerce | 6.0 | Latest stable (tested up to 11.x) |
-| PHP | 7.4 | 8.1+ |
+| PHP | 7.4 | 8.1+ (secure production: **8.2/8.3**) |
 | MySQL / MariaDB | 5.7 / 10.2 | MariaDB 10.11 / MySQL 8 |
 | Checkout | Classic or Blocks with payment-method API | Both OK |
 | HPOS | off or on | on |
@@ -27,7 +27,7 @@ Docker cell `recommended` after wipe + fresh install:
 | WooCommerce | 9.4.0 |
 | PHP | 8.1.34 |
 | MariaDB | 10.11 |
-| Plugin / SDK | 2.0.0 base / 2.0.10 (current plugin **2.1.0**) |
+| Plugin / SDK | 2.0.0 base / 2.0.10 (current plugin **2.2.0**) |
 | Classic sandbox | Order #14 approved (CS green) |
 | Blocks sandbox | Order #16 approved (CS green) |
 
@@ -40,3 +40,8 @@ Docker cell `recommended` after wipe + fresh install:
 | `latest-hpos-on` (WP 7.1.5 / WC 11.3.1 / PHP 8.3) | OK |
 | `latest-hpos-off` | OK |
 | `wp60-wc60-php74` | OK (failed=0) |
+
+Notes:
+
+- This is not pairwise coverage of every combination.
+- **Secure production:** latest stable WP/WC, PHP 8.2/8.3, HTTPS, HPOS on, Debug off. Do not run PHP 7.4 on a live checkout. See [`10-security.md`](10-security.md) and [`../../compatibility-matrix.md`](../../compatibility-matrix.md).

@@ -13,10 +13,10 @@ Fuente de diseño: [`../../assets/wordpress-org/`](../../assets/wordpress-org/) 
 
 Mantenedor: Alan Martinez ([alanjmrt94](https://github.com/alanjmrt94)).
 
-Versión del kit alineada a **Stable tag 2.1.0** (`readme.txt`). El ZIP se genera en local con `ci/bin/package-plugin-zip.sh` → `ci/dist/wc-gateway-payway-2.1.0.zip`. No subir a WordPress.org hasta pedido explícito.
+Versión del kit alineada a **Stable tag 2.2.0** (`readme.txt`). El ZIP se genera en local con `ci/bin/package-plugin-zip.sh` → `ci/dist/payway-payment-community-2.2.0.zip`. No subir a WordPress.org hasta pedido explícito.
 
-## Pendiente de definir (submit)
+## Submit
 
-- Slug exacto en WordPress.org (propuesta: `payway-payment-community`)
+- Slug WordPress.org: **`payway-payment-community`** (libre al 2026-12-24)
 - Cuenta WordPress.org del contributor `alanjmrt94` (¿ya creada / verificada?)
 - Subida SVN `assets/` + `trunk/` (solo con pedido explícito)

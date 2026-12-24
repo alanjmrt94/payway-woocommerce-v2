@@ -7,7 +7,7 @@
 ## Descargar el ZIP
 
 1. Obtené el ZIP desde [GitHub Releases](https://github.com/alanjmrt94/payway-woocommerce-v2/releases) (versión **2.0.0** o superior).
-2. Al descomprimir, la carpeta raíz debe ser **`wc-gateway-payway`** (un solo nivel; no un zip dentro de otro zip ni una carpeta `payway-woocommerce-v2`).
+2. Al descomprimir, la carpeta raíz debe ser **`payway-payment-community`** (un solo nivel; no un zip dentro de otro zip ni una carpeta `payway-woocommerce-v2`).
 
 ## Vía Administrador de WordPress
 

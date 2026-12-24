@@ -5,6 +5,25 @@ Cambios notables de **Payway Payment Community** respecto del plugin original
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/) y [SemVer](https://semver.org/).
 
+## [2.2.0] — 2026-12-24
+
+### Fixed
+
+- Debug Mode queda **apagado por defecto**. «Aplicar config. recomendada» ya no fuerza Debug = sí.
+- El logger redacta tokens en JSON y en `print_r` (`[token] => …`), no solo `"token": "…"`.
+
+### Changed
+
+- Slug WordPress / ZIP: **`payway-payment-community`** (carpeta, main file y text domain).
+- Versión del plugin a **2.2.0**.
+- Documentación de seguridad, matriz de producción (PHP 8.2/8.3) y changelog 2.0.3→2.2.0.
+
+### Conteo SemVer
+
+Pedido explícito: **MINOR 2.2.0**. Desde `2.1.0`: `fix=1` (Debug/logger) + slug WordPress.
+
+---
+
 ## [2.1.0] — 2026-12-24
 
 ### Changed
@@ -62,6 +81,7 @@ Pedido explícito: **MINOR 2.1.0**. Desde `2.0.7`: `fix=1` (`decidir.js` + hosts
 
 ### Changed
 
+- Limpieza de `LEEME`, assets WP.org duplicados y masters de checkout no usados.
 - Versión del plugin a **2.0.4**.
 
 ### Conteo SemVer
@@ -296,6 +316,7 @@ Settings y tablas (`woocommerce_payway_gateway_settings`, `prisma_payway_*`) se 
 
 ---
 
+[2.2.0]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.2.0
 [2.1.0]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.1.0
 [2.0.7]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.0.7
 [2.0.5]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.0.5

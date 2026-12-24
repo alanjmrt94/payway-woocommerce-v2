@@ -10,7 +10,7 @@ Fuente ampliada: [`docs/compatibility-matrix.md`](../compatibility-matrix.md).
 |---|---|---|
 | WordPress | 5.8.3 | Última estable |
 | WooCommerce | 6.0 | Última estable (probado hasta 11.x) |
-| PHP | 7.4 | 8.1+ |
+| PHP | 7.4 | 8.1+ (producción segura: **8.2/8.3**) |
 | MySQL / MariaDB | 5.7 / 10.2 | MariaDB 10.11 / MySQL 8 |
 | Checkout | Clásico o Blocks con API de payment methods | Ambos OK |
 | HPOS | off u on | on |
@@ -27,7 +27,7 @@ Celda Docker `recommended` tras wipe + install de cero:
 | WooCommerce | 9.4.0 |
 | PHP | 8.1.34 |
 | MariaDB | 10.11 |
-| Plugin / SDK | 2.0.0 / 2.0.10 |
+| Plugin / SDK | 2.2.0 / 2.0.10 |
 | Classic sandbox | Pedido #14 approved (CS green) |
 | Blocks sandbox | Pedido #16 approved (CS green) |
 
@@ -44,3 +44,4 @@ Notas:
 
 - No implica cobertura pairwise de todas las combinaciones.
 - En el site_id sandbox usado en UAT, Cybersource OFF puede fallar con código 10734 (Fraud Detection requerido por el comercio); no es un bug de scaling de montos del SDK V2.
+- **Producción segura:** WP/WC últimas estables, PHP 8.2/8.3, HTTPS, HPOS on, Debug off. No uses PHP 7.4 en un checkout real. Ver [`10-seguridad.md`](10-seguridad.md) y [`../compatibility-matrix.md`](../compatibility-matrix.md).

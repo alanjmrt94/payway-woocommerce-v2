@@ -5,7 +5,7 @@ Tags: woocommerce, payments, payway, decidir, argentina
 Requires at least: 5.8.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Independent WooCommerce payment gateway for Payway/Decidir. Community fork — n
 
 This is an **independent community fork** maintained by Alan Martinez (https://github.com/alanjmrt94). It is **not** developed, endorsed, or supported by Payway.
 
-Based on https://github.com/payway-ar/plugin-woocommerce 0.3.3, keeping the same plugin folder (`wc-gateway-payway`) and tables (`prisma_payway_*`) so you can migrate without losing banks, cards, promotions, or keys.
+Based on https://github.com/payway-ar/plugin-woocommerce 0.3.3. Settings and tables (`prisma_payway_*`) are reused so you can migrate without losing banks, cards, promotions, or keys. WordPress slug: `payway-payment-community`.
 
 = Highlights =
 
@@ -41,7 +41,7 @@ Not an official Payway product. Obtain Site Id and API keys from your Payway mer
 
 == Installation ==
 
-1. Upload the plugin ZIP so the folder `wc-gateway-payway` lands in `wp-content/plugins/`, or install via **Plugins → Add New → Upload Plugin**.
+1. Upload the plugin ZIP so the folder `payway-payment-community` lands in `wp-content/plugins/`, or install via **Plugins → Add New → Upload Plugin**.
 2. Activate **Payway Payment Community**.
 3. Go to **WooCommerce → Settings → Payments → Payway Payment Community** and enable the method with Sandbox or Production keys.
 4. Open **Payway → Setup**: apply recommended config and seed banks/cards/promotions if needed.
@@ -68,7 +68,7 @@ Some merchant sites require Fraud Detection. Keep Cybersource ON and complete bi
 
 = Does it support refunds from WooCommerce? =
 
-Not yet. The gateway does not declare `refunds` in `supports` in 2.0.x.
+Not yet. The gateway does not declare `refunds` in `supports` in 2.1.x.
 
 == Screenshots ==
 
@@ -78,6 +78,10 @@ Not yet. The gateway does not declare `refunds` in `supports` in 2.0.x.
 4. Status / diagnostics
 
 == Changelog ==
+
+= 2.2.0 =
+* Debug Mode off by default; logger redacts payment tokens in debug logs
+* WordPress slug, plugin folder, and text domain: payway-payment-community
 
 = 2.1.0 =
 * Checkout decidir.js v2.6.4 from ventasonline.payway.com.ar

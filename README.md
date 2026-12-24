@@ -16,7 +16,7 @@ Gateway de pago para WooCommerce basado en Payway/Decidir. Es un **fork independ
 
 > No está desarrollado, respaldado ni soportado por Payway. El mantenimiento corre por cuenta de Alan Martinez ([alanjmrt94](https://github.com/alanjmrt94)).
 
-**Versión actual:** **2.1.0** — header `Version:` en [`wc-gateway-payway/index.php`](wc-gateway-payway/index.php) · detalle en [`CHANGELOG.md`](CHANGELOG.md) (SDK PHP **2.0.10**, montos en centavos).
+**Versión actual:** **2.2.0** — header `Version:` en [`wc-gateway-payway/index.php`](wc-gateway-payway/index.php) · detalle en [`CHANGELOG.md`](CHANGELOG.md) (SDK PHP **2.0.10**, montos en centavos).
 
 Partió del plugin original [payway-ar/plugin-woocommerce](https://github.com/payway-ar/plugin-woocommerce) **0.3.3** y lo mantiene como fork Community (misma carpeta `wc-gateway-payway` y tablas `prisma_payway_*` para migrar sin perder datos).
 
@@ -39,7 +39,7 @@ Partió del plugin original [payway-ar/plugin-woocommerce](https://github.com/pa
 
 - La **private key** ya no se envía al storefront.
 - Deletes admin con nonce + capability; escape en checkout y pedido.
-- Meta del gateway sanitizada (sin token/PAN); logs debug con redacción (apagado por defecto).
+- Meta del gateway sanitizada (sin token/PAN). Debug **off en producción**: con Debug on el log puede guardar el token de pago. Ver [`docs/manual/10-seguridad.md`](docs/manual/10-seguridad.md).
 - Pedidos rechazados → estado `failed` (antes `cancelled`).
 - Schema **self-heal** (tablas/columnas, promos sin FK frágiles, `no_expiry`).
 
@@ -55,7 +55,7 @@ Partió del plugin original [payway-ar/plugin-woocommerce](https://github.com/pa
 ### i18n y packaging
 
 - Strings en inglés; locales `es*` cargan `es_AR`.
-- ZIP de release con carpeta raíz correcta (`wc-gateway-payway`) → `ci/dist/`.
+- ZIP de release con carpeta raíz correcta (`payway-payment-community`) → `ci/dist/`.
 - Licencia **GPL-2.0-or-later** completa + docs de matriz / manual.
 
 Detalle versión a versión: [`CHANGELOG.md`](CHANGELOG.md).
@@ -71,7 +71,7 @@ Fuente Markdown: [`docs/manual/`](docs/manual/) (ES) · [`docs/manual/en/`](docs
 
 ## Instalación rápida
 
-1. Descargá el ZIP de [Releases](https://github.com/alanjmrt94/payway-woocommerce-v2/releases) (carpeta `wc-gateway-payway` en la raíz).
+1. Descargá el ZIP de [Releases](https://github.com/alanjmrt94/payway-woocommerce-v2/releases) (carpeta `payway-payment-community` en la raíz).
 2. **Plugins → Añadir nuevo → Subir plugin**, o copiá la carpeta a `wp-content/plugins/`.
 3. Activá **Payway Payment Community**.
 4. **WooCommerce → Ajustes → Pagos → Payway Payment Community**: Enabled + claves.

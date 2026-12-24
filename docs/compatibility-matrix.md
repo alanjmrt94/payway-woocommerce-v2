@@ -4,12 +4,15 @@ El plugin apunta a ser usable en todo el rango declarado (mínimo → última es
 
 La versión del plugin se declara **solo** en el header `Version:` de `wc-gateway-payway/index.php`.
 
-| Componente | Mínimo declarado | Recomendado |
-|---|---|---|
-| WordPress | 5.8.3 | Última estable |
-| WooCommerce | 6.0 | Última estable (probado hasta 11.x) |
-| PHP | 7.4 | 8.1+ |
-| MySQL / MariaDB | 5.7 / 10.2 | MariaDB 10.11 |
+| Componente | Mínimo declarado | Recomendado | **Producción segura** |
+|---|---|---|---|
+| WordPress | 5.8.3 | Última estable | **Última estable** |
+| WooCommerce | 6.0 | Última estable (probado hasta 11.x) | **Última estable** |
+| PHP | 7.4 | 8.1+ | **8.2 u 8.3** (7.4 está EOL) |
+| MySQL / MariaDB | 5.7 / 10.2 | MariaDB 10.11 | MariaDB 10.11 / MySQL 8 |
+| HTTPS | — | sí | **obligatorio** |
+| HPOS | off u on | on | **on** |
+| Debug | — | off en prod | **off** |
 
 **Checkout:** clásico (`[woocommerce_checkout]`) y **WooCommerce Blocks** cuando existen `AbstractPaymentMethodType` / `wc.wcBlocksRegistry`.
 
@@ -26,7 +29,7 @@ Wipe completo + install de cero (`wp-env-down --volumes` → `wp-env-up`):
 | WooCommerce | **9.4.0** |
 | PHP | **8.1.34** |
 | MariaDB | 10.11 |
-| Plugin | **2.0.0** UAT base (actual **2.1.0**; SDK PHP **2.0.10**) |
+| Plugin | **2.0.0** UAT base (actual **2.2.0**; SDK PHP **2.0.10**) |
 | HPOS | on |
 | Classic sandbox | OK pedido **#14** (`approved`, CS green, amount `300000` centavos, STID `payway-14`) |
 | Blocks sandbox | OK pedido **#16** (`approved`, CS green, STID `payway-16`) |
@@ -58,3 +61,15 @@ Notas:
 | `recommended` | 6.7 / 9.4 / 8.1 | Diario + UAT sandbox | — |
 | `latest-hpos-on` | latest / latest / 8.3 | Frontera + HPOS on | — |
 | `latest-hpos-off` | 6.7 / 9.4 / 8.x | HPOS off | — |
+
+## Matriz recomendada para ejecución segura
+
+Un checkout de pago no debería correr sobre el piso mínimo. Recomendación 2026-12-24 (plugin **2.2.0**):
+
+| Ambiente | Stack | Notas |
+|---|---|---|
+| **Producción** | WP última estable + WC última estable + PHP **8.2/8.3** + MariaDB 10.11 + HPOS on + HTTPS + Debug off | `latest-hpos-on` es la celda de lab más cercana; en prod usá las últimas estables del día, no PHP 7.4 |
+| Lab / UAT diario | `recommended` (WP 6.7.2 / WC 9.4.0 / PHP 8.1 / HPOS on) | Celda fija; sandbox; keys de prueba |
+| Compatibilidad | `min`, `wp60-wc60-php74` | Solo para no romper el piso declarado. **No** son baseline de producción |
+
+Revisión de seguridad de lab (keys, checkout, logs, ZIP): [`manual/10-seguridad.md`](manual/10-seguridad.md).

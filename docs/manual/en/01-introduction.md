@@ -15,7 +15,7 @@ This project is **not** an official Payway product. It is not developed, maintai
 - Banks, cards, promotions, and installment plans
 - Classic checkout and WooCommerce Blocks
 - Diagnostics (**Status**), **Recent Payments**, and common errors
-- Migration from the official plugin and changelog for **2.0.x**
+- Migration from the official plugin and changelog for **2.1.x**
 
 ## Technical identity (migration)
 
@@ -23,9 +23,9 @@ Kept on purpose:
 
 | Concept | Value |
 |---|---|
-| Plugin folder | `wc-gateway-payway` |
+| Plugin folder / WordPress slug | `payway-payment-community` |
 | Gateway id | `payway_gateway` |
-| Text domain | `wc-gateway-payway` |
+| Text domain | `payway-payment-community` |
 | Tables | `prisma_payway_*` |
 | Settings option | `woocommerce_payway_gateway_settings` |
 

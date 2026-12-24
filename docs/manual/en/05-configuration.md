@@ -24,7 +24,7 @@ Also required: **WooCommerce → Settings → General → Number of decimals = 2
 
 ![WooCommerce decimals = 2](assets/10-decimals-2.png)
 
-From **Payway → Setup** you can **Apply recommended config** (Enabled, Sandbox, Cybersource, Debug, title/description, decimals=2; migrates legacy titles like `Credit Card` / `keep-me`) without touching keys.
+From **Payway → Setup** you can **Apply recommended config** (Enabled, Sandbox, Cybersource, Debug **off**, title/description, decimals=2; migrates legacy titles like `Credit Card` / `keep-me`) without touching keys.
 
 If the gateway is **Enabled** and keys or applicable promotions are missing, you will see **error** notices on the WP dashboard, Payments, and the Payway menu. One Site Id = one merchant: this plugin has no parent/child multi-site.
 

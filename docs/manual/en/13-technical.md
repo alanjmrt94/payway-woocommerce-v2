@@ -22,7 +22,7 @@ wc-gateway-payway/
 - `WC_Payway_Compatibility` — HPOS detection
 - `WC_Payway_Integrity_Validator` — promo / plan / token
 - `WC_Payway_Errors` — `PPC_*` + SEC-08 codes
-- `WC_Payway_Logger` — debug gate + redaction
+- `WC_Payway_Logger` — debug gate + key/token redaction (JSON and `print_r`); Debug default **no**
 - `WC_Payway_Meta` — CRUD order meta (batch save)
 - `WC_Payway_Setup_Status` — Setup / Status checks
 - Admin: Setup, Banks, Cards, Promotions, Recent Payments, Status
@@ -46,8 +46,8 @@ PHP SDK **2.0.10** does not multiply ×100. The plugin sends `amount` and `purch
 
 ```bash
 ci/bin/package-plugin-zip.sh           # reads Version: header
-ci/bin/package-plugin-zip.sh 2.1.0     # force version in filename
-# → ci/dist/wc-gateway-payway-2.1.0.zip
+ci/bin/package-plugin-zip.sh 2.2.0     # force version in filename
+# → ci/dist/payway-payment-community-2.2.0.zip
 ```
 
 Manual PDFs:

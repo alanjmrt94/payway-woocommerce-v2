@@ -1,6 +1,6 @@
 # 2. Alcance, limitaciones y novedades vs oficial 0.3.3
 
-## Incluido en 2.0.0
+## Incluido en 2.1.x
 
 - Checkout **clásico** (`[woocommerce_checkout]`) y **WooCommerce Blocks** (Store API / payment method registration)
 - Sandbox y Producción (Site Id + Public Key + Private Key por ambiente)
@@ -11,7 +11,9 @@
 - HPOS (High-Performance Order Storage)
 - SDK PHP **decidir2/php-sdk V2.0.10** (montos en **centavos**)
 - Panel **Últimos pagos** vía `PaymentList` (con link al pedido WooCommerce)
-- i18n: strings en inglés; locales `es*` cargan `es_AR`
+- i18n: strings en inglés; locales `es*` cargan `es_AR` (checkout Blocks: **Pago con Payway**)
+- `decidir.js` **2.6.4** y APIs `developers-ventasonline` / `ventasonline`
+- Debug **off** por defecto; logger redacta tokens
 
 ## Limitaciones conocidas
 
@@ -22,7 +24,7 @@
 
 ## Novedades respecto del oficial 0.3.3
 
-| Tema | Oficial 0.3.3 (referencia) | Payway Payment Community 2.0.0 |
+| Tema | Oficial 0.3.3 (referencia) | Payway Payment Community 2.1.x |
 |---|---|---|
 | Nombre / soporte | Producto portal Payway | Fork Community; soporte GitHub del autor |
 | WooCommerce Blocks | No | Sí (feature-detect) |
@@ -35,6 +37,6 @@
 | SDK PHP | V1.4.x (×100 en SDK) | **V2.0.10**; el plugin envía centavos |
 | Admin pagos | — | **Últimos pagos** + link a pedido |
 | WC testeado | Manual histórico ≤ 8.4 | Declarado hasta **11.x**; smoke lab hasta 11.3.1 |
-| Packaging ZIP | Issues de carpeta raíz | Carpeta `wc-gateway-payway` en la raíz del ZIP |
+| Packaging ZIP | Issues de carpeta raíz | Carpeta `payway-payment-community` en la raíz del ZIP |
 
 Detalle versión a versión: [14 — Changelog](14-changelog.md) y [`CHANGELOG.md`](../../CHANGELOG.md) en la raíz del repo.

@@ -24,7 +24,7 @@ También obligatorio: **WooCommerce → Ajustes → General → Número de decim
 
 ![Decimales WooCommerce = 2](assets/10-decimals-2.png)
 
-Desde **Payway → Instalación** podés usar **Aplicar config. recomendada** (Enabled, Sandbox, Cybersource, Debug, título/descripción, decimales=2; migra títulos legacy tipo `Credit Card` / `keep-me`) sin tocar las keys.
+Desde **Payway → Instalación** podés usar **Aplicar config. recomendada** (Enabled, Sandbox, Cybersource, Debug **off**, título/descripción, decimales=2; migra títulos legacy tipo `Credit Card` / `keep-me`) sin tocar las keys.
 
 Si el gateway está **Enabled** y faltan keys o promociones aplicables, verás avisos **error** en el escritorio WP, en Pagos y en el menú Payway. Un Site Id = un comercio: no hay multi-site padre/hijo en este plugin.
 

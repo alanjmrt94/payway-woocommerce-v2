@@ -1,6 +1,6 @@
 # 2. Scope, limitations, and what’s new vs official 0.3.3
 
-## Included in 2.0.x
+## Included in 2.1.x
 
 - **Classic** checkout (`[woocommerce_checkout]`) and **WooCommerce Blocks**
 - Sandbox and Production (Site Id + Public Key + Private Key per environment)
@@ -11,7 +11,9 @@
 - HPOS (High-Performance Order Storage)
 - PHP SDK **decidir2/php-sdk V2.0.10** (amounts in **cents**)
 - **Recent Payments** panel via `PaymentList` (link to WooCommerce order)
-- i18n: English strings; `es*` locales load `es_AR`
+- i18n: English strings; `es*` locales load `es_AR` (Blocks checkout: **Pago con Payway**)
+- `decidir.js` **2.6.4** and `developers-ventasonline` / `ventasonline` APIs
+- Debug **off** by default; logger redacts tokens
 
 ## Known limitations
 
@@ -22,7 +24,7 @@
 
 ## What’s new vs official 0.3.3
 
-| Topic | Official 0.3.3 (reference) | Payway Payment Community 2.0.x |
+| Topic | Official 0.3.3 (reference) | Payway Payment Community 2.1.x |
 |---|---|---|
 | Name / support | Payway portal product | Community fork; GitHub support by [alanjmrt94](https://github.com/alanjmrt94) |
 | WooCommerce Blocks | No | Yes (feature-detect) |
@@ -35,6 +37,6 @@
 | PHP SDK | V1.4.x (×100 in SDK) | **V2.0.10**; plugin sends cents |
 | Admin payments | — | **Recent Payments** + order link |
 | WC tested | Historical manual ≤ 8.4 | Declared up to **11.x**; lab smoke to 11.3.1 |
-| ZIP packaging | Root-folder issues | `wc-gateway-payway` at ZIP root |
+| ZIP packaging | Root-folder issues | `payway-payment-community` at ZIP root |
 
 Version-by-version detail: [14 — Changelog](14-changelog.md) and root [`CHANGELOG.md`](../../../CHANGELOG.md).

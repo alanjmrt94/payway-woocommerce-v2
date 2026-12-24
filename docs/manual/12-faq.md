@@ -31,10 +31,13 @@ Con el medio Enabled, si faltan claves del ambiente activo o no hay promociones 
 Desde **2.0.0** (SDK PHP 2.0.10) el plugin envía **centavos** a Decidir/Payway. No hay ×100 adicional en el plugin.
 
 **¿Soporta devoluciones desde WooCommerce?**  
-Aún no: el gateway no declara `refunds` en `supports` en 2.0.0.
+Aún no: el gateway no declara `refunds` en `supports` en 2.1.x.
 
 **¿Pierdo bancos/promos al migrar desde el oficial?**  
 No, si reutilizás la misma base: tablas `prisma_payway_*` y option `woocommerce_payway_gateway_settings`.
+
+**¿Puedo dejar Debug prendido en producción?**  
+No. Desde 2.2.0 viene apagado y el logger redacta tokens; igual no lo dejes prendido en producción. Si lo activás por un incidente, borrá los logs después. Detalle: [`10-seguridad.md`](10-seguridad.md).
 
 **¿Cómo cambio el idioma del plugin?**  
 No hay selector propio. El plugin sigue el idioma de WordPress; cualquier locale `es*` carga `es_AR`. El resto queda en inglés.
