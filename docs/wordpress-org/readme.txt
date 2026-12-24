@@ -5,7 +5,7 @@ Tags: woocommerce, payments, payway, decidir, argentina
 Requires at least: 5.8.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.7
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,11 @@ Not yet. The gateway does not declare `refunds` in `supports` in 2.0.x.
 4. Status / diagnostics
 
 == Changelog ==
+
+= 2.1.0 =
+* Checkout decidir.js v2.6.4 from ventasonline.payway.com.ar
+* Developers API: https://developers-ventasonline.payway.com.ar/api/v2
+* Production API: https://ventasonline.payway.com.ar/api/v2
 
 = 2.0.7 =
 * Spanish (es_AR) labels on Blocks checkout; default title Checkout Payway → Pago con Payway
