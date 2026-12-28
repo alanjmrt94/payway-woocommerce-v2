@@ -8,7 +8,7 @@ Activación típica: **WooCommerce → Ajustes → Avanzado → Características
 
 ## Compatibilidad del plugin
 
-Community Payment Gateway for Payway **declara** compatibilidad con `custom_order_tables`. Los metadatos `_payway_*` se leen y escriben con la API CRUD del pedido (`WC_Order::get_meta` / `update_meta_data`), no solo con `get_post_meta`.
+alanjmrt94 Community Payment Gateway for Payway **declara** compatibilidad con `custom_order_tables`. Los metadatos `_payway_*` se leen y escriben con la API CRUD del pedido (`WC_Order::get_meta` / `update_meta_data`), no solo con `get_post_meta`.
 
 ## Qué verificar después de un pago
 

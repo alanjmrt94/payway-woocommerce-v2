@@ -24,7 +24,7 @@
 
 ## Novedades respecto del oficial 0.3.3
 
-| Tema | Oficial 0.3.3 (referencia) | Community Payment Gateway for Payway 2.1.x |
+| Tema | Oficial 0.3.3 (referencia) | alanjmrt94 Community Payment Gateway for Payway 2.1.x |
 |---|---|---|
 | Nombre / soporte | Producto portal Payway | Fork Community; soporte GitHub del autor |
 | WooCommerce Blocks | No | Sí (feature-detect) |
@@ -37,6 +37,6 @@
 | SDK PHP | V1.4.x (×100 en SDK) | **V2.0.10**; el plugin envía centavos |
 | Admin pagos | — | **Últimos pagos** + link a pedido |
 | WC testeado | Manual histórico ≤ 8.4 | Declarado hasta **11.x**; smoke lab hasta 11.3.1 |
-| Packaging ZIP | Issues de carpeta raíz | Carpeta `community-gateway-payway` en la raíz del ZIP |
+| Packaging ZIP | Issues de carpeta raíz | Carpeta `alanjmrt94-community-gateway-payway` en la raíz del ZIP |
 
 Detalle versión a versión: [14 — Changelog](14-changelog.md) y [`CHANGELOG.md`](../../CHANGELOG.md) en la raíz del repo.

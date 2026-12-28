@@ -1,8 +1,8 @@
-# Manual — Community Payment Gateway for Payway 2.1.x
+# Manual — alanjmrt94 Community Payment Gateway for Payway 2.1.x
 
 > **Disclaimer:** desarrollo independiente. No es un producto oficial de Payway; no está desarrollado, mantenido, respaldado ni certificado por Payway. Responsabilidad: Alan Martinez ([alanjmrt94](https://github.com/alanjmrt94)).
 
-Este directorio es la **fuente Markdown** del manual (ES). El espejo EN (`en/`), PDF y listing WP.org/Woo viven en la cola del plan único [`../../ci/.cursor/plans/dev-noviembre.plan.md`](../../ci/.cursor/plans/dev-noviembre.plan.md) (workspace: `.cursor/plans/dev-noviembre.plan.md`).
+Este directorio es la **fuente Markdown** del manual (ES). El espejo EN (`en/`), PDF y listing WP.org/Woo viven en la cola del plan único [`../../ci/.cursor/plans/Q1-27.plan.md`](../../ci/.cursor/plans/Q1-27.plan.md) (workspace: `.cursor/plans/Q1-27.plan.md`).
 
 **Capturas:** [`assets/`](assets/) · inventario en [`assets/MANIFEST.md`](assets/MANIFEST.md) (placeholders hasta lab `recommended`).
 

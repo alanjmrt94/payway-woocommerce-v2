@@ -9,7 +9,7 @@ Configuring banks and promotions under **Payway** is not enough: the payment met
 ## Step by step
 
 1. Go to **WooCommerce → Settings → Payments**.
-2. Find **Community Payment Gateway for Payway** (`payway_gateway`) and open **Manage**.
+2. Find **alanjmrt94 Community Payment Gateway for Payway** (`payway_gateway`) and open **Manage**.
 3. Check **Enabled**.
 4. Set **Title** and **Description** (buyer-facing). Community default title is **Checkout Payway**.
 5. Choose the environment:

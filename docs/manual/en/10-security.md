@@ -41,7 +41,7 @@ If any of that applies to your store, handle it outside this plugin (hosting, WA
 3. Debug **off**.
 4. Cybersource aligned with the merchant.
 5. PHP 8.2+ · **latest stable** WP and WooCommerce · HPOS on.
-6. Install only the ZIP `community-gateway-payway-<version>.zip`.
+6. Install only the ZIP `alanjmrt94-community-gateway-payway-<version>.zip`.
 7. Confirm `wc-logs` is not public (`uploads/wc-logs` must not be served over HTTP).
 8. 2FA on admin accounts; do not reuse lab passwords (`admin`/`admin`).
 

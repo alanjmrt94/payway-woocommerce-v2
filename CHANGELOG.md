@@ -1,9 +1,17 @@
 # Changelog
 
-Cambios notables de **Community Payment Gateway for Payway** respecto del plugin original  
+Cambios notables de **alanjmrt94 Community Payment Gateway for Payway** respecto del plugin original  
 [`payway-ar/plugin-woocommerce`](https://github.com/payway-ar/plugin-woocommerce) **0.3.3**.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/) y [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+### Fixed
+
+- Nombre visible **alanjmrt94 Community Payment Gateway for Payway** y slug **`alanjmrt94-community-gateway-payway`** (término distintivo al inicio, pedido de la revisión de WordPress.org).
+
+---
 
 ## [2.2.2] — 2026-12-24
 
