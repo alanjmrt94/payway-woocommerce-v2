@@ -1,9 +1,9 @@
 <?php
 /**
- * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
+ * Plugin alanjmrt94 Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 

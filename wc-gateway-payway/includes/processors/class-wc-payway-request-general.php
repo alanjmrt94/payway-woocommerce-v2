@@ -1,6 +1,6 @@
 <?php
 /**
- * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
+ * Plugin alanjmrt94 Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -53,7 +53,7 @@ class WC_Payway_Request_General_Processor implements WC_Payway_Request_Processor
 		$blog     = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 		return sprintf(
 			/* translators: 1: site name 2: order id */
-			__( '%1$s order #%2$d', 'community-gateway-payway' ),
+			__( '%1$s order #%2$d', 'alanjmrt94-community-gateway-payway' ),
 			$blog ? $blog : 'Payway',
 			(int) $order_id
 		);

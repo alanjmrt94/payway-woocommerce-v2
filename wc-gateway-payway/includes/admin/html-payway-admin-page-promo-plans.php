@@ -1,6 +1,6 @@
 <?php
 /**
- * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
+ * Plugin alanjmrt94 Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -45,33 +45,33 @@ if ( ! isset( $params ) || ! is_array( $params ) ) {
 		<?php $is_edit = $ACTION_NAME_EDIT === $params['action']; ?>
 
 		<div class="wrap-table-fee-plans" id="wrap-table-fee-plans">
-			<h2><?php echo esc_html__( 'Fee Plans configuration', 'community-gateway-payway' ); ?></h2>
-			<p class="description"><?php esc_html_e( 'Define one row per installment option (period, coefficient, TEA/CFT, and fee_to_send sent to Decidir).', 'community-gateway-payway' ); ?></p>
+			<h2><?php echo esc_html__( 'Fee Plans configuration', 'alanjmrt94-community-gateway-payway' ); ?></h2>
+			<p class="description"><?php esc_html_e( 'Define one row per installment option (period, coefficient, TEA/CFT, and fee_to_send sent to Decidir).', 'alanjmrt94-community-gateway-payway' ); ?></p>
 			<p>
 				<label>
 					<input type="checkbox" id="payway-mipyme-toggle" value="1" />
-					<?php esc_html_e( 'MiPyME installments (3 → send 13, 6 → send 16)', 'community-gateway-payway' ); ?>
+					<?php esc_html_e( 'MiPyME installments (3 → send 13, 6 → send 16)', 'alanjmrt94-community-gateway-payway' ); ?>
 				</label>
 			</p>
 			<p class="description">
-				<?php esc_html_e( 'Requires MiPyME to be enabled in Mi Payway and the merchant category (rubro / MCC) to be eligible. If either is missing, Decidir may reject those installment codes.', 'community-gateway-payway' ); ?>
+				<?php esc_html_e( 'Requires MiPyME to be enabled in Mi Payway and the merchant category (rubro / MCC) to be eligible. If either is missing, Decidir may reject those installment codes.', 'alanjmrt94-community-gateway-payway' ); ?>
 			</p>
 			<table id="payway-admin-promotions-plans">
 				<thead>
 					<tr>
-						<th><?php echo esc_html__( 'Period', 'community-gateway-payway' ); ?></th>
-						<th><?php echo esc_html__( 'Coeficient', 'community-gateway-payway' ); ?></th>
-						<th><?php echo esc_html__( 'TEA', 'community-gateway-payway' ); ?></th>
-						<th><?php echo esc_html__( 'CFT', 'community-gateway-payway' ); ?></th>
-						<th><?php echo esc_html__( 'Fee to send', 'community-gateway-payway' ); ?></th>
-						<th><?php echo esc_html__( 'Delete', 'community-gateway-payway' ); ?></th>
+						<th><?php echo esc_html__( 'Period', 'alanjmrt94-community-gateway-payway' ); ?></th>
+						<th><?php echo esc_html__( 'Coeficient', 'alanjmrt94-community-gateway-payway' ); ?></th>
+						<th><?php echo esc_html__( 'TEA', 'alanjmrt94-community-gateway-payway' ); ?></th>
+						<th><?php echo esc_html__( 'CFT', 'alanjmrt94-community-gateway-payway' ); ?></th>
+						<th><?php echo esc_html__( 'Fee to send', 'alanjmrt94-community-gateway-payway' ); ?></th>
+						<th><?php echo esc_html__( 'Delete', 'alanjmrt94-community-gateway-payway' ); ?></th>
 					</tr>
 				</thead>
 				<tfoot>
 					<tr>
 						<td colspan="6">
-							<a href="#" id="fee-plans-add-new" title="<?php echo esc_attr__( 'Add new plan', 'community-gateway-payway' ); ?>">
-								<?php echo esc_html__( 'Add new plan', 'community-gateway-payway' ); ?>
+							<a href="#" id="fee-plans-add-new" title="<?php echo esc_attr__( 'Add new plan', 'alanjmrt94-community-gateway-payway' ); ?>">
+								<?php echo esc_html__( 'Add new plan', 'alanjmrt94-community-gateway-payway' ); ?>
 							</a>
 						</td>
 					</tr>
@@ -80,6 +80,6 @@ if ( ! isset( $params ) || ! is_array( $params ) ) {
 			</table>
 		</div>
 	<?php else: ?>
-		<p><?php esc_html_e( 'Invalid view.', 'community-gateway-payway' ); ?></p>
+		<p><?php esc_html_e( 'Invalid view.', 'alanjmrt94-community-gateway-payway' ); ?></p>
 	<?php endif; ?>
 <?php endif; ?>

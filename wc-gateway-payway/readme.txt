@@ -1,4 +1,4 @@
-=== Community Payment Gateway for Payway ===
+=== alanjmrt94 Community Payment Gateway for Payway ===
 Contributors: alanjmrt94
 Donate link: https://github.com/alanjmrt94
 Tags: woocommerce, payments, payway, decidir, argentina
@@ -13,11 +13,11 @@ Independent WooCommerce payment gateway for Payway/Decidir. Community fork — n
 
 == Description ==
 
-**Community Payment Gateway for Payway** connects your WooCommerce store to Payway/Decidir (browser tokenization + server-side charge).
+**alanjmrt94 Community Payment Gateway for Payway** connects your WooCommerce store to Payway/Decidir (browser tokenization + server-side charge).
 
 This is an **independent community fork** maintained by Alan Martinez (https://github.com/alanjmrt94). It is **not** developed, endorsed, or supported by Payway.
 
-Based on https://github.com/payway-ar/plugin-woocommerce 0.3.3. Settings and tables (`prisma_payway_*`) are reused so you can migrate without losing banks, cards, promotions, or keys. WordPress slug: `community-gateway-payway`.
+Based on https://github.com/payway-ar/plugin-woocommerce 0.3.3. Settings and tables (`prisma_payway_*`) are reused so you can migrate without losing banks, cards, promotions, or keys. WordPress slug: `alanjmrt94-community-gateway-payway`.
 
 = Highlights =
 
@@ -41,9 +41,9 @@ Not an official Payway product. Obtain Site Id and API keys from your Payway mer
 
 == Installation ==
 
-1. Upload the plugin ZIP so the folder `community-gateway-payway` lands in `wp-content/plugins/`, or install via **Plugins → Add New → Upload Plugin**.
-2. Activate **Community Payment Gateway for Payway**.
-3. Go to **WooCommerce → Settings → Payments → Community Payment Gateway for Payway** and enable the method with Sandbox or Production keys.
+1. Upload the plugin ZIP so the folder `alanjmrt94-community-gateway-payway` lands in `wp-content/plugins/`, or install via **Plugins → Add New → Upload Plugin**.
+2. Activate **alanjmrt94 Community Payment Gateway for Payway**.
+3. Go to **WooCommerce → Settings → Payments → alanjmrt94 Community Payment Gateway for Payway** and enable the method with Sandbox or Production keys.
 4. Open **Payway → Setup**: apply recommended config and seed banks/cards/promotions if needed.
 5. Set WooCommerce decimals to **2** and currency to ARS or USD.
 6. Run a sandbox payment before going live.

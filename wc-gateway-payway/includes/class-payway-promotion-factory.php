@@ -1,6 +1,6 @@
 <?php
 /**
- * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
+ * Plugin alanjmrt94 Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -57,23 +57,23 @@ class WC_Payway_Promotion_Factory {
 		return array(
 			array(
 				'name' => 'rule_name',
-				'label' => __( 'Name', 'community-gateway-payway' )
+				'label' => __( 'Name', 'alanjmrt94-community-gateway-payway' )
 			),
 			array(
 				'name' => 'bank_id',
-				'label' => __( 'Bank', 'community-gateway-payway' )
+				'label' => __( 'Bank', 'alanjmrt94-community-gateway-payway' )
 			),
 			array(
 				'name' => 'card_id',
-				'label' => __( 'Card', 'community-gateway-payway' )
+				'label' => __( 'Card', 'alanjmrt94-community-gateway-payway' )
 			),
 			array(
 				'name' => 'from_date',
-				'label' => __( 'From Date', 'community-gateway-payway' )
+				'label' => __( 'From Date', 'alanjmrt94-community-gateway-payway' )
 			),
 			array(
 				'name' => 'applicable_days',
-				'label' => __( 'Applicable Days', 'community-gateway-payway' )
+				'label' => __( 'Applicable Days', 'alanjmrt94-community-gateway-payway' )
 			),
 		);
 	}
@@ -353,12 +353,12 @@ class WC_Payway_Promotion_Factory {
 
 		foreach ( $required as $key ) {
 			if ( ! isset( $data[ $key ] ) || ( is_string( $data[ $key ] ) && '' === trim( (string) $data[ $key ] ) ) ) {
-				$errors->add( $key, sprintf( /* translators: %s: field key */ __( 'Missing required promotion field: %s', 'community-gateway-payway' ), $key ) );
+				$errors->add( $key, sprintf( /* translators: %s: field key */ __( 'Missing required promotion field: %s', 'alanjmrt94-community-gateway-payway' ), $key ) );
 			}
 		}
 
 		if ( empty( $data['no_expiry'] ) && ( ! isset( $data['to_date'] ) || '' === (string) $data['to_date'] ) ) {
-			$errors->add( 'to_date', __( 'To Date is required when the promotion has an expiry date', 'community-gateway-payway' ) );
+			$errors->add( 'to_date', __( 'To Date is required when the promotion has an expiry date', 'alanjmrt94-community-gateway-payway' ) );
 		}
 
 		if ( ! empty( $errors->get_error_codes() ) ) {

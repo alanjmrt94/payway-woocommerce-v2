@@ -1,6 +1,6 @@
 <?php
 /**
- * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
+ * Plugin alanjmrt94 Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -69,14 +69,14 @@ final class PaywayWC {
 	 * Cloning is forbidden.
 	 */
 	public function __clone() {
-		wc_doing_it_wrong( __FUNCTION__, __( 'Cloning is forbidden.', 'community-gateway-payway' ), '0.1.0' );
+		wc_doing_it_wrong( __FUNCTION__, __( 'Cloning is forbidden.', 'alanjmrt94-community-gateway-payway' ), '0.1.0' );
 	}
 
 	/**
 	 * Unserializing instances of this class is forbidden.
 	 */
 	public function __wakeup() {
-		wc_doing_it_wrong( __FUNCTION__, __( 'Unserializing instances of this class is forbidden.', 'community-gateway-payway' ), '0.1.0' );
+		wc_doing_it_wrong( __FUNCTION__, __( 'Unserializing instances of this class is forbidden.', 'alanjmrt94-community-gateway-payway' ), '0.1.0' );
 	}
 
 	/**
@@ -255,7 +255,7 @@ final class PaywayWC {
 
 		// Force reload so admin/user language switches apply in the same request.
 		if ( function_exists( 'unload_textdomain' ) ) {
-			unload_textdomain( 'community-gateway-payway', true );
+			unload_textdomain( 'alanjmrt94-community-gateway-payway', true );
 		}
 
 		$locale = $this->resolve_plugin_locale();
@@ -263,9 +263,9 @@ final class PaywayWC {
 			return;
 		}
 
-		$mofile = WC_PAYWAY_ABSPATH . 'i18n/languages/community-gateway-payway-es_AR.mo';
+		$mofile = WC_PAYWAY_ABSPATH . 'i18n/languages/alanjmrt94-community-gateway-payway-es_AR.mo';
 		if ( is_readable( $mofile ) ) {
-			load_textdomain( 'community-gateway-payway', $mofile );
+			load_textdomain( 'alanjmrt94-community-gateway-payway', $mofile );
 		}
 	}
 
@@ -291,7 +291,7 @@ final class PaywayWC {
 	 * @return string
 	 */
 	public function filter_plugin_locale( $locale, $domain ) {
-		if ( 'community-gateway-payway' !== $domain ) {
+		if ( 'alanjmrt94-community-gateway-payway' !== $domain ) {
 			return $locale;
 		}
 
@@ -334,7 +334,7 @@ final class PaywayWC {
 		foreach ( $screens as $screen ) {
 			add_meta_box(
 				'payway_payment_details',
-				__( 'Payway Payment Information', 'community-gateway-payway' ),
+				__( 'Payway Payment Information', 'alanjmrt94-community-gateway-payway' ),
 				array( $this, 'render_order_payment_metabox' ),
 				$screen,
 				'side',
@@ -389,63 +389,63 @@ final class PaywayWC {
 		$payment_data = WC_Payway_Meta::get_order_payment_data( $order_id, true );
 		$promo = WC_Payway_Meta::get_order_promotion( $order_id, true );
 		?>
-			<h3><?php esc_html_e( 'Payway Payment Information', 'community-gateway-payway' ); ?></h3>
+			<h3><?php esc_html_e( 'Payway Payment Information', 'alanjmrt94-community-gateway-payway' ); ?></h3>
 			<?php if ( $payway_transaction_id ) : ?>
 			<div>
-				<strong><?php esc_html_e( 'Trans. ID', 'community-gateway-payway' ); ?>:</strong>
+				<strong><?php esc_html_e( 'Trans. ID', 'alanjmrt94-community-gateway-payway' ); ?>:</strong>
 				<span><?php echo esc_html( (string) $payway_transaction_id ); ?></span>
 			</div>
 			<?php endif; ?>
 			<?php if ( $payway_site_transaction_id ) : ?>
 			<div>
-				<strong><?php esc_html_e( 'Site Trans. ID', 'community-gateway-payway' ); ?>:</strong>
+				<strong><?php esc_html_e( 'Site Trans. ID', 'alanjmrt94-community-gateway-payway' ); ?>:</strong>
 				<span><?php echo esc_html( (string) $payway_site_transaction_id ); ?></span>
 			</div>
 			<?php endif; ?>
 			<?php if ( ! empty( $payment_data ) && isset( $payment_data['status_details'] ) ) : ?>
 			<?php $status = $payment_data['status_details']; ?>
 			<div>
-				<strong><?php esc_html_e( 'Ticket', 'community-gateway-payway' ); ?>:</strong>
+				<strong><?php esc_html_e( 'Ticket', 'alanjmrt94-community-gateway-payway' ); ?>:</strong>
 				<span><?php echo esc_html( (string) ( $status['ticket'] ?? '' ) ); ?></span>
 			</div>
 			<div>
-				<strong><?php esc_html_e( 'CC Auth Code', 'community-gateway-payway' ); ?>:</strong>
+				<strong><?php esc_html_e( 'CC Auth Code', 'alanjmrt94-community-gateway-payway' ); ?>:</strong>
 				<span><?php echo esc_html( (string) ( $status['card_authorization_code'] ?? '' ) ); ?></span>
 			</div>
 			<div>
-				<strong><?php esc_html_e( 'CC Address Code', 'community-gateway-payway' ); ?>:</strong>
+				<strong><?php esc_html_e( 'CC Address Code', 'alanjmrt94-community-gateway-payway' ); ?>:</strong>
 				<span><?php echo esc_html( (string) ( $status['address_validation_code'] ?? '' ) ); ?></span>
 			</div>
 			<?php endif; ?>
 			<?php if ( ! empty( $payment_data ) && isset( $payment_data['cybersource'] ) ) : ?>
 			<?php $cybersource = $payment_data['cybersource']; ?>
 			<div>
-				<strong><?php esc_html_e( 'CS Decision', 'community-gateway-payway' ); ?>:</strong>
+				<strong><?php esc_html_e( 'CS Decision', 'alanjmrt94-community-gateway-payway' ); ?>:</strong>
 				<span><?php echo esc_html( (string) ( $cybersource['decision'] ?? '' ) ); ?></span>
 			</div>
 			<?php endif; ?>
 			<?php if ( ! empty( $promo ) && is_array( $promo ) ) : ?>
 			<div>
-				<h4><?php esc_html_e( 'Fee Plans configuration', 'community-gateway-payway' ); ?></h4>
+				<h4><?php esc_html_e( 'Fee Plans configuration', 'alanjmrt94-community-gateway-payway' ); ?></h4>
 			</div>
 			<div>
-				<strong><?php esc_html_e( 'Period', 'community-gateway-payway' ); ?>:</strong>
+				<strong><?php esc_html_e( 'Period', 'alanjmrt94-community-gateway-payway' ); ?>:</strong>
 				<span><?php echo esc_html( (string) ( $promo['fee_period'] ?? '' ) ); ?></span>
 			</div>
 			<div>
-				<strong><?php esc_html_e( 'Coeficient', 'community-gateway-payway' ); ?>:</strong>
+				<strong><?php esc_html_e( 'Coeficient', 'alanjmrt94-community-gateway-payway' ); ?>:</strong>
 				<span><?php echo esc_html( (string) ( $promo['coefficient'] ?? '' ) ); ?></span>
 			</div>
 			<div>
-				<strong><?php esc_html_e( 'TEA', 'community-gateway-payway' ); ?>:</strong>
+				<strong><?php esc_html_e( 'TEA', 'alanjmrt94-community-gateway-payway' ); ?>:</strong>
 				<span><?php echo esc_html( (string) ( $promo['tea'] ?? '' ) ); ?></span>
 			</div>
 			<div>
-				<strong><?php esc_html_e( 'CFT', 'community-gateway-payway' ); ?>:</strong>
+				<strong><?php esc_html_e( 'CFT', 'alanjmrt94-community-gateway-payway' ); ?>:</strong>
 				<span><?php echo esc_html( (string) ( $promo['cft'] ?? '' ) ); ?></span>
 			</div>
 			<div>
-				<strong><?php esc_html_e( 'Fee to send', 'community-gateway-payway' ); ?>:</strong>
+				<strong><?php esc_html_e( 'Fee to send', 'alanjmrt94-community-gateway-payway' ); ?>:</strong>
 				<span><?php echo esc_html( (string) ( $promo['fee_to_send'] ?? '' ) ); ?></span>
 			</div>
 			<?php endif; ?>

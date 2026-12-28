@@ -1,6 +1,6 @@
 <?php
 /**
- * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
+ * Plugin alanjmrt94 Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -155,8 +155,8 @@ class WC_Payway_Admin_Menu {
 			: 'manage_woocommerce';
 
 		add_menu_page(
-			__( 'Payway', 'community-gateway-payway' ),
-			__( 'Payway', 'community-gateway-payway' ),
+			__( 'Payway', 'alanjmrt94-community-gateway-payway' ),
+			__( 'Payway', 'alanjmrt94-community-gateway-payway' ),
 			$cap,
 			'payway_admin_dashboard',
 			array( $this, 'render_setup_page' ),
@@ -166,8 +166,8 @@ class WC_Payway_Admin_Menu {
 
 		add_submenu_page(
 			'payway_admin_dashboard',
-			__( 'Setup', 'community-gateway-payway' ),
-			__( 'Setup', 'community-gateway-payway' ),
+			__( 'Setup', 'alanjmrt94-community-gateway-payway' ),
+			__( 'Setup', 'alanjmrt94-community-gateway-payway' ),
 			$cap,
 			'payway_admin_setup',
 			array( $this, 'render_setup_page' )
@@ -175,8 +175,8 @@ class WC_Payway_Admin_Menu {
 
 		add_submenu_page(
 			'payway_admin_dashboard',
-			__( 'Manage Banks', 'community-gateway-payway' ),
-			__( 'Manage Banks', 'community-gateway-payway' ),
+			__( 'Manage Banks', 'alanjmrt94-community-gateway-payway' ),
+			__( 'Manage Banks', 'alanjmrt94-community-gateway-payway' ),
 			$cap,
 			'payway_admin_banks',
 			array( $this, 'render_banks_page' )
@@ -184,8 +184,8 @@ class WC_Payway_Admin_Menu {
 
 		add_submenu_page(
 			'payway_admin_dashboard',
-			__( 'Manage Cards', 'community-gateway-payway' ),
-			__( 'Manage Cards', 'community-gateway-payway' ),
+			__( 'Manage Cards', 'alanjmrt94-community-gateway-payway' ),
+			__( 'Manage Cards', 'alanjmrt94-community-gateway-payway' ),
 			$cap,
 			'payway_admin_cards',
 			array( $this, 'render_cards_page' )
@@ -193,8 +193,8 @@ class WC_Payway_Admin_Menu {
 
 		add_submenu_page(
 			'payway_admin_dashboard',
-			__( 'Manage Promotions', 'community-gateway-payway' ),
-			__( 'Manage Promotions', 'community-gateway-payway' ),
+			__( 'Manage Promotions', 'alanjmrt94-community-gateway-payway' ),
+			__( 'Manage Promotions', 'alanjmrt94-community-gateway-payway' ),
 			$cap,
 			'payway_admin_promotions',
 			array( $this, 'render_promotions_page' )
@@ -202,8 +202,8 @@ class WC_Payway_Admin_Menu {
 
 		add_submenu_page(
 			'payway_admin_dashboard',
-			__( 'Recent Payments', 'community-gateway-payway' ),
-			__( 'Recent Payments', 'community-gateway-payway' ),
+			__( 'Recent Payments', 'alanjmrt94-community-gateway-payway' ),
+			__( 'Recent Payments', 'alanjmrt94-community-gateway-payway' ),
 			$cap,
 			'payway_admin_payments',
 			array( $this, 'render_payments_page' )
@@ -211,8 +211,8 @@ class WC_Payway_Admin_Menu {
 
 		add_submenu_page(
 			'payway_admin_dashboard',
-			__( 'Status', 'community-gateway-payway' ),
-			__( 'Status', 'community-gateway-payway' ),
+			__( 'Status', 'alanjmrt94-community-gateway-payway' ),
+			__( 'Status', 'alanjmrt94-community-gateway-payway' ),
 			$cap,
 			'payway_admin_status',
 			array( $this, 'render_status_page' )

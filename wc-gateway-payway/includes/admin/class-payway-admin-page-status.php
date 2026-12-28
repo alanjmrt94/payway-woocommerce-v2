@@ -1,6 +1,6 @@
 <?php
 /**
- * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
+ * Plugin alanjmrt94 Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -36,7 +36,7 @@ class WC_Payway_Admin_Navigation_Page_Status {
 
 	public function render() {
 		if ( ! current_user_can( WC_Payway_Admin_Sanitize::required_capability() ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'community-gateway-payway' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'alanjmrt94-community-gateway-payway' ) );
 		}
 
 		$version = Constants::get_constant( 'WC_VERSION' );

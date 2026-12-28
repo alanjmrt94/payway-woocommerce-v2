@@ -2,7 +2,7 @@
 /**
  * Shared checklist table for Instalación / Status.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @var array $rows
  */
 
@@ -11,11 +11,11 @@ defined( 'ABSPATH' ) || exit;
 <table class="widefat striped payway-admin-status" style="max-width:1100px;margin-bottom:1.5em">
 	<thead>
 		<tr>
-			<th><?php esc_html_e( 'Status', 'community-gateway-payway' ); ?></th>
-			<th><?php esc_html_e( 'Requirement', 'community-gateway-payway' ); ?></th>
-			<th><?php esc_html_e( 'Detail', 'community-gateway-payway' ); ?></th>
-			<th><?php esc_html_e( 'Suggestion', 'community-gateway-payway' ); ?></th>
-			<th><?php esc_html_e( 'Action', 'community-gateway-payway' ); ?></th>
+			<th><?php esc_html_e( 'Status', 'alanjmrt94-community-gateway-payway' ); ?></th>
+			<th><?php esc_html_e( 'Requirement', 'alanjmrt94-community-gateway-payway' ); ?></th>
+			<th><?php esc_html_e( 'Detail', 'alanjmrt94-community-gateway-payway' ); ?></th>
+			<th><?php esc_html_e( 'Suggestion', 'alanjmrt94-community-gateway-payway' ); ?></th>
+			<th><?php esc_html_e( 'Action', 'alanjmrt94-community-gateway-payway' ); ?></th>
 		</tr>
 	</thead>
 	<tbody>
@@ -25,15 +25,15 @@ defined( 'ABSPATH' ) || exit;
 			$is_blocking = ! empty( $check['blocking'] );
 			if ( $is_ok ) {
 				$mark_class = 'yes payway-ok';
-				$mark_label = __( 'OK', 'community-gateway-payway' );
+				$mark_label = __( 'OK', 'alanjmrt94-community-gateway-payway' );
 				$mark_icon  = 'yes';
 			} elseif ( $is_blocking ) {
 				$mark_class = 'error payway-error';
-				$mark_label = __( 'Error', 'community-gateway-payway' );
+				$mark_label = __( 'Error', 'alanjmrt94-community-gateway-payway' );
 				$mark_icon  = 'warning';
 			} else {
 				$mark_class = 'warning payway-warning';
-				$mark_label = __( 'Warning', 'community-gateway-payway' );
+				$mark_label = __( 'Warning', 'alanjmrt94-community-gateway-payway' );
 				$mark_icon  = 'warning';
 			}
 			?>
@@ -51,7 +51,7 @@ defined( 'ABSPATH' ) || exit;
 						<br><em><?php
 						printf(
 							/* translators: %s: shopper-facing WooCommerce message */
-							esc_html__( 'Shopper symptom: %s', 'community-gateway-payway' ),
+							esc_html__( 'Shopper symptom: %s', 'alanjmrt94-community-gateway-payway' ),
 							esc_html( $check['symptom'] )
 						);
 						?></em>

@@ -1,6 +1,6 @@
 <?php
 /**
- * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
+ * Plugin alanjmrt94 Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 
@@ -53,14 +53,14 @@ class WC_Payway_Setup_Status {
 				&& wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_SANDBOX_PUBLIC_KEY )
 				&& wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_SANDBOX_PRIVATE_KEY )
 			);
-			$creds_label = __( 'Sandbox credentials', 'community-gateway-payway' );
+			$creds_label = __( 'Sandbox credentials', 'alanjmrt94-community-gateway-payway' );
 		} else {
 			$has_creds = (bool) (
 				wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_PRODUCTION_SITE_ID )
 				&& wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_PRODUCTION_PUBLIC_KEY )
 				&& wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_PRODUCTION_PRIVATE_KEY )
 			);
-			$creds_label = __( 'Production credentials', 'community-gateway-payway' );
+			$creds_label = __( 'Production credentials', 'alanjmrt94-community-gateway-payway' );
 		}
 
 		$title       = (string) wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_GATEWAY_TITLE );
@@ -95,338 +95,338 @@ class WC_Payway_Setup_Status {
 		$debit_without_one   = self::debit_cards_missing_one_installment();
 		$debit_one_ok        = empty( $debit_without_one );
 
-		$default_title = __( 'Checkout Payway', 'community-gateway-payway' );
-		$default_desc  = __( 'Pay with Payway using your card right from the store.', 'community-gateway-payway' );
+		$default_title = __( 'Checkout Payway', 'alanjmrt94-community-gateway-payway' );
+		$default_desc  = __( 'Pay with Payway using your card right from the store.', 'alanjmrt94-community-gateway-payway' );
 
 		return array(
 			array(
 				'id'           => 'woocommerce',
 				'ok'           => $wc_active,
-				'label'        => __( 'WooCommerce active', 'community-gateway-payway' ),
+				'label'        => __( 'WooCommerce active', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $wc_active
-					? __( 'WooCommerce is installed and active.', 'community-gateway-payway' )
-					: __( 'WooCommerce is required. Install and activate it.', 'community-gateway-payway' ),
+					? __( 'WooCommerce is installed and active.', 'alanjmrt94-community-gateway-payway' )
+					: __( 'WooCommerce is required. Install and activate it.', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $plugins_url,
-				'action_label' => __( 'View plugins', 'community-gateway-payway' ),
+				'action_label' => __( 'View plugins', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
 			),
 			array(
 				'id'           => 'gateway_enabled',
 				'ok'           => $enabled,
-				'label'        => __( 'Payment method enabled', 'community-gateway-payway' ),
+				'label'        => __( 'Payment method enabled', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $enabled
-					? __( 'Payway is enabled under WooCommerce → Payments.', 'community-gateway-payway' )
-					: __( 'Status → Enabled is missing. The manual requires it for the method to appear.', 'community-gateway-payway' ),
+					? __( 'Payway is enabled under WooCommerce → Payments.', 'alanjmrt94-community-gateway-payway' )
+					: __( 'Status → Enabled is missing. The manual requires it for the method to appear.', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Configure in WooCommerce', 'community-gateway-payway' ),
+				'action_label' => __( 'Configure in WooCommerce', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: Enabled = yes (use “Apply recommended settings”).', 'community-gateway-payway' ),
+				'proposed'     => __( 'Suggested: Enabled = yes (use “Apply recommended settings”).', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'credentials',
 				'ok'           => $has_creds,
 				'label'        => $creds_label,
 				'message'      => $has_creds
-					? __( 'Site Id, Public Key and Private Key for the active environment are set.', 'community-gateway-payway' )
-					: __( 'Site Id / Public / Private for the active environment are missing. This plugin does not invent keys.', 'community-gateway-payway' ),
+					? __( 'Site Id, Public Key and Private Key for the active environment are set.', 'alanjmrt94-community-gateway-payway' )
+					: __( 'Site Id / Public / Private for the active environment are missing. This plugin does not invent keys.', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Enter keys', 'community-gateway-payway' ),
+				'action_label' => __( 'Enter keys', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Request them from your account manager / portal. For CI tests you can use ci/.env.apikeys.', 'community-gateway-payway' ),
+				'proposed'     => __( 'Request them from your account manager / portal. For CI tests you can use ci/.env.apikeys.', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'currency',
 				'ok'           => $currency_supported,
-				'label'        => __( 'Store currency', 'community-gateway-payway' ),
+				'label'        => __( 'Store currency', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $currency_supported
 					? sprintf(
 						/* translators: %s: currency code */
-						__( 'Current currency: %s.', 'community-gateway-payway' ),
+						__( 'Current currency: %s.', 'alanjmrt94-community-gateway-payway' ),
 						$currency
 					)
 					: sprintf(
 						/* translators: %s: currency code */
-						__( 'Currency %s is not supported. Use ARS or USD.', 'community-gateway-payway' ),
+						__( 'Currency %s is not supported. Use ARS or USD.', 'alanjmrt94-community-gateway-payway' ),
 						$currency ? $currency : '—'
 					),
 				'action_url'   => $currency_url,
-				'action_label' => __( 'General settings', 'community-gateway-payway' ),
+				'action_label' => __( 'General settings', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: ARS (or USD if you sell in dollars).', 'community-gateway-payway' ),
+				'proposed'     => __( 'Suggested: ARS (or USD if you sell in dollars).', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'decimals',
 				'ok'           => $decimals_ok,
-				'label'        => __( 'Currency decimals = 2', 'community-gateway-payway' ),
+				'label'        => __( 'Currency decimals = 2', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $decimals_ok
-					? __( 'Number of decimals = 2 (required by the manual).', 'community-gateway-payway' )
+					? __( 'Number of decimals = 2 (required by the manual).', 'alanjmrt94-community-gateway-payway' )
 					: sprintf(
 						/* translators: %d: decimals */
-						__( 'Current decimals: %d. The manual requires exactly 2.', 'community-gateway-payway' ),
+						__( 'Current decimals: %d. The manual requires exactly 2.', 'alanjmrt94-community-gateway-payway' ),
 						$decimals
 					),
 				'action_url'   => $currency_url,
-				'action_label' => __( 'Currency options', 'community-gateway-payway' ),
+				'action_label' => __( 'Currency options', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: woocommerce_price_num_decimals = 2.', 'community-gateway-payway' ),
+				'proposed'     => __( 'Suggested: woocommerce_price_num_decimals = 2.', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'banks',
 				'ok'           => $banks_count > 0,
-				'label'        => __( 'Banks', 'community-gateway-payway' ),
+				'label'        => __( 'Banks', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $banks_count > 0
 					? sprintf(
 						/* translators: %d: count */
-						__( 'There are %d configured bank(s).', 'community-gateway-payway' ),
+						__( 'There are %d configured bank(s).', 'alanjmrt94-community-gateway-payway' ),
 						$banks_count
 					)
-					: __( 'At least one bank is required (e.g. “Todos”).', 'community-gateway-payway' ),
+					: __( 'At least one bank is required (e.g. “Todos”).', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $banks_count > 0 ? $banks_url : $setup_url,
 				'action_label' => $banks_count > 0
-					? __( 'View banks', 'community-gateway-payway' )
-					: __( 'Go to Setup', 'community-gateway-payway' ),
+					? __( 'View banks', 'alanjmrt94-community-gateway-payway' )
+					: __( 'Go to Setup', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: bank “Todos”.', 'community-gateway-payway' ),
+				'proposed'     => __( 'Suggested: bank “Todos”.', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'cards',
 				'ok'           => $cards_count > 0,
-				'label'        => __( 'Cards', 'community-gateway-payway' ),
+				'label'        => __( 'Cards', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $cards_count > 0
 					? sprintf(
 						/* translators: %d: count */
-						__( 'There are %d configured card(s).', 'community-gateway-payway' ),
+						__( 'There are %d configured card(s).', 'alanjmrt94-community-gateway-payway' ),
 						$cards_count
 					)
-					: __( 'At least one card with a valid id_sps is required.', 'community-gateway-payway' ),
+					: __( 'At least one card with a valid id_sps is required.', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $cards_count > 0 ? $cards_url : $setup_url,
 				'action_label' => $cards_count > 0
-					? __( 'View cards', 'community-gateway-payway' )
-					: __( 'Go to Setup', 'community-gateway-payway' ),
+					? __( 'View cards', 'alanjmrt94-community-gateway-payway' )
+					: __( 'Go to Setup', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: Decidir catalog (Visa 1, etc.) from Setup.', 'community-gateway-payway' ),
+				'proposed'     => __( 'Suggested: Decidir catalog (Visa 1, etc.) from Setup.', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'promo_plans',
 				'ok'           => $promo_with_plans,
-				'label'        => __( 'Promotion with installment plans', 'community-gateway-payway' ),
+				'label'        => __( 'Promotion with installment plans', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $promo_with_plans
-					? __( 'There is at least one promotion with fee_plans loaded.', 'community-gateway-payway' )
-					: __( 'Promotions must include plans (period / coefficient / value to send). Debit = 1 installment.', 'community-gateway-payway' ),
+					? __( 'There is at least one promotion with fee_plans loaded.', 'alanjmrt94-community-gateway-payway' )
+					: __( 'Promotions must include plans (period / coefficient / value to send). Debit = 1 installment.', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $promo_with_plans ? $promos_url : $setup_url,
 				'action_label' => $promo_with_plans
-					? __( 'View promotions', 'community-gateway-payway' )
-					: __( 'Create defaults', 'community-gateway-payway' ),
+					? __( 'View promotions', 'alanjmrt94-community-gateway-payway' )
+					: __( 'Create defaults', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: credit 1/3/6/9/12/18; debit/prepaid 1 installment; no expiry. Optional MiPyME: 3→13 / 6→16 when enabled in Mi Payway and eligible MCC.', 'community-gateway-payway' ),
+				'proposed'     => __( 'Suggested: credit 1/3/6/9/12/18; debit/prepaid 1 installment; no expiry. Optional MiPyME: 3→13 / 6→16 when enabled in Mi Payway and eligible MCC.', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'debit_one_installment',
 				'ok'           => $debit_one_ok,
-				'label'        => __( 'Debit / prepaid has 1 installment', 'community-gateway-payway' ),
+				'label'        => __( 'Debit / prepaid has 1 installment', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $debit_one_ok
-					? __( 'Debit and prepaid cards that have promotions include a 1-installment plan.', 'community-gateway-payway' )
+					? __( 'Debit and prepaid cards that have promotions include a 1-installment plan.', 'alanjmrt94-community-gateway-payway' )
 					: sprintf(
 						/* translators: %s: card labels */
-						__( 'These debit/prepaid cards lack a 1-installment plan: %s', 'community-gateway-payway' ),
+						__( 'These debit/prepaid cards lack a 1-installment plan: %s', 'alanjmrt94-community-gateway-payway' ),
 						implode( ', ', $debit_without_one )
 					),
 				'action_url'   => $setup_url,
-				'action_label' => __( 'Go to Setup', 'community-gateway-payway' ),
+				'action_label' => __( 'Go to Setup', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
 			),
 			array(
 				'id'           => 'promotions',
 				'ok'           => $has_applicable,
-				'label'        => __( 'Promotion applicable today', 'community-gateway-payway' ),
+				'label'        => __( 'Promotion applicable today', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $has_applicable
-					? __( 'There is at least one active promotion applicable for checkout.', 'community-gateway-payway' )
-					: __( 'Without an applicable promotion (active, days, no expiry or valid dates) the method does not appear.', 'community-gateway-payway' ),
+					? __( 'There is at least one active promotion applicable for checkout.', 'alanjmrt94-community-gateway-payway' )
+					: __( 'Without an applicable promotion (active, days, no expiry or valid dates) the method does not appear.', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $has_applicable ? $promos_url : $setup_url,
 				'action_label' => $has_applicable
-					? __( 'View promotions', 'community-gateway-payway' )
-					: __( 'Create defaults', 'community-gateway-payway' ),
+					? __( 'View promotions', 'alanjmrt94-community-gateway-payway' )
+					: __( 'Create defaults', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
-				'proposed'     => __( 'Suggested: “No expiry” + every day of the week.', 'community-gateway-payway' ),
+				'proposed'     => __( 'Suggested: “No expiry” + every day of the week.', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'cards_without_promo',
 				'ok'           => $cards_promo_ok,
-				'label'        => __( 'Cards covered by an applicable promotion', 'community-gateway-payway' ),
+				'label'        => __( 'Cards covered by an applicable promotion', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $cards_promo_ok
 					? (
 						$cards_count > 0
-							? __( 'Every configured card has an active promotion with installment plans applicable today.', 'community-gateway-payway' )
-							: __( 'No cards configured yet.', 'community-gateway-payway' )
+							? __( 'Every configured card has an active promotion with installment plans applicable today.', 'alanjmrt94-community-gateway-payway' )
+							: __( 'No cards configured yet.', 'alanjmrt94-community-gateway-payway' )
 					)
 					: sprintf(
 						/* translators: %s: comma-separated card names */
-						__( 'These cards will not appear at checkout because they have no applicable promotion (or no fee plans): %s', 'community-gateway-payway' ),
+						__( 'These cards will not appear at checkout because they have no applicable promotion (or no fee plans): %s', 'alanjmrt94-community-gateway-payway' ),
 						implode( ', ', $cards_without_promo )
 					),
 				'action_url'   => $setup_url,
-				'action_label' => __( 'Create promotions', 'community-gateway-payway' ),
+				'action_label' => __( 'Create promotions', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
-				'proposed'     => __( 'Use Setup → Create promotions for selected cards, or add a promotion under Payway → Promotions.', 'community-gateway-payway' ),
+				'proposed'     => __( 'Use Setup → Create promotions for selected cards, or add a promotion under Payway → Promotions.', 'alanjmrt94-community-gateway-payway' ),
 				'symptom'      => $cards_promo_ok
 					? ''
-					: __( 'Some cards never show in the bank/card dropdown even though they exist under Payway → Cards.', 'community-gateway-payway' ),
+					: __( 'Some cards never show in the bank/card dropdown even though they exist under Payway → Cards.', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'checkout_surface',
 				'ok'           => $checkout_ok,
-				'label'        => __( 'Checkout surface (classic or Blocks)', 'community-gateway-payway' ),
+				'label'        => __( 'Checkout surface (classic or Blocks)', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => self::checkout_surface_message( $blocks_checkout, $blocks_supported ),
 				'action_url'   => $pages_url,
-				'action_label' => __( 'WooCommerce pages', 'community-gateway-payway' ),
+				'action_label' => __( 'WooCommerce pages', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
 				'proposed'     => $checkout_ok
-					? __( 'Classic shortcode and Blocks checkout are both supported when the Blocks payment API is present.', 'community-gateway-payway' )
-					: __( 'This WooCommerce version has no Blocks payment API. Use the shortcode [woocommerce_checkout], or upgrade WooCommerce.', 'community-gateway-payway' ),
+					? __( 'Classic shortcode and Blocks checkout are both supported when the Blocks payment API is present.', 'alanjmrt94-community-gateway-payway' )
+					: __( 'This WooCommerce version has no Blocks payment API. Use the shortcode [woocommerce_checkout], or upgrade WooCommerce.', 'alanjmrt94-community-gateway-payway' ),
 				'symptom'      => $checkout_ok
 					? ''
-					: __( 'There are no payment methods available. This may be an error on our side…', 'community-gateway-payway' ),
+					: __( 'There are no payment methods available. This may be an error on our side…', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'schema',
 				'ok'           => $schema_ok,
-				'label'        => __( 'Core schema (tables + no_expiry)', 'community-gateway-payway' ),
+				'label'        => __( 'Core schema (tables + no_expiry)', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $schema_ok
-					? __( 'Banks/cards/promos tables and no_expiry column are OK (self-heal enabled).', 'community-gateway-payway' )
-					: __( 'Incomplete schema. Auto-heal runs on each request; reload Setup.', 'community-gateway-payway' ),
+					? __( 'Banks/cards/promos tables and no_expiry column are OK (self-heal enabled).', 'alanjmrt94-community-gateway-payway' )
+					: __( 'Incomplete schema. Auto-heal runs on each request; reload Setup.', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $setup_url,
-				'action_label' => __( 'Retry', 'community-gateway-payway' ),
+				'action_label' => __( 'Retry', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => true,
 				'group'        => 'blocking',
 			),
 			array(
 				'id'           => 'title',
 				'ok'           => '' !== trim( $title ),
-				'label'        => __( 'Checkout title', 'community-gateway-payway' ),
+				'label'        => __( 'Checkout title', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => '' !== trim( $title )
 					? sprintf(
 						/* translators: %s: title */
-						__( 'Title: %s', 'community-gateway-payway' ),
+						__( 'Title: %s', 'alanjmrt94-community-gateway-payway' ),
 						$title
 					)
-					: __( 'Checkout title is missing.', 'community-gateway-payway' ),
+					: __( 'Checkout title is missing.', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Edit title', 'community-gateway-payway' ),
+				'action_label' => __( 'Edit title', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
 				'proposed'     => sprintf(
 					/* translators: %s: default title */
-					__( 'Suggested: “%s”.', 'community-gateway-payway' ),
+					__( 'Suggested: “%s”.', 'alanjmrt94-community-gateway-payway' ),
 					$default_title
 				),
 			),
 			array(
 				'id'           => 'description',
 				'ok'           => '' !== trim( $description ),
-				'label'        => __( 'Checkout description', 'community-gateway-payway' ),
+				'label'        => __( 'Checkout description', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => '' !== trim( $description )
-					? __( 'Description is set.', 'community-gateway-payway' )
-					: __( 'No description (recommended).', 'community-gateway-payway' ),
+					? __( 'Description is set.', 'alanjmrt94-community-gateway-payway' )
+					: __( 'No description (recommended).', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Edit description', 'community-gateway-payway' ),
+				'action_label' => __( 'Edit description', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
 				'proposed'     => sprintf(
 					/* translators: %s: default description */
-					__( 'Suggested: “%s”.', 'community-gateway-payway' ),
+					__( 'Suggested: “%s”.', 'alanjmrt94-community-gateway-payway' ),
 					$default_desc
 				),
 			),
 			array(
 				'id'           => 'sandbox_mode',
 				'ok'           => true,
-				'label'        => __( 'Sandbox mode', 'community-gateway-payway' ),
+				'label'        => __( 'Sandbox mode', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $sandbox
-					? __( 'Sandbox is on (test environment).', 'community-gateway-payway' )
-					: __( 'Sandbox is off: production keys are used.', 'community-gateway-payway' ),
+					? __( 'Sandbox is on (test environment).', 'alanjmrt94-community-gateway-payway' )
+					: __( 'Sandbox is off: production keys are used.', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Change environment', 'community-gateway-payway' ),
+				'action_label' => __( 'Change environment', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
-				'proposed'     => __( 'Suggested for testing: Sandbox = yes. For live production: disable Sandbox and load production keys.', 'community-gateway-payway' ),
+				'proposed'     => __( 'Suggested for testing: Sandbox = yes. For live production: disable Sandbox and load production keys.', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'cybersource',
 				'ok'           => $cs_enabled,
-				'label'        => __( 'Cybersource', 'community-gateway-payway' ),
+				'label'        => __( 'Cybersource', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $cs_enabled
-					? __( 'Cybersource enabled (manual / merchant onboarding default).', 'community-gateway-payway' )
-					: __( 'Cybersource disabled. The manual enables it by default; turn it off only if the merchant does not use it.', 'community-gateway-payway' ),
+					? __( 'Cybersource enabled (manual / merchant onboarding default).', 'alanjmrt94-community-gateway-payway' )
+					: __( 'Cybersource disabled. The manual enables it by default; turn it off only if the merchant does not use it.', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Configure CS', 'community-gateway-payway' ),
+				'action_label' => __( 'Configure CS', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
-				'proposed'     => __( 'Suggested: Cybersource = yes.', 'community-gateway-payway' ),
+				'proposed'     => __( 'Suggested: Cybersource = yes.', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'id'           => 'cs_billing_address',
 				'ok'           => ! $cs_enabled || $billing_ui_ok,
-				'label'        => __( 'Cybersource: billing address on checkout', 'community-gateway-payway' ),
+				'label'        => __( 'Cybersource: billing address on checkout', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => ! $cs_enabled
-					? __( 'Skipped (Cybersource is off).', 'community-gateway-payway' )
+					? __( 'Skipped (Cybersource is off).', 'alanjmrt94-community-gateway-payway' )
 					: (
 						$billing_ui_ok
-							? __( 'Billing address step/fields are present on checkout.', 'community-gateway-payway' )
-							: __( 'Cybersource requires a visible billing address step on checkout.', 'community-gateway-payway' )
+							? __( 'Billing address step/fields are present on checkout.', 'alanjmrt94-community-gateway-payway' )
+							: __( 'Cybersource requires a visible billing address step on checkout.', 'alanjmrt94-community-gateway-payway' )
 					),
 				'action_url'   => $pages_url,
-				'action_label' => __( 'WooCommerce pages', 'community-gateway-payway' ),
+				'action_label' => __( 'WooCommerce pages', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => $cs_enabled,
 				'group'        => $cs_enabled ? 'blocking' : 'recommended',
-				'proposed'     => __( 'Blocks: keep the Billing address block. Classic: do not remove billing checkout fields.', 'community-gateway-payway' ),
+				'proposed'     => __( 'Blocks: keep the Billing address block. Classic: do not remove billing checkout fields.', 'alanjmrt94-community-gateway-payway' ),
 				'symptom'      => $cs_enabled && ! $billing_ui_ok
-					? __( 'Payment may fail fraud-prevention address validation.', 'community-gateway-payway' )
+					? __( 'Payment may fail fraud-prevention address validation.', 'alanjmrt94-community-gateway-payway' )
 					: '',
 			),
 			array(
 				'id'           => 'cs_shipping_address',
 				'ok'           => ! $cs_enabled || $shipping_ui_ok,
-				'label'        => __( 'Cybersource: shipping address on checkout', 'community-gateway-payway' ),
+				'label'        => __( 'Cybersource: shipping address on checkout', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => ! $cs_enabled
-					? __( 'Skipped (Cybersource is off).', 'community-gateway-payway' )
+					? __( 'Skipped (Cybersource is off).', 'alanjmrt94-community-gateway-payway' )
 					: (
 						$shipping_ui_ok
-							? __( 'Shipping address step/fields are present on checkout.', 'community-gateway-payway' )
-							: __( 'Cybersource requires a visible shipping address step on checkout.', 'community-gateway-payway' )
+							? __( 'Shipping address step/fields are present on checkout.', 'alanjmrt94-community-gateway-payway' )
+							: __( 'Cybersource requires a visible shipping address step on checkout.', 'alanjmrt94-community-gateway-payway' )
 					),
 				'action_url'   => $pages_url,
-				'action_label' => __( 'WooCommerce pages', 'community-gateway-payway' ),
+				'action_label' => __( 'WooCommerce pages', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => $cs_enabled,
 				'group'        => $cs_enabled ? 'blocking' : 'recommended',
-				'proposed'     => __( 'Blocks: keep the Shipping address block. Classic: avoid “Force shipping to customer billing address” / hiding shipping fields when Cybersource is on.', 'community-gateway-payway' ),
+				'proposed'     => __( 'Blocks: keep the Shipping address block. Classic: avoid “Force shipping to customer billing address” / hiding shipping fields when Cybersource is on.', 'alanjmrt94-community-gateway-payway' ),
 				'symptom'      => $cs_enabled && ! $shipping_ui_ok
-					? __( 'Payment may fail fraud-prevention address validation.', 'community-gateway-payway' )
+					? __( 'Payment may fail fraud-prevention address validation.', 'alanjmrt94-community-gateway-payway' )
 					: '',
 			),
 			array(
 				'id'           => 'debug',
 				'ok'           => true,
-				'label'        => __( 'Debug Mode', 'community-gateway-payway' ),
+				'label'        => __( 'Debug Mode', 'alanjmrt94-community-gateway-payway' ),
 				'message'      => $debug_on
-					? __( 'Debug is on (logs under WooCommerce → Status → Logs). Turn it off in production: payment tokens can be written to the log.', 'community-gateway-payway' )
-					: __( 'Debug is off (recommended in production). Enable it only for short troubleshooting.', 'community-gateway-payway' ),
+					? __( 'Debug is on (logs under WooCommerce → Status → Logs). Turn it off in production: payment tokens can be written to the log.', 'alanjmrt94-community-gateway-payway' )
+					: __( 'Debug is off (recommended in production). Enable it only for short troubleshooting.', 'alanjmrt94-community-gateway-payway' ),
 				'action_url'   => $payments_url,
-				'action_label' => __( 'Configure debug', 'community-gateway-payway' ),
+				'action_label' => __( 'Configure debug', 'alanjmrt94-community-gateway-payway' ),
 				'blocking'     => false,
 				'group'        => 'recommended',
-				'proposed'     => __( 'Suggested: Debug = no. Enable only while diagnosing.', 'community-gateway-payway' ),
+				'proposed'     => __( 'Suggested: Debug = no. Enable only while diagnosing.', 'alanjmrt94-community-gateway-payway' ),
 			),
 		);
 	}
@@ -459,8 +459,8 @@ class WC_Payway_Setup_Status {
 			WC_Payway_Config_Interface::FIELD_SANDBOX_MODE         => 'yes',
 			WC_Payway_Config_Interface::FIELD_CYBERSOURCE_ENABLED  => 'yes',
 			WC_Payway_Config_Interface::FIELD_DEBUG_ENABLED        => 'no',
-			WC_Payway_Config_Interface::FIELD_GATEWAY_TITLE        => __( 'Checkout Payway', 'community-gateway-payway' ),
-			WC_Payway_Config_Interface::FIELD_GATEWAY_DESCRIPTION  => __( 'Pay with Payway using your card right from the store.', 'community-gateway-payway' ),
+			WC_Payway_Config_Interface::FIELD_GATEWAY_TITLE        => __( 'Checkout Payway', 'alanjmrt94-community-gateway-payway' ),
+			WC_Payway_Config_Interface::FIELD_GATEWAY_DESCRIPTION  => __( 'Pay with Payway using your card right from the store.', 'alanjmrt94-community-gateway-payway' ),
 		);
 
 		$title_key     = WC_Payway_Config_Interface::FIELD_GATEWAY_TITLE;
@@ -620,15 +620,15 @@ class WC_Payway_Setup_Status {
 	 */
 	private static function checkout_surface_message( $blocks_checkout, $blocks_supported ) {
 		if ( $blocks_checkout && $blocks_supported ) {
-			return __( 'Checkout uses WooCommerce Blocks and Payway Blocks integration is available.', 'community-gateway-payway' );
+			return __( 'Checkout uses WooCommerce Blocks and Payway Blocks integration is available.', 'alanjmrt94-community-gateway-payway' );
 		}
 		if ( $blocks_checkout && ! $blocks_supported ) {
-			return __( 'Checkout uses WooCommerce Blocks, but this WooCommerce build has no payment-method Blocks API. Shoppers may see “There are no payment methods available…”.', 'community-gateway-payway' );
+			return __( 'Checkout uses WooCommerce Blocks, but this WooCommerce build has no payment-method Blocks API. Shoppers may see “There are no payment methods available…”.', 'alanjmrt94-community-gateway-payway' );
 		}
 		if ( ! $blocks_checkout && $blocks_supported ) {
-			return __( 'Classic checkout detected. Blocks integration is also available if you switch the page to the Checkout block.', 'community-gateway-payway' );
+			return __( 'Classic checkout detected. Blocks integration is also available if you switch the page to the Checkout block.', 'alanjmrt94-community-gateway-payway' );
 		}
-		return __( 'Classic checkout detected (shortcode or equivalent).', 'community-gateway-payway' );
+		return __( 'Classic checkout detected (shortcode or equivalent).', 'alanjmrt94-community-gateway-payway' );
 	}
 
 	/**

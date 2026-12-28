@@ -1,6 +1,6 @@
 <?php
 /**
- * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
+ * Plugin alanjmrt94 Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 /**
@@ -52,8 +52,8 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	 */
 	public function __construct() {
 		parent::__construct( [
-			'singular' => __( 'Promotion', 'community-gateway-payway' ),
-			'plural' => __( 'Promotions', 'community-gateway-payway' ),
+			'singular' => __( 'Promotion', 'alanjmrt94-community-gateway-payway' ),
+			'plural' => __( 'Promotions', 'alanjmrt94-community-gateway-payway' ),
 			'ajax' => false,
 			'screen' => 'payway_admin_page_promotions'
 		] );
@@ -117,7 +117,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 				$errors->add(
 					$field['name'],
 					/* translators: %s: field label */
-					sprintf( __( '%s is a required field', 'community-gateway-payway' ), $field['label'] )
+					sprintf( __( '%s is a required field', 'alanjmrt94-community-gateway-payway' ), $field['label'] )
 				);
 			}
 		}
@@ -128,7 +128,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 			}
 			$errors->add(
 				'to_date',
-				__( 'To Date is required when the promotion has an expiry date', 'community-gateway-payway' )
+				__( 'To Date is required when the promotion has an expiry date', 'alanjmrt94-community-gateway-payway' )
 			);
 		}
 
@@ -191,7 +191,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	}
 
 	public function no_items() {
-		return __( 'No Promotions available', 'community-gateway-payway' );
+		return __( 'No Promotions available', 'alanjmrt94-community-gateway-payway' );
 	}
 
 	/**
@@ -263,14 +263,14 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	*/
 	public function get_columns() {
 		return array(
-			'rule_name' => __( 'Name', 'community-gateway-payway' ),
-			'bank_id' => __( 'Bank', 'community-gateway-payway' ),
-			'card_id' => __( 'Card', 'community-gateway-payway' ),
-			'from_date' => __( 'From Date', 'community-gateway-payway' ),
-			'to_date' => __( 'To Date', 'community-gateway-payway' ),
-			'priority' => __( 'Priority', 'community-gateway-payway' ),
-			'is_active' => __( 'Enabled?', 'community-gateway-payway' ),
-			'applicable_days' => __( 'Applicable Days', 'community-gateway-payway' )
+			'rule_name' => __( 'Name', 'alanjmrt94-community-gateway-payway' ),
+			'bank_id' => __( 'Bank', 'alanjmrt94-community-gateway-payway' ),
+			'card_id' => __( 'Card', 'alanjmrt94-community-gateway-payway' ),
+			'from_date' => __( 'From Date', 'alanjmrt94-community-gateway-payway' ),
+			'to_date' => __( 'To Date', 'alanjmrt94-community-gateway-payway' ),
+			'priority' => __( 'Priority', 'alanjmrt94-community-gateway-payway' ),
+			'is_active' => __( 'Enabled?', 'alanjmrt94-community-gateway-payway' ),
+			'applicable_days' => __( 'Applicable Days', 'alanjmrt94-community-gateway-payway' )
 		);
 	}
 
@@ -307,8 +307,8 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	 */
 	public function column_is_active( $item ) {
 		return $item->is_active
-			? __( 'Enabled', 'community-gateway-payway' )
-			: __( 'Disabled', 'community-gateway-payway' );
+			? __( 'Enabled', 'alanjmrt94-community-gateway-payway' )
+			: __( 'Disabled', 'alanjmrt94-community-gateway-payway' );
 	}
 
 	/**
@@ -355,13 +355,13 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 
 		$actions = [
 			'edit' => sprintf(
-				'<a href="?page=%s&action=%s&promotion_id=%s">' . __( 'Edit', 'community-gateway-payway' ) . '</a>',
+				'<a href="?page=%s&action=%s&promotion_id=%s">' . __( 'Edit', 'alanjmrt94-community-gateway-payway' ) . '</a>',
 				esc_attr( $_REQUEST['page'] ),
 				'editpromotion',
 				absint( $item->id )
 			),
 			'delete' => sprintf(
-				'<a href="?page=%s&action=%s&promotion_id=%s&_wpnonce=%s">' . __('Delete', 'community-gateway-payway')  . '</a>',
+				'<a href="?page=%s&action=%s&promotion_id=%s&_wpnonce=%s">' . __('Delete', 'alanjmrt94-community-gateway-payway')  . '</a>',
 				esc_attr( $_REQUEST['page'] ),
 				'deletepromotion',
 				absint( $item->id ),
@@ -474,7 +474,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 			array(
 				'plans'       => $plans,
 				'mipymeMap'   => WC_Payway_Default_Catalog::MIPYME_FEE_TO_SEND,
-				'deleteLabel' => __( 'Delete', 'community-gateway-payway' ),
+				'deleteLabel' => __( 'Delete', 'alanjmrt94-community-gateway-payway' ),
 			)
 		);
 	}

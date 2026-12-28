@@ -1,11 +1,11 @@
 <?php
 /**
- * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
+ * Plugin alanjmrt94 Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 
@@ -126,21 +126,21 @@ final class WC_Payway_Blocks_Payment_Method extends AbstractPaymentMethodType {
 		$options['supports']    = $this->get_supported_features();
 		if ( empty( $options['i18n'] ) || ! is_array( $options['i18n'] ) ) {
 			$options['i18n'] = array(
-				'checkout_title'     => __( 'Checkout Payway', 'community-gateway-payway' ),
-				'please_select'      => __( 'Please select...', 'community-gateway-payway' ),
-				'bank'               => __( 'Bank', 'community-gateway-payway' ),
-				'card'               => __( 'Card', 'community-gateway-payway' ),
-				'installments'       => __( 'Installments', 'community-gateway-payway' ),
-				'credit_card_number' => __( 'Credit Card Number', 'community-gateway-payway' ),
-				'exp_month'          => __( 'Card Expiration Month', 'community-gateway-payway' ),
-				'exp_year'           => __( 'Card Expiration Year', 'community-gateway-payway' ),
-				'cvv'                => __( 'CVV', 'community-gateway-payway' ),
-				'holder_name'        => __( 'Holder Name', 'community-gateway-payway' ),
-				'doc_number'         => __( 'Document Number', 'community-gateway-payway' ),
-				'door_number'        => __( 'Street number (door number)', 'community-gateway-payway' ),
-				'complete_fields'    => __( 'Please complete all Payway payment fields.', 'community-gateway-payway' ),
-				'token_failed'       => __( 'Payment Token could not be generated at this time.', 'community-gateway-payway' ),
-				'core_unavailable'   => __( 'Payway checkout core is not available.', 'community-gateway-payway' ),
+				'checkout_title'     => __( 'Checkout Payway', 'alanjmrt94-community-gateway-payway' ),
+				'please_select'      => __( 'Please select...', 'alanjmrt94-community-gateway-payway' ),
+				'bank'               => __( 'Bank', 'alanjmrt94-community-gateway-payway' ),
+				'card'               => __( 'Card', 'alanjmrt94-community-gateway-payway' ),
+				'installments'       => __( 'Installments', 'alanjmrt94-community-gateway-payway' ),
+				'credit_card_number' => __( 'Credit Card Number', 'alanjmrt94-community-gateway-payway' ),
+				'exp_month'          => __( 'Card Expiration Month', 'alanjmrt94-community-gateway-payway' ),
+				'exp_year'           => __( 'Card Expiration Year', 'alanjmrt94-community-gateway-payway' ),
+				'cvv'                => __( 'CVV', 'alanjmrt94-community-gateway-payway' ),
+				'holder_name'        => __( 'Holder Name', 'alanjmrt94-community-gateway-payway' ),
+				'doc_number'         => __( 'Document Number', 'alanjmrt94-community-gateway-payway' ),
+				'door_number'        => __( 'Street number (door number)', 'alanjmrt94-community-gateway-payway' ),
+				'complete_fields'    => __( 'Please complete all Payway payment fields.', 'alanjmrt94-community-gateway-payway' ),
+				'token_failed'       => __( 'Payment Token could not be generated at this time.', 'alanjmrt94-community-gateway-payway' ),
+				'core_unavailable'   => __( 'Payway checkout core is not available.', 'alanjmrt94-community-gateway-payway' ),
 			);
 		}
 

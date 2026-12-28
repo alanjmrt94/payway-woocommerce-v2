@@ -2,7 +2,7 @@
 /**
  * Admin: Recent payments (Decidir PaymentList).
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 
@@ -18,7 +18,7 @@ class WC_Payway_Admin_Navigation_Page_Payments {
 	 */
 	public function render() {
 		if ( ! current_user_can( WC_Payway_Admin_Sanitize::required_capability() ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'community-gateway-payway' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'alanjmrt94-community-gateway-payway' ) );
 		}
 
 		wp_enqueue_style(

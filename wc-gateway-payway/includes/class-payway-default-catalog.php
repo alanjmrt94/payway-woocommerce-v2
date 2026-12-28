@@ -1,6 +1,6 @@
 <?php
 /**
- * Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
+ * Plugin alanjmrt94 Community Payment Gateway for Payway — gateway de pago para WooCommerce (fork independiente).
  * Copyright (C) 2026 Alan Martinez
  *
  * Based on prior work © IURCO / Prisma SA where applicable.
@@ -18,7 +18,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, see <https://www.gnu.org/licenses/>.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 
@@ -117,7 +117,7 @@ class WC_Payway_Default_Catalog {
 				'id_sps'    => 65,
 				'id_nps'    => 65,
 				'plan_type' => self::PLAN_CREDIT,
-				'note'      => __( 'Usually applies to Decidir 2.0, not Ventas Online.', 'community-gateway-payway' ),
+				'note'      => __( 'Usually applies to Decidir 2.0, not Ventas Online.', 'alanjmrt94-community-gateway-payway' ),
 			),
 			array(
 				'name'      => 'Discover',
@@ -319,7 +319,7 @@ class WC_Payway_Default_Catalog {
 			if ( ! $meta ) {
 				$result['errors'][] = sprintf(
 					/* translators: %d: id_sps */
-					__( 'SPS ID %d is not in the catalog.', 'community-gateway-payway' ),
+					__( 'SPS ID %d is not in the catalog.', 'alanjmrt94-community-gateway-payway' ),
 					$id_sps
 				);
 				continue;
@@ -343,7 +343,7 @@ class WC_Payway_Default_Catalog {
 			} else {
 				$result['errors'][] = sprintf(
 					/* translators: %s: card name */
-					__( 'Could not create card %s.', 'community-gateway-payway' ),
+					__( 'Could not create card %s.', 'alanjmrt94-community-gateway-payway' ),
 					$meta['name']
 				);
 			}
@@ -369,7 +369,7 @@ class WC_Payway_Default_Catalog {
 
 		$bank_id = self::ensure_default_bank();
 		if ( ! $bank_id ) {
-			$result['errors'][] = __( 'Could not create bank Todos.', 'community-gateway-payway' );
+			$result['errors'][] = __( 'Could not create bank Todos.', 'alanjmrt94-community-gateway-payway' );
 			return $result;
 		}
 
@@ -386,7 +386,7 @@ class WC_Payway_Default_Catalog {
 			if ( ! $meta || ! $card ) {
 				$result['errors'][] = sprintf(
 					/* translators: %d: id_sps */
-					__( 'Card with SPS ID %d is missing. Add it before creating the promotion.', 'community-gateway-payway' ),
+					__( 'Card with SPS ID %d is missing. Add it before creating the promotion.', 'alanjmrt94-community-gateway-payway' ),
 					$id_sps
 				);
 				continue;
@@ -418,7 +418,7 @@ class WC_Payway_Default_Catalog {
 			} else {
 				$result['errors'][] = sprintf(
 					/* translators: %s: promotion name */
-					__( 'Could not create promotion %s.', 'community-gateway-payway' ),
+					__( 'Could not create promotion %s.', 'alanjmrt94-community-gateway-payway' ),
 					$rule_name
 				);
 			}

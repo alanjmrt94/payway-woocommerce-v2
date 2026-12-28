@@ -2,7 +2,7 @@
 /**
  * Thin adapter around the Decidir/Payway PHP SDK connector.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 

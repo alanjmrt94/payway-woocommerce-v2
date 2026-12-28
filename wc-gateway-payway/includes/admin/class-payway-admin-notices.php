@@ -2,7 +2,7 @@
 /**
  * Admin notices for Payway configuration gaps.
  *
- * @package community-gateway-payway
+ * @package alanjmrt94-community-gateway-payway
  * @license GPL-2.0-or-later
  */
 
@@ -71,13 +71,13 @@ class WC_Payway_Admin_Notices {
 				wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_SANDBOX_PUBLIC_KEY )
 				&& wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_SANDBOX_PRIVATE_KEY )
 			);
-			$creds_label = __( 'sandbox', 'community-gateway-payway' );
+			$creds_label = __( 'sandbox', 'alanjmrt94-community-gateway-payway' );
 		} else {
 			$has_keys = (bool) (
 				wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_PRODUCTION_PUBLIC_KEY )
 				&& wc_payway_get_config_option( WC_Payway_Config_Interface::FIELD_PRODUCTION_PRIVATE_KEY )
 			);
-			$creds_label = __( 'production', 'community-gateway-payway' );
+			$creds_label = __( 'production', 'alanjmrt94-community-gateway-payway' );
 		}
 
 		if ( $enabled && ! $has_keys ) {
@@ -86,7 +86,7 @@ class WC_Payway_Admin_Notices {
 				'message' => sprintf(
 					wp_kses(
 						/* translators: 1: environment name 2: payments settings URL 3: setup URL */
-						__( 'Payway is enabled but %1$s API keys are missing. The payment method will not work until you configure them under <a href="%2$s">WooCommerce → Payments → Payway</a> or follow <a href="%3$s">Setup</a>.', 'community-gateway-payway' ),
+						__( 'Payway is enabled but %1$s API keys are missing. The payment method will not work until you configure them under <a href="%2$s">WooCommerce → Payments → Payway</a> or follow <a href="%3$s">Setup</a>.', 'alanjmrt94-community-gateway-payway' ),
 						array( 'a' => array( 'href' => array() ) )
 					),
 					esc_html( $creds_label ),
@@ -100,7 +100,7 @@ class WC_Payway_Admin_Notices {
 				'message' => sprintf(
 					wp_kses(
 						/* translators: 1: environment name 2: payments settings URL 3: setup URL */
-						__( 'Payway: %1$s API keys are missing for the active environment. Configure them under <a href="%2$s">WooCommerce → Payments → Payway</a> or follow <a href="%3$s">Setup</a>.', 'community-gateway-payway' ),
+						__( 'Payway: %1$s API keys are missing for the active environment. Configure them under <a href="%2$s">WooCommerce → Payments → Payway</a> or follow <a href="%3$s">Setup</a>.', 'alanjmrt94-community-gateway-payway' ),
 						array( 'a' => array( 'href' => array() ) )
 					),
 					esc_html( $creds_label ),
@@ -119,7 +119,7 @@ class WC_Payway_Admin_Notices {
 					'message' => sprintf(
 						wp_kses(
 							/* translators: %s: Setup admin URL */
-							__( 'Payway is enabled and credentials are set, but no applicable promotions were found. The payment method stays hidden at checkout until you seed the catalog under <a href="%s">Setup</a>.', 'community-gateway-payway' ),
+							__( 'Payway is enabled and credentials are set, but no applicable promotions were found. The payment method stays hidden at checkout until you seed the catalog under <a href="%s">Setup</a>.', 'alanjmrt94-community-gateway-payway' ),
 							array( 'a' => array( 'href' => array() ) )
 						),
 						esc_url( $setup_url )
@@ -134,7 +134,7 @@ class WC_Payway_Admin_Notices {
 					continue;
 				}
 				$action = ! empty( $check['action_url'] )
-					? ' <a href="' . esc_url( $check['action_url'] ) . '">' . esc_html( $check['action_label'] ?? __( 'Fix', 'community-gateway-payway' ) ) . '</a>'
+					? ' <a href="' . esc_url( $check['action_url'] ) . '">' . esc_html( $check['action_label'] ?? __( 'Fix', 'alanjmrt94-community-gateway-payway' ) ) . '</a>'
 					: '';
 				$notices[] = array(
 					'type'    => 'error',
