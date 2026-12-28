@@ -5,7 +5,7 @@ Tags: woocommerce, payments, payway, decidir, argentina
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.2
+Stable tag: 2.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,9 @@ These services are provided by Payway S.A.U.: [terms of service](https://www.pay
 4. Status / diagnostics
 
 == Changelog ==
+
+= 2.2.3 =
+* Directory review: display name alanjmrt94 Community Payment Gateway for Payway, slug alanjmrt94-community-gateway-payway
 
 = 2.2.2 =
 * Tested up to WordPress 7.2

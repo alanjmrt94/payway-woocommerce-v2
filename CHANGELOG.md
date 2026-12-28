@@ -5,11 +5,19 @@ Cambios notables de **alanjmrt94 Community Payment Gateway for Payway** respecto
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/) y [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [2.2.3] — 2026-12-28
 
 ### Fixed
 
 - Nombre visible **alanjmrt94 Community Payment Gateway for Payway** y slug **`alanjmrt94-community-gateway-payway`** (término distintivo al inicio, pedido de la revisión de WordPress.org).
+
+### Changed
+
+- Versión del plugin a **2.2.3**.
+
+### Conteo SemVer
+
+Desde `2.2.2`: `feat=0`, `fix=1`, `N=1` → **PATCH 2.2.3**. Mismo minor 2.2.
 
 ---
 
@@ -360,6 +368,7 @@ Settings y tablas (`woocommerce_payway_gateway_settings`, `prisma_payway_*`) se 
 
 ---
 
+[2.2.3]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.2.3
 [2.2.2]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.2.2
 [2.2.1]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.2.1
 [2.2.0]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.2.0
