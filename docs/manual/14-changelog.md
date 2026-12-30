@@ -4,6 +4,15 @@ Resumen orientado al comercio. Detalle completo: [`CHANGELOG.md`](../../CHANGELO
 
 Cambios notables respecto del plugin original [payway-ar/plugin-woocommerce](https://github.com/payway-ar/plugin-woocommerce) **0.3.3**.
 
+## [2.2.4] — 2026-12-30
+
+### Fixed
+
+- Al actualizar desde el plugin original, las promociones con fecha de fin conservan su vencimiento.
+- Sanitizado de checkout y escape en listados de administración.
+- Enlaces de términos y privacidad: `https://ayuda.payway.com.ar/legales`.
+- Versión **2.2.4**.
+
 ## [2.2.3] — 2026-12-28
 
 ### Fixed

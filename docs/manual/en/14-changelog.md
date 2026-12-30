@@ -4,6 +4,15 @@ Merchant-oriented summary. Full detail: root [`CHANGELOG.md`](../../../CHANGELOG
 
 Notable changes versus original [payway-ar/plugin-woocommerce](https://github.com/payway-ar/plugin-woocommerce) **0.3.3**.
 
+## [2.2.4] — 2026-12-30
+
+### Fixed
+
+- Upgrades from the original plugin keep promotion end dates.
+- Checkout sanitization and escaped admin lists.
+- Terms and privacy links: `https://ayuda.payway.com.ar/legales`.
+- Version **2.2.4**.
+
 ## [2.2.3] — 2026-12-28
 
 ### Fixed

@@ -13,11 +13,12 @@ Fuente de diseño: [`../../assets/wordpress-org/`](../../assets/wordpress-org/) 
 
 Mantenedor: Alan Martinez ([alanjmrt94](https://github.com/alanjmrt94)).
 
-Versión del kit alineada a **Stable tag 2.2.3** (`readme.txt`). El ZIP se genera en local con `ci/bin/package-plugin-zip.sh` → `ci/dist/alanjmrt94-community-gateway-payway-2.2.3.zip`. No subir a WordPress.org hasta pedido explícito.
+Versión del kit alineada a **Stable tag 2.2.4** (`readme.txt`). El ZIP se genera en local con `ci/bin/package-plugin-zip.sh` → `ci/dist/alanjmrt94-community-gateway-payway-2.2.4.zip`.
 
 ## Submit
 
 - Display name: **alanjmrt94 Community Payment Gateway for Payway**
-- Slug WordPress.org pedido: **`alanjmrt94-community-gateway-payway`** (pendiente de asignación; el reviewer no reserva `community-gateway-payway`)
+- Slug WordPress.org: **`alanjmrt94-community-gateway-payway`** (asignado en la revisión del 30 dic 2026)
+- Revisión 30 dic 2026: activación `no_expiry`, sanitizado/escape y URLs de términos/privacidad. Resubir ZIP **2.2.4** y responder el mail.
 - Cuenta WordPress.org del contributor `alanjmrt94` (¿ya creada / verificada?)
 - Subida SVN `assets/` + `trunk/` (solo con pedido explícito)

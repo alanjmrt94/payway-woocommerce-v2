@@ -5,6 +5,25 @@ Cambios notables de **alanjmrt94 Community Payment Gateway for Payway** respecto
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/) y [SemVer](https://semver.org/).
 
+## [2.2.4] — 2026-12-30
+
+### Fixed
+
+- Migración de promociones: al agregar `no_expiry` en tablas heredadas se usa `DEFAULT 0`, así las promos con fecha de fin no vuelven a aplicar. Las filas centinela (`to_date` cero o `2099-12-31`) se marcan sin vencimiento.
+- Checkout: se sanitizan solo los campos de pago antes de filtros; no se reenvía el `POST` completo.
+- Admin: listados de bancos, tarjetas y promociones sin `$_REQUEST['page']`; salida escapada.
+- `readme.txt`: términos y privacidad en `https://ayuda.payway.com.ar/legales` (TLS válido para el checker de WordPress.org).
+
+### Changed
+
+- Versión del plugin a **2.2.4**.
+
+### Conteo SemVer
+
+Desde `2.2.3`: `feat=0`, `fix=1`, `N=1` → **PATCH 2.2.4**. Mismo minor 2.2.
+
+---
+
 ## [2.2.3] — 2026-12-28
 
 ### Fixed
@@ -368,6 +387,7 @@ Settings y tablas (`woocommerce_payway_gateway_settings`, `prisma_payway_*`) se 
 
 ---
 
+[2.2.4]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.2.4
 [2.2.3]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.2.3
 [2.2.2]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.2.2
 [2.2.1]: https://github.com/alanjmrt94/payway-woocommerce-v2/releases/tag/v2.2.1
