@@ -3,7 +3,7 @@
  * Plugin Name: alanjmrt94 Community Payment Gateway for Payway
  * Plugin URI: https://github.com/alanjmrt94/payway-woocommerce-v2
  * Description: Gateway de pago independiente para WooCommerce basado en la integración Payway/Decidir. No es un producto oficial de Payway.
- * Version: 2.2.3
+ * Version: 2.2.4
  * Author: Alan Martinez (alanjmrt94)
  * Author URI: https://github.com/alanjmrt94
  * Text Domain: alanjmrt94-community-gateway-payway
