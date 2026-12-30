@@ -158,29 +158,24 @@ class WC_Payway_Admin_Navigation_Page_Cards extends WP_List_Table {
 	 */
 	public function column_card_name( $item ) {
 		// create a nonce
-		$delete_nonce = wp_create_nonce( '_wpnonce_payway-delete-card-' . $item->id );
+		$card_id      = absint( $item->id );
+		$delete_nonce = wp_create_nonce( '_wpnonce_payway-delete-card-' . $card_id );
+		$page         = 'payway_admin_cards';
 
 		$title = sprintf(
-			'<a href="?page=%s&action=%s&card_id=%s"><strong>%s</strong></a>',
-			esc_attr( $_REQUEST['page'] ),
-			'editcard',
-			$item->id,
-			$item->card_name
+			'<a href="%s"><strong>%s</strong></a>',
+			esc_url( '?page=' . $page . '&action=editcard&card_id=' . $card_id ),
+			esc_html( $item->card_name )
 		);
 
 		$actions = [
 			'edit' => sprintf(
-				'<a href="?page=%s&action=%s&card_id=%s">' . __( 'Edit', 'alanjmrt94-community-gateway-payway' ) . '</a>',
-				esc_attr( $_REQUEST['page'] ),
-				'editcard',
-				absint( $item->id )
+				'<a href="%s">' . __( 'Edit', 'alanjmrt94-community-gateway-payway' ) . '</a>',
+				esc_url( '?page=' . $page . '&action=editcard&card_id=' . $card_id )
 			),
 			'delete' => sprintf(
-				'<a href="?page=%s&action=%s&card_id=%s&_wpnonce=%s">' . __('Delete', 'alanjmrt94-community-gateway-payway')  . '</a>',
-				esc_attr( $_REQUEST['page'] ),
-				'deletecard',
-				absint( $item->id ),
-				$delete_nonce
+				'<a href="%s">' . __('Delete', 'alanjmrt94-community-gateway-payway')  . '</a>',
+				esc_url( '?page=' . $page . '&action=deletecard&card_id=' . $card_id . '&_wpnonce=' . $delete_nonce )
 			)
 		];
 
@@ -210,7 +205,8 @@ class WC_Payway_Admin_Navigation_Page_Cards extends WP_List_Table {
 	public function column_default( $item, $column_name ) {
 		switch ( $column_name ) {
 			default:
-				return $item->$column_name;
+				$value = isset( $item->$column_name ) ? $item->$column_name : '';
+				return esc_html( (string) $value );
 		}
 	}
 

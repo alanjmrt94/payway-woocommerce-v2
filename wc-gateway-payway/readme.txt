@@ -5,7 +5,7 @@ Tags: woocommerce, payments, payway, decidir, argentina
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.3
+Stable tag: 2.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,7 +89,7 @@ Server-side calls use:
 
 When a shopper places an order, the store sends the payment token, amount (in cents), currency, installments, Site Id, merchant transaction id, customer email and billing data required by the API, and (if enabled) Cybersource fraud-detection fields. The merchant private key authenticates those requests. Recent Payments in wp-admin lists transactions for the configured Site Id.
 
-These services are provided by Payway S.A.U.: [terms of service](https://www.payway.com.ar/legales-terminos-y-condiciones), [privacy policy](https://www.payway.com.ar/legales).
+These services are provided by Payway S.A.U.: [terms of service](https://ayuda.payway.com.ar/legales), [privacy policy](https://ayuda.payway.com.ar/legales).
 
 == Screenshots ==
 
@@ -99,6 +99,11 @@ These services are provided by Payway S.A.U.: [terms of service](https://www.pay
 4. Status / diagnostics
 
 == Changelog ==
+
+= 2.2.4 =
+* Keep end dates when migrating existing promotions (`no_expiry` default 0)
+* Sanitize checkout payment fields before filters; escape admin bank/card/promotion lists
+* Terms and privacy links: https://ayuda.payway.com.ar/legales
 
 = 2.2.3 =
 * Directory review: display name alanjmrt94 Community Payment Gateway for Payway, slug alanjmrt94-community-gateway-payway

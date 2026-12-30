@@ -230,6 +230,39 @@ class WC_Payway_Activator implements WC_Payway_Activator_Interface {
 	}
 
 	/**
+	 * Agrega no_expiry en tablas heredadas sin reactivar promos con fecha de fin.
+	 * DEFAULT 0 conserva el vencimiento; solo marca sin vencimiento las filas
+	 * centinela (to_date cero o 2099-12-31) usadas como standing rules.
+	 *
+	 * @return void
+	 */
+	private static function ensure_promotions_no_expiry_column() {
+		if ( static::column_exists( static::TABLE_NAME_PROMOTIONS, 'no_expiry' ) ) {
+			return;
+		}
+
+		static::ensure_column(
+			static::TABLE_NAME_PROMOTIONS,
+			'no_expiry',
+			'no_expiry tinyint(1) NOT NULL DEFAULT 0 AFTER is_active'
+		);
+
+		if ( ! static::column_exists( static::TABLE_NAME_PROMOTIONS, 'no_expiry' ) ) {
+			return;
+		}
+
+		global $wpdb;
+		$table = $wpdb->prefix . static::TABLE_NAME_PROMOTIONS;
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Trusted plugin table name.
+		$wpdb->query(
+			"UPDATE {$table}
+			SET no_expiry = 1
+			WHERE to_date = '0000-00-00 00:00:00'
+				OR to_date >= '2099-12-31 00:00:00'"
+		);
+	}
+
+	/**
 	 * @param string $base_table_name
 	 * @param string $column
 	 * @param string $definition Full column definition after ADD COLUMN
@@ -348,11 +381,7 @@ class WC_Payway_Activator implements WC_Payway_Activator_Interface {
 			'is_active',
 			'is_active tinyint(1) NOT NULL DEFAULT 1'
 		);
-		static::ensure_column(
-			static::TABLE_NAME_PROMOTIONS,
-			'no_expiry',
-			'no_expiry tinyint(1) NOT NULL DEFAULT 1 AFTER is_active'
-		);
+		static::ensure_promotions_no_expiry_column();
 		static::ensure_column(
 			static::TABLE_NAME_PROMOTIONS,
 			'applicable_days',

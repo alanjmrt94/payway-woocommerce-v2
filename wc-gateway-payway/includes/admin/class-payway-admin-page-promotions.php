@@ -283,7 +283,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	 */
 	public function column_bank_id( $item ) {
 		$bank = WC_Payway_Bank_Factory::get_bank( $item->bank_id );
-		return $bank->name;
+		return $bank ? esc_html( $bank->name ) : '';
 	}
 
 	/**
@@ -295,7 +295,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	 */
 	public function column_card_id( $item ) {
 		$card = WC_Payway_Card_Factory::get_card( $item->card_id );
-		return $card->card_name;
+		return $card ? esc_html( $card->card_name ) : '';
 	}
 
 	/**
@@ -329,7 +329,7 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 		$labels = array();
 
 		foreach ( $currents as $day_id ) {
-			array_push( $labels, $wp_locale->get_weekday( $day_id ) );
+			array_push( $labels, esc_html( $wp_locale->get_weekday( $day_id ) ) );
 		}
 
 		return implode( ', ', $labels );
@@ -343,29 +343,24 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	 */
 	public function column_rule_name( $item ) {
 		// create a nonce
-		$delete_nonce = wp_create_nonce( '_wpnonce_payway-delete-promotion-' . $item->id );
+		$promotion_id = absint( $item->id );
+		$delete_nonce = wp_create_nonce( '_wpnonce_payway-delete-promotion-' . $promotion_id );
+		$page         = 'payway_admin_promotions';
 
 		$title = sprintf(
-			'<a href="?page=%s&action=%s&promotion_id=%s"><strong>%s</strong></a>',
-			esc_attr( $_REQUEST['page'] ),
-			'editpromotion',
-			$item->id,
-			$item->rule_name
+			'<a href="%s"><strong>%s</strong></a>',
+			esc_url( '?page=' . $page . '&action=editpromotion&promotion_id=' . $promotion_id ),
+			esc_html( $item->rule_name )
 		);
 
 		$actions = [
 			'edit' => sprintf(
-				'<a href="?page=%s&action=%s&promotion_id=%s">' . __( 'Edit', 'alanjmrt94-community-gateway-payway' ) . '</a>',
-				esc_attr( $_REQUEST['page'] ),
-				'editpromotion',
-				absint( $item->id )
+				'<a href="%s">' . __( 'Edit', 'alanjmrt94-community-gateway-payway' ) . '</a>',
+				esc_url( '?page=' . $page . '&action=editpromotion&promotion_id=' . $promotion_id )
 			),
 			'delete' => sprintf(
-				'<a href="?page=%s&action=%s&promotion_id=%s&_wpnonce=%s">' . __('Delete', 'alanjmrt94-community-gateway-payway')  . '</a>',
-				esc_attr( $_REQUEST['page'] ),
-				'deletepromotion',
-				absint( $item->id ),
-				$delete_nonce
+				'<a href="%s">' . __('Delete', 'alanjmrt94-community-gateway-payway')  . '</a>',
+				esc_url( '?page=' . $page . '&action=deletepromotion&promotion_id=' . $promotion_id . '&_wpnonce=' . $delete_nonce )
 			)
 		];
 
@@ -383,7 +378,8 @@ class WC_Payway_Admin_Navigation_Page_Promotions extends WP_List_Table {
 	public function column_default( $item, $column_name ) {
 		switch ( $column_name ) {
 			default:
-				return $item->$column_name;
+				$value = isset( $item->$column_name ) ? $item->$column_name : '';
+				return esc_html( (string) $value );
 		}
 	}
 

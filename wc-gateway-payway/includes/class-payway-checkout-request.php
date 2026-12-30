@@ -17,15 +17,12 @@ defined( 'ABSPATH' ) || exit;
 class WC_Payway_Checkout_Request {
 
 	/**
-	 * Raw request bag (POST keys used by the gateway form).
+	 * Payment field keys accepted from checkout POST / Store API.
 	 *
-	 * @param array|null $source Optional override (tests / Store API).
-	 * @return array<string,mixed>
+	 * @return string[]
 	 */
-	public static function get_raw_payment_fields( $source = null ) {
-		$bag = is_array( $source ) ? $source : self::collect_request_bag();
-
-		$keys = array(
+	private static function payment_field_keys() {
+		return array(
 			'payway_gateway_cc_token',
 			'payway_gateway_cc_bin',
 			'payway_gateway_cc_last_digits',
@@ -34,9 +31,19 @@ class WC_Payway_Checkout_Request {
 			'payway_gateway_cc_holder_door_number',
 			'payway_gateway_cc_bank',
 		);
+	}
+
+	/**
+	 * Raw request bag (POST keys used by the gateway form).
+	 *
+	 * @param array|null $source Optional override (tests / Store API).
+	 * @return array<string,mixed>
+	 */
+	public static function get_raw_payment_fields( $source = null ) {
+		$bag = is_array( $source ) ? self::sanitize_payment_bag( $source ) : self::collect_request_bag();
 
 		$out = array();
-		foreach ( $keys as $key ) {
+		foreach ( self::payment_field_keys() as $key ) {
 			if ( isset( $bag[ $key ] ) ) {
 				$out[ $key ] = $bag[ $key ];
 			}
@@ -78,21 +85,62 @@ class WC_Payway_Checkout_Request {
 	/**
 	 * Merge classic $_POST with Blocks payment_data (list of {key,value} or assoc).
 	 *
+	 * Extrae y sanitiza solo los campos de pago antes de exponerlos a filtros.
+	 *
 	 * @return array<string,mixed>
 	 */
 	private static function collect_request_bag() {
-		$bag = isset( $_POST ) && is_array( $_POST ) ? wp_unslash( $_POST ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing
-
-		if ( isset( $bag['payment_data'] ) ) {
-			$bag = array_merge( $bag, self::flatten_payment_data( $bag['payment_data'] ) );
-		}
+		$posted = isset( $_POST ) && is_array( $_POST ) ? wp_unslash( $_POST ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$bag    = self::sanitize_payment_bag( $posted );
 
 		/**
 		 * Allow Store API / tests to inject payment fields.
 		 *
-		 * @param array $bag
+		 * @param array $bag Sanitized payment fields only.
 		 */
-		return (array) apply_filters( 'wc_payway_checkout_request_bag', $bag );
+		$filtered = apply_filters( 'wc_payway_checkout_request_bag', $bag );
+
+		return self::sanitize_payment_bag( is_array( $filtered ) ? $filtered : array() );
+	}
+
+	/**
+	 * Keep only known payment keys and sanitize each value.
+	 *
+	 * @param array<string,mixed> $source Raw or partially flattened request.
+	 * @return array<string,mixed>
+	 */
+	private static function sanitize_payment_bag( $source ) {
+		$flat = $source;
+
+		if ( isset( $source['payment_data'] ) ) {
+			$flat = array_merge( $source, self::flatten_payment_data( $source['payment_data'] ) );
+		}
+
+		$out = array();
+		foreach ( self::payment_field_keys() as $key ) {
+			if ( ! isset( $flat[ $key ] ) || is_array( $flat[ $key ] ) ) {
+				continue;
+			}
+			$out[ $key ] = self::sanitize_payment_field( $key, $flat[ $key ] );
+		}
+
+		return $out;
+	}
+
+	/**
+	 * @param string $key   Payment field key.
+	 * @param mixed  $value Raw value.
+	 * @return int|string
+	 */
+	private static function sanitize_payment_field( $key, $value ) {
+		switch ( $key ) {
+			case 'payway_gateway_cc_type':
+			case 'payway_gateway_cc_holder_door_number':
+			case 'payway_gateway_cc_bank':
+				return absint( $value );
+			default:
+				return sanitize_text_field( (string) $value );
+		}
 	}
 
 	/**
@@ -112,17 +160,21 @@ class WC_Payway_Checkout_Request {
 				if ( ! is_array( $row ) ) {
 					continue;
 				}
-				$key = isset( $row['key'] ) ? (string) $row['key'] : '';
-				if ( '' === $key ) {
+				$key = isset( $row['key'] ) ? sanitize_key( (string) $row['key'] ) : '';
+				if ( '' === $key || ! isset( $row['value'] ) || is_array( $row['value'] ) ) {
 					continue;
 				}
-				$flat[ $key ] = isset( $row['value'] ) ? $row['value'] : '';
+				$flat[ $key ] = $row['value'];
 			}
 			return $flat;
 		}
 
 		foreach ( $payment_data as $key => $value ) {
-			$flat[ (string) $key ] = $value;
+			$key = sanitize_key( (string) $key );
+			if ( '' === $key || is_array( $value ) ) {
+				continue;
+			}
+			$flat[ $key ] = $value;
 		}
 
 		return $flat;

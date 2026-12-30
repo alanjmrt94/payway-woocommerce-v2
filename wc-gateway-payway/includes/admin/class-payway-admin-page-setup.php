@@ -149,9 +149,10 @@ class WC_Payway_Admin_Navigation_Page_Setup {
 				return $notices;
 			}
 
-			$mipyme  = ! empty( $_POST['mipyme_installments'] );
-			$periods = isset( $_POST['promo_periods'] )
-				? WC_Payway_Default_Catalog::sanitize_credit_periods( wp_unslash( $_POST['promo_periods'] ), false )
+			$mipyme      = ! empty( $_POST['mipyme_installments'] );
+			$raw_periods = isset( $_POST['promo_periods'] ) ? wp_unslash( $_POST['promo_periods'] ) : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below.
+			$periods     = null !== $raw_periods
+				? WC_Payway_Default_Catalog::sanitize_credit_periods( $raw_periods, false )
 				: WC_Payway_Default_Catalog::get_credit_periods();
 
 			if ( empty( $periods ) ) {
